@@ -1,0 +1,382 @@
+# 📬 SmartInbox
+
+**AI-assisted email classification, prioritisation and reply-deadline scheduling.**
+MBA Business Digital Transformation project.
+
+SmartInbox reads an inbox and decides, for every email:
+
+| Question | Possible answers |
+|---|---|
+| **Category:** what is it about? | Work · Finance · Meetings · Personal · Promotions · Customer Support |
+| **Priority:** how important is it? | High · Medium · Low |
+| **Action:** what does it need from me? | Reply required · Follow-up required · Meeting/scheduling action · Information only · No action |
+| **Deadline:** reply by when? | A date and time, from the email's own wording or a default by priority |
+
+Every decision comes with a **reason** and a **confidence score**. Uncertain emails go
+to a **Review Queue** for a person to confirm. On your own laptop it can also put
+`SmartInbox/…` **labels in a Gmail test account** and add reply-by reminders to
+**Google Calendar**, always after a preview and your typed confirmation.
+
+> **No real email is needed.** The app ships with 600 fictional (synthetic) emails.
+> Gmail is optional and only ever used with a **separate test account**.
+
+![Model Demo page](docs/screenshots/model_demo.png)
+
+---
+
+## Contents
+1. [Run it on Windows 11 (step by step)](#1-run-it-on-windows-11-step-by-step)
+2. [What you can do in the app](#2-what-you-can-do-in-the-app)
+3. [Optional: connect a Gmail test account and Google Calendar](#3-optional-connect-a-gmail-test-account-and-google-calendar)
+4. [Put the free online demo on Streamlit Community Cloud](#4-put-the-free-online-demo-on-streamlit-community-cloud)
+5. [Configuration](#5-configuration)
+6. [Running the tests](#6-running-the-tests)
+7. [Troubleshooting](#7-troubleshooting)
+8. [How it works](#8-how-it-works)
+9. [Model results (synthetic data)](#9-model-results-synthetic-data)
+10. [Safety and privacy](#10-safety-and-privacy)
+11. [Limitations](#11-limitations)
+12. [Project structure](#12-project-structure)
+13. [Mac / Linux commands](#13-mac--linux-commands)
+
+---
+
+## 1. Run it on Windows 11 (step by step)
+
+You do this once. It takes about 10–15 minutes, most of it waiting for downloads.
+
+### Step 1 – Install Python (skip if you already have Python 3.10 or newer)
+1. Go to <https://www.python.org/downloads/> and download **Python 3.12** (any 3.12.x)
+   or 3.13 for Windows.
+2. Run the installer. **On the first screen, tick "Add python.exe to PATH"**, then click **Install Now**.
+3. When it finishes, click **Close**.
+
+### Step 2 – Download SmartInbox
+1. On this project's GitHub page click the green **Code** button, then **Download ZIP**.
+2. Open your **Downloads** folder, right-click the ZIP, then **Extract All…**, then **Extract**.
+3. Move the extracted folder somewhere simple, for example `Documents\smartinbox`.
+   Avoid OneDrive-synced folders if you can, because syncing can lock files during setup.
+
+(If you know Git, `git clone` works too.)
+
+### Step 3 – Set it up
+1. Open the SmartInbox folder. You should see `app.py`, `setup_windows.bat`, `run_app.bat` …
+2. **Double-click `setup_windows.bat`.**
+   - If Windows shows *"Windows protected your PC"*, click **More info**, then **Run anyway**.
+     This warning appears for any downloaded script. You can open the `.bat` file in Notepad to see
+     that it only creates a `.venv` folder and installs the packages in `requirements.txt`.
+3. Wait until the black window says **SUCCESS - setup is complete** (2–5 minutes), then press any key.
+
+### Step 4 – Start the app
+1. **Double-click `run_app.bat`.** A black window opens. **Keep it open**, because it *is* the app.
+2. Your browser opens <http://localhost:8501> after a few seconds. If it doesn't, type that address yourself.
+3. The very first start takes up to about 30 seconds while the model trains.
+4. **To stop the app:** close the black window (or press `Ctrl + C` in it).
+
+Each time you want to use SmartInbox again, just double-click `run_app.bat`.
+
+---
+
+## 2. What you can do in the app
+
+Use the menu on the left.
+
+| Page | What it shows |
+|---|---|
+| 📬 **Model Demo** | *Try an email*: pick an example (or write your own) and see the category, priority, action, deadline, confidence and the reasons behind each. *Model check*: measured accuracy on held-out synthetic emails, compared with simpler baselines. |
+| 📥 **Inbox** | All analysed emails with filters (category, priority, action, deadline, needs review). Select a row for details, a **suggested reply draft**, and *Mark done*. Download as CSV. |
+| 🧐 **Review Queue** | Emails where the model was unsure. Confirm or correct them. Every decision is logged. |
+| 🗓️ **Timeline** | Reply-by deadlines: Overdue · Due today · Upcoming · Done, as a chart and a tick-off list. |
+| 🔗 **Gmail & Calendar** | Only on your own laptop, with a Gmail **test** account: read, analyse, label and schedule. See section 3. |
+
+The synthetic inbox uses a **simulated "now"** (4 December 2026, 10:00) so the deadlines
+always look the same. You can change it in the sidebar.
+
+| Inbox | Timeline |
+|---|---|
+| ![Inbox](docs/screenshots/inbox.png) | ![Timeline](docs/screenshots/timeline.png) |
+| **Review Queue** | **Model check** |
+| ![Review Queue](docs/screenshots/review_queue.png) | ![Model check](docs/screenshots/model_check.png) |
+
+---
+
+## 3. Optional: connect a Gmail test account and Google Calendar
+
+This lets SmartInbox work on a **real Gmail inbox**, but only a **new, separate test account**
+that you create for this. Never use your personal account. The app refuses any address
+other than the one you configure.
+
+**Follow the click-by-click guide: [docs/GOOGLE_SETUP.md](docs/GOOGLE_SETUP.md)** (about 45 minutes, once).
+In short:
+
+1. Create a new Gmail account just for testing.
+2. In Google Cloud (free): create a project, enable the **Gmail API** and **Google Calendar API**,
+   set up the consent screen in **Testing** mode, add the test account as a **test user**,
+   create a **Desktop app** OAuth client and save it as **`credentials.json`** in the SmartInbox folder.
+3. Open `.env` in Notepad and set `SMARTINBOX_TEST_ACCOUNT=` to the test address.
+4. Double-click **`connect_gmail.bat`** and sign in with the test account. This creates `token.json`.
+5. Optional: double-click **`load_test_emails.bat`** to copy 40 fictional emails into the test inbox.
+6. Start the app and open **Gmail & Calendar**:
+   1. **Fetch & analyse.** This step is read-only.
+   2. **Preview labels**, type the test address, then click **Apply labels in Gmail**.
+   3. **Preview calendar reminders**, type the test address, then click **Add to Google Calendar**.
+
+Then fill in **[docs/LIVE_TEST_CHECKLIST.md](docs/LIVE_TEST_CHECKLIST.md)** with what you saw.
+
+![Gmail & Calendar page](docs/screenshots/gmail_calendar.png)
+
+**Labels it creates in Gmail** (under a `SmartInbox` parent label):
+`SmartInbox/Category/<Work…>`, `SmartInbox/Priority/<High|Medium|Low>`,
+`SmartInbox/Action/<…>`, `SmartInbox/Due/<Overdue|Today|Upcoming>`, `SmartInbox/Needs-review`.
+Running it again updates labels rather than duplicating them. Your own labels are never touched.
+
+**Calendar reminders** are named `[SmartInbox] Reply: <subject>`. They are 30 minutes long, have a
+pop-up reminder, have **no guests**, and send no invitations. Running it again updates the same events.
+
+> **Status:** the Gmail and Calendar code is tested automatically against fake Google services
+> and Google's official API definitions, but it has **not yet been run against a real Google
+> account**. It counts as verified only once you complete the live checklist.
+
+---
+
+## 4. Put the free online demo on Streamlit Community Cloud
+
+The online demo uses **synthetic emails only**. Gmail and Calendar are switched off there.
+
+1. Make sure the code is on GitHub in a **public** repository.
+2. Go to <https://share.streamlit.io/> and click **Continue with GitHub**. Approve access when GitHub asks.
+3. Click **Create app**, then **Deploy a public app from GitHub** (wording may vary).
+4. Fill in:
+   - **Repository:** `your-github-name/smartinbox`
+   - **Branch:** `main`
+   - **Main file path:** `app.py`
+   - **App URL:** choose a name, e.g. `smartinbox-demo`
+5. Open **Advanced settings**:
+   - **Python version:** `3.12`
+   - **Secrets:** paste this line, then click **Save**:
+     ```toml
+     SMARTINBOX_DEMO_MODE = "true"
+     ```
+6. Click **Deploy**. The first build takes about 3–5 minutes. Afterwards the app has a public link
+   you can share, for example `https://smartinbox-demo.streamlit.app`.
+
+Good to know: free apps "go to sleep" after some days without visitors. Click **Yes, get this
+app back up** to wake it. Corrections made in the online demo are not kept after it restarts,
+which is fine for a demo.
+
+---
+
+## 5. Configuration
+
+Personal settings live in **`.env`** (created by `setup_windows.bat` from `.env.example`). Open it with Notepad:
+
+| Setting | Meaning |
+|---|---|
+| `SMARTINBOX_TEST_ACCOUNT` | Your **test** Gmail address. Required for Gmail and Calendar. SmartInbox refuses any other account. |
+| `SMARTINBOX_YOUR_NAME` | Name used to sign suggested replies (default `Alex`). |
+| `SMARTINBOX_VIP_SENDERS` | Extra VIP senders, comma separated. Their requests get more priority points. |
+
+Restart the app after changing `.env`.
+
+Model and scheduling settings (priority points, High/Medium thresholds, default reply times
+High 4 h · Medium 24 h · Low 72 h, label names, calendar settings) are in
+**`smartinbox/config.py`**, with a comment on each. The default reply times are design
+assumptions, not measured facts.
+
+---
+
+## 6. Running the tests
+
+Double-click **`run_tests.bat`**. The last line should say **`115 passed`**.
+
+The tests cover the data generator, rules, priority scoring, deadline detection, the model,
+the database, every app page (run headlessly), and the Gmail and Calendar logic using **fake**
+Google services. In particular, they check that a preview never writes anything, that the
+wrong account is refused, and that labels and events are not duplicated.
+
+To regenerate the data or the model results:
+```bash
+.venv\Scripts\python.exe -m smartinbox.data_generator
+.venv\Scripts\python.exe -m smartinbox.evaluate
+```
+The second command rewrites `docs/model_results.md`.
+
+---
+
+## 7. Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| `setup_windows.bat` says **Python was not found** | Install Python (section 1, step 1) and **tick "Add python.exe to PATH"**. Then close the window and run the setup again. If it still fails, restart Windows. |
+| Typing `python` opens the **Microsoft Store** | Install Python from python.org as above. Optionally turn off *Settings → Apps → Advanced app settings → App execution aliases → python.exe*. |
+| **"Windows protected your PC"** | Click **More info**, then **Run anyway**. |
+| Setup fails while **installing packages** | Check your internet connection and run `setup_windows.bat` again (it is safe to re-run). On a work or university network a firewall may block downloads; try a home network. |
+| Setup error mentions **long paths** or a very long file name | Move the folder to a short path such as `C:\smartinbox` and run the setup again. |
+| `run_app.bat` says **"Setup has not been run yet"** | The `.venv` folder is missing. Run `setup_windows.bat`. |
+| Browser shows **"This site can't be reached"** | Wait 30 seconds and refresh. The app takes a while to start. Check that the black window is still open. |
+| **Port 8501 is already in use** | An old copy is still running. Close all SmartInbox black windows, or restart Windows, then run `run_app.bat` again. |
+| Windows Firewall asks about **Python** | Click **Allow** (private networks), or **Cancel**. The app only needs your own computer. |
+| App looks stuck or shows an old result | Press **R** in the browser page or click ⋮ → **Rerun**. To reset the synthetic inbox, delete `data\smartinbox.db` and restart the app. |
+| **Gmail & Calendar** page shows red steps | Follow the checklist on that page and `docs/GOOGLE_SETUP.md`. |
+| `connect_gmail.bat`: **credentials.json not found** | Make sure the file is in the SmartInbox folder and is not named `credentials.json.json` (turn on *View → Show → File name extensions*). |
+| Google says **"Access blocked … has not completed the Google verification process"** | Your test account is not listed as a test user. Add it under **Test users** (GOOGLE_SETUP step 4). |
+| Google says **"Google hasn't verified this app"** | Normal for Testing mode. Click **Advanced**, then **Go to SmartInbox (unsafe)**. |
+| `connect_gmail.bat` says **STOPPED** | You signed in with a different account. Run it again and choose the test account. |
+| App says **"sign-in has expired"** or **invalid_grant** | Google ends Testing-mode sign-ins after about 7 days. Run `connect_gmail.bat` again and restart the app. |
+| App says **permissions are missing** | During sign-in you didn't tick both boxes. Delete `token.json` and run `connect_gmail.bat` again, ticking Gmail **and** Calendar. |
+| Error **403 … API has not been used / is disabled** | Enable the Gmail API and Google Calendar API in your Google Cloud project (GOOGLE_SETUP step 3), wait a minute, try again. |
+| Gmail fetch finds **0 emails** | The test inbox is empty or the search filter is too narrow. Run `load_test_emails.bat`, or change the search to `in:inbox`. |
+| Online demo shows **"Your app is in the oven"** for a long time | The first build can take 5 minutes. If it fails, open **Manage app → Logs**; check the Python version is 3.12. |
+
+Still stuck? Copy the exact error text from the black window and search for it, or ask your tutor.
+
+---
+
+## 8. How it works
+
+```
+ Synthetic CSV ──┐                                         ┌─▶ Streamlit pages
+                 ├─ email source ─▶ analysis pipeline ─▶ SQLite ─┤   Model Demo · Inbox · Review · Timeline
+ Gmail test acct ┘                  category · action          │   Gmail & Calendar (local only)
+                                    priority · deadline        ├─▶ Gmail labels   (preview → confirm)
+                                                               └─▶ Calendar events (preview → confirm)
+```
+
+- **Category (hybrid).** Clear-cut **rules** run first (calendar invitation, ticket or case number,
+  unsubscribe footer or marketing sender, invoice or payslip). A **machine-learning model**
+  (TF-IDF word and character features, then logistic regression, using scikit-learn) gives
+  probabilities for all six categories. If the rule and the model disagree, or confidence is below
+  0.40, the email goes to the **Review Queue**. The reason shows the matched rule or the model's
+  strongest words.
+- **Action.** Ordered rules (auto-reply, receipt, newsletter, short thank-you, meeting,
+  follow-up, request or question, information), with the ML model as fallback.
+- **Priority.** A transparent **points system**: for example "needs a response" +30, urgent
+  wording +30, deadline soon +30, escalation +35, overdue +35, VIP sender +30 (only if a
+  reply is needed), promotion −100. A score of 60 or more is **High**; 30 or more is **Medium**.
+  All weights are in `smartinbox/config.py`.
+- **Deadline.** Explicit deadlines in the text are detected ("by end of day", "within 24 hours",
+  "by Friday", "by 12 December", "tomorrow morning"…). Otherwise the default for the priority
+  applies. Only emails needing a reply, follow-up or meeting action get a deadline. Replying in
+  Gmail marks the email *Done* on the next fetch.
+- **Reply drafts** are filled-in templates. No AI service is called and nothing is sent.
+
+The "AI" here is classical, explainable machine learning plus rules, not a large language model.
+That keeps it free, offline, repeatable and measurable.
+
+More detail: [docs/labelling_rubric.md](docs/labelling_rubric.md) (what "correct" means) and
+[docs/business_notes.md](docs/business_notes.md) (problem, AS-IS/TO-BE, alternatives, risks, costs).
+
+---
+
+## 9. Model results (synthetic data)
+
+Measured with `python -m smartinbox.evaluate` (seed 42). The settings were frozen, using
+cross-validation on the training emails only, before the test and challenge sets were scored once.
+Full tables: [docs/model_results.md](docs/model_results.md).
+
+| Hybrid model | Test set (175 emails, unseen templates) | Challenge set (42 hand-written emails) |
+|---|---|---|
+| Category accuracy | 81.1% | 85.7% |
+| Action accuracy | 97.1% | 78.6% |
+| Priority accuracy | 93.1% | 88.1% |
+| High-priority emails caught (recall) | 100% (26 of 26) | 100% (8 of 8) |
+| Sent to Review Queue | 18.3% | 28.6% |
+
+> ⚠️ **These are measured results on synthetic data, not real-world accuracy.** The same
+> author wrote the email templates, the rules and the challenge set, so the figures are
+> probably optimistic. They show the model working as designed. They do not show how
+> well it would do on a real inbox.
+
+---
+
+## 10. Safety and privacy
+
+- **Never sends, deletes or archives email.** There is no permission to send at all.
+- In Gmail it only adds or removes **`SmartInbox/…` labels**. In Calendar it only creates or updates
+  **`[SmartInbox]` events**, with no guests and no invitations.
+- **Preview first, typed confirmation second**, for every write.
+- **Account guard:** only the address in `SMARTINBOX_TEST_ACCOUNT` is accepted: at sign-in, each time the app connects, and the typed confirmation before a write must match it.
+- **Secrets stay on your laptop:** `credentials.json`, `token.json` and `.env` are in `.gitignore` and never uploaded.
+- Email data is stored locally in `data/smartinbox.db`. The Gmail & Calendar page has a button
+  to forget all local Gmail data. No email content is sent to any third-party AI service.
+- The synthetic emails use made-up people and reserved `.example` domains only.
+
+To disconnect Google completely: delete `token.json` and remove SmartInbox at
+<https://myaccount.google.com/permissions> (as the test account).
+
+---
+
+## 11. Limitations
+
+- Trained and evaluated on **synthetic** emails only. Real accuracy is unknown until it is tested on real, consented data.
+- English only. The deadline detector uses patterns and misses unusual wording or time zones.
+- Corrections in the Review Queue are stored and logged, but the model does not retrain from them yet.
+- Gmail and Calendar have been tested with fakes, not yet against a live account (see the live checklist).
+- Google Testing-mode sign-ins expire after about 7 days.
+- The Windows `.bat` files were written carefully but could only be test-run on Linux by the developer.
+  Please report anything that fails.
+
+---
+
+## 12. Project structure
+
+```
+app.py                     Starts the app and the page menu
+views/                     The five pages (model_demo, inbox, review_queue, timeline, gmail_calendar)
+smartinbox/
+  config.py                All settings (categories, priority points, deadlines, Google scopes)
+  data_generator.py        Creates the 600 synthetic emails
+  text_utils.py            Text cleaning helpers
+  classifier.py            Category rules + ML model (hybrid)
+  actions.py               Action rules
+  priority.py              Priority points system
+  scheduler.py             Reply-by deadlines and Timeline buckets
+  pipeline.py              Runs all of the above on a set of emails
+  evaluate.py              Measures accuracy, writes docs/model_results.md
+  database.py              SQLite storage (emails, predictions, tracking, feedback)
+  reply_suggester.py       Reply draft templates
+  email_source.py          Reads emails from the CSV or from Gmail
+  services.py, ui.py       Glue between the pages and the logic
+  gmail_auth.py            One-time Google sign-in (connect_gmail.bat)
+  gmail_client.py          Reads Gmail, manages labels
+  labeler.py               Label preview and apply
+  calendar_client.py       Calendar preview and create/update
+  seed_test_inbox.py       Copies synthetic emails into the test inbox (load_test_emails.bat)
+data/                      synthetic_emails.csv, challenge_set.csv (+ smartinbox.db, created locally)
+scripts/                   make_challenge_set.py
+tests/                     Automated tests (pytest)
+docs/                      Google setup guide, live checklist, rubric, business notes, results, screenshots
+*.bat                      Windows double-click helpers
+requirements.txt           Exact package versions
+.env.example               Template for your private .env settings
+```
+
+---
+
+## 13. Mac / Linux commands
+
+```bash
+python3 -m venv .venv
+```
+```bash
+.venv/bin/pip install -r requirements.txt
+```
+```bash
+cp .env.example .env
+```
+```bash
+.venv/bin/streamlit run app.py
+```
+```bash
+.venv/bin/python -m smartinbox.gmail_auth
+```
+```bash
+.venv/bin/python -m smartinbox.seed_test_inbox --count 40
+```
+```bash
+.venv/bin/python -m pytest -q
+```
+
+---
+
+*Built as an MBA Business Digital Transformation project. Synthetic data only in the public demo.*

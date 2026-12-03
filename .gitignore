@@ -1,0 +1,21 @@
+# Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local database (rebuilt automatically from the synthetic CSV)
+data/smartinbox.db
+data/*.db-journal
+
+# SECRETS – never commit these
+credentials.json
+client_secret*.json
+token.json
+.env
+.streamlit/secrets.toml
+
+# OS clutter
+.DS_Store
+Thumbs.db

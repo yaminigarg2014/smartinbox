@@ -1,0 +1,2943 @@
+email_id,template_id,split,sender_name,sender_email,subject,body,received_at,is_replied,true_category,true_action,true_priority,flags,ambiguous
+SYN-0401,F01,train,Nina Petrova,nina.petrova@meridian.example,Invoice INV-54734 awaiting your approval,"Alex,
+
+Invoice INV-54734 from DataNest for £37,341 is awaiting your approval in the finance system. Please approve or reject it. Please let me know by Thursday.
+
+Thanks,
+Nina",2026-12-04T09:06,0,Finance,Reply required,Medium,,0
+SYN-0132,W08,test,HR Team,hr@meridian.example,Reminder: timesheets still pending,"Dear Alex Morgan,
+
+Reminder that this month's timesheets are still pending from your team. Please make sure they are submitted. No rush - by the end of next week is fine.
+
+Regards,
+HR Team",2026-12-04T08:43,0,Work,Follow-up required,Medium,,0
+SYN-0101,CS03,train,Marcus Lee,marcus.lee@harbourview.example,Duplicate charge on INV-75972,"I've been charged twice for invoice INV-75972 (£34,947). Please refund the duplicate payment.
+
+Kind regards,
+Marcus Lee",2026-12-04T08:36,0,Customer Support,Reply required,Medium,,1
+SYN-0038,W02,train,Mei Lin,mei.lin@meridian.example,Re: Approval needed: Evergreen budget,"Hello Alex,
+
+I need your approval on the revised budget for Evergreen (£9,719). Can you confirm you are happy with it?
+
+Best,
+Mei",2026-12-04T08:35,0,Work,Reply required,Medium,,0
+SYN-0265,PR06,train,BookBarn,news@bookbarn.example,Fly to Barcelona for less,"Hi there,
+
+Flash sale! Return flights to Barcelona from just £59. Limited seats available.",2026-12-04T08:22,0,Promotions,No action,Low,,0
+SYN-0099,M03,train,Daniel Okafor,daniel.okafor@northpeak.example,Reschedule: Phoenix review,"Hello Alex,
+
+Something has come up and I need to move our Phoenix review. Would Friday at 16:00 work instead? Please let me know by Friday.
+
+Kind regards,
+Daniel Okafor",2026-12-04T08:08,0,Meetings,Meeting/scheduling action,High,vip,0
+SYN-0536,M06,train,Jonas Weber,jonas.weber@meridian.example,Updated agenda for Friday's meeting,"Hi Alex,
+
+Please find the updated agenda for Friday's meeting attached. We will cover the Phoenix timeline first.
+
+Thanks,
+Jonas",2026-12-04T08:06,0,Meetings,Information only,Low,vip,0
+SYN-0346,PR09,train,BookBarn,news@bookbarn.example,Members earn double points this month,"This month members earn double points on every purchase. Start shopping to collect yours.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-12-04T07:55,0,Promotions,No action,Low,,0
+SYN-0290,W11,train,Aisha Khan,aisha.khan@meridian.example,Escalation: Northstar delays,"Tallis Group has raised serious concerns about delays on Northstar and wants a call with you. Can you advise how we respond?
+
+Kind regards,
+Aisha Khan",2026-12-04T06:46,0,Work,Reply required,High,escalation,0
+SYN-0502,M04,test,Aisha Khan,aisha.khan@meridian.example,Accepted: Cobalt sync,"Hello Alex,
+
+Aisha Khan has accepted this invitation.
+
+Kind regards,
+Aisha Khan",2026-12-04T06:05,0,Meetings,No action,Low,,0
+SYN-0190,PR02,train,FitLife,promos@fitlife.example,URGENT: your exclusive offer expires today,"Your exclusive member discount expires today. Don't miss out - claim it now!
+
+You are receiving this email becasue you signed up at FitLife. Unsubscribe | Manage preferences",2026-12-04T01:33,0,Promotions,No action,Low,,1
+SYN-0580,PR12,train,TravelWise,offers@travelwise.example,Final hours! Black Friday deals,"These Black Friday deals end in a few hours. Up to 25% off top brands.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-12-04T01:24,0,Promotions,No action,Low,,0
+SYN-0441,PR05,train,TravelWise,offers@travelwise.example,New arrivals picked for you,"Hello Alex,
+
+We've picked some new arrivals we think you'll love. Take a look today.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-12-04T00:04,0,Promotions,No action,Low,,0
+SYN-0533,P09,train,Leo Martins,leo.martins@example.net,Are you coming to the wedding?,"Hey Alex!
+
+Please let us know if you can come to the wedding on 14 April. We need final numbers soon. No rush - by the end of next week is fine.
+
+Cheers, Leo",2026-12-03T18:31,0,Personal,Reply required,Low,,0
+SYN-0411,W10,test,Meridian Communications,comms@meridian.example,Fwd: New travel policy,"---------- Forwarded message ---------
+From: Aisha Khan
+
+Hello,
+
+Please note the updated guidelines are now available on the intranet. They take effcet from 10 April.
+
+Regards,
+Meridian Communications",2026-12-03T18:12,0,Work,Information only,Low,,0
+SYN-0446,W02,train,Aisha Khan,aisha.khan@meridian.example,Atlas budget - need your OK,"I need your approval on the revised budget for Atlas (£27,304). Can you confirm you are happy with it?
+
+Cheers,
+Aisha",2026-12-03T17:19,0,Work,Reply required,Medium,,0
+SYN-0569,CS06,train,George Brown,george.brown@kestrel-logistics.example,How do I export the monthly report?,"Hi Alex,
+
+How do I export the monthly report to Excel? I couldn't find the option anywhere. We need an answer today if possible.
+
+Thanks,
+George",2026-12-03T17:03,1,Customer Support,Reply required,High,deadline_soon,0
+SYN-0402,CS07,train,Marcus Lee,marcus.lee@harbourview.example,Chasing ticket #67839,"Hi Alex,
+
+I contcated you last week about tciket #67839 but haven't heard back. Is there an update?
+
+Best,
+Marcus",2026-12-03T16:37,1,Customer Support,Follow-up required,Medium,,0
+SYN-0019,CS10,train,CloudVault Support,support-noreply@cloudvault.example,please confirm the fix,"We are waiting for your confirmation that the fix for ticket #28776 works. The ticket will close automatically in 3 days.
+
+This is an automated message. Please do not reply directly.",2026-12-03T15:42,0,Customer Support,Follow-up required,Medium,,0
+SYN-0034,CS11,test,CloudVault Support,support-noreply@cloudvault.example,Planned downtime Wednesday,"Our service will be unavailable on Wednesday from 22:00 to 23:00 for planned maintenance.
+
+This is an automated message. Please do not reply directly.",2026-12-03T15:38,0,Customer Support,Information only,Low,,0
+SYN-0150,W13,train,Mei Lin,mei.lin@meridian.example,Notes from the Bluebird workshop,"Attached are the notes from yesterday's workshop. The key decisions are summarised on page one.
+
+Kind regards,
+Mei Lin",2026-12-03T15:15,0,Work,Information only,Low,,0
+SYN-0143,W08,test,HR Team,hr@meridian.example,reminder: timesheets still pending,"Hello,
+
+Reminder that this month's tiemsheets are still pendnig from your team. Please make sure they are submitted.
+
+Regards,
+HR Team",2026-12-03T14:17,1,Work,Follow-up required,Medium,,0
+SYN-0504,P10,train,Mum,mum.morgan@example.net,Video call Sunday?,"Hi love,
+
+Shall we do a video call this weekend? Tell me what time suits you.
+
+Speak soon",2026-12-03T14:17,0,Personal,Meeting/scheduling action,Low,,0
+SYN-0510,CS05,train,IT Service Desk,itdesk@meridian.example,Ticket #25338 resolved,"We have marked ticket #25338 as resolved. If the problem comes back, reply to reopen it.
+
+This is an automated message. Please do not reply directly.",2026-12-03T14:04,0,Customer Support,No action,Low,,0
+SYN-0175,CS09,test,George Brown,george.brown@kestrel-logistics.example,Platform outage,"Hello Alex,
+
+Your platform has been down for an hour and we cannot process any orders. This is cirtical for us, please respond immediately.
+
+Thanks,
+George",2026-12-03T13:45,0,Customer Support,Reply required,High,urgent,0
+SYN-0271,CS02,train,George Brown,george.brown@kestrel-logistics.example,Re: Complaint - no response,"Alex,
+
+This is the third time I've raised this issue and nobody has replied. I am very disappointed and will escalate this if it isn't resolved.
+
+Kind regards,
+George Brown",2026-12-03T13:38,0,Customer Support,Reply required,High,escalation,0
+SYN-0469,CS12,train,Fatima Noor,fatima.noor@silverline.example,Cancel my subscription,"Hi Alex,
+
+Please cancel my subscription at the end of this month and confirm by email.
+
+Thanks,
+Fatima",2026-12-03T13:14,0,Customer Support,Reply required,Medium,,1
+SYN-0473,F13,train,Accounts Payable,accounts.payable@meridian.example,Refund approval for Tallis Group,"Hello Alex,
+
+Tallis Group asked for a refund of £44,814. Can you approve it so we can process it this week?
+
+Best,
+Accounts",2026-12-03T13:07,1,Finance,Reply required,Medium,,1
+SYN-0181,PR11,train,TravelWise,offers@travelwise.example,Tell us about your order,"Hello Alex,
+
+Thanks for your recent order #A8364. Tell us how we did and get entered into our prize draw.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Mangae preferences",2026-12-03T12:57,0,Promotions,No action,Low,,1
+SYN-0364,W10,test,Meridian Communications,comms@meridian.example,Policy update: remote working guidelines,"Hello,
+
+Please note the updated guidelines are now available on the intranet. They take effect from 18 September.
+
+Kind regards,
+The Accounts Team",2026-12-03T12:56,0,Work,Information only,Low,,0
+SYN-0160,M01,train,Priya Raman,priya.raman@meridian.example,Invitation: Cobalt kick-off @ Wednesday 10:00,"Hi Alex,
+
+You have been invited to the Cobalt kick-off on Wednesday at 10:00. Please accept or decline the invitation.
+
+Thanks,
+Priya",2026-12-03T12:42,1,Meetings,Meeting/scheduling action,High,vip,0
+SYN-0158,F05,train,Accounts Payable,accounts.payable@meridian.example,Question about claim EXP-9078,"Hi Alex,
+
+Your expense claim EXP-9078 includes a receipt for £1,984 without a description. Can you tell us what it was for? Could you get back to me within 24 hours?
+
+Best,
+Accounts",2026-12-03T12:33,0,Finance,Reply required,High,deadline_soon,0
+SYN-0566,W14,train,Sara Novak,sara.novak@meridian.example,Need your input on hiring,"Alex,
+
+We have two final candidates for the analyst role. Which one would you prefer we make an offer to? Any time before 26 September is fine.
+
+Kind regards,
+Sara Novak",2026-12-03T10:15,0,Work,Reply required,Medium,,0
+SYN-0253,W07,test,Tom Becker,tom.becker@meridian.example,Thank you!,"Alex,
+
+Thanks for helping me with the Evergreen analysis yesterday. Much appreciated!
+
+Cheers,
+Tom",2026-12-03T09:59,0,Work,No action,Low,,0
+SYN-0429,CS07,train,George Brown,george.brown@kestrel-logistics.example,Any update on my request?,"Hi Alex,
+
+I contacted you last week about ticket #39301 but haven't heard back. Is there an update?
+
+Best,
+George",2026-12-03T09:58,0,Customer Support,Follow-up required,Medium,,0
+SYN-0591,M05,train,Tom Becker,tom.becker@meridian.example,Declined: team lunch,"Hi Alex,
+
+Tom Becker has declined this invitation.
+
+Cheers,
+Tom",2026-12-03T09:35,0,Meetings,No action,Low,,0
+SYN-0036,F09,train,Finance System,finance-noreply@meridian.example,PO PO-9311 sent to OfficeLine,"Purchase order PO-9311 for £39,030 has been created and sent to OfficeLine.
+
+This is an automated message. Please do not reply directly.",2026-12-03T09:12,0,Finance,Information only,Low,,0
+SYN-0589,PR01,train,BookBarn,news@bookbarn.example,Weekend sale: 50% off,"Hello Alex,
+
+Enjoy 50% off everything this weekend only. Shop now before your favourites sell out.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-12-03T09:12,0,Promotions,No action,Low,,0
+SYN-0543,CS10,train,CloudVault Support,support-noreply@cloudvault.example,Please confirm the fix,"We are waiting for your confirmation that the fix for ticket #84411 works. The ticket will close automatically in 3 days.
+
+This is an automated message. Please do not reply directly.",2026-12-03T08:58,0,Customer Support,Follow-up required,Medium,,0
+SYN-0124,PR03,test,TravelWise,offers@travelwise.example,last chance: free delivery ends at midnight,"Hi there,
+
+Free delivery on all orders ends at midnight. Order now to save.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-12-03T07:49,0,Promotions,No action,Low,,0
+SYN-0600,PR12,train,FitLife,promos@fitlife.example,Black Friday ends soon,"Hello Alex,
+
+These Black Friday deals end in a few hours. Up to 50% off top brands.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-12-03T07:41,0,Promotions,No action,Low,,0
+SYN-0592,PR05,train,TechGear Weekly,newsletter@techgear.example,New arrivals picked for you,"Hi there,
+
+We've picekd some new arrivlas we think you'll love. Take a look today.",2026-12-03T06:34,0,Promotions,No action,Low,,0
+SYN-0120,PR08,train,FitLife,promos@fitlife.example,Free webinar invitation,"Join our free webinar on how AI is changing finance teams. Register today to save your seat.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-12-03T03:42,0,Promotions,No action,Low,,1
+SYN-0324,PR14,test,BookBarn,news@bookbarn.example,Recommended reads for you,"Hi there,
+
+Based on your recent browsing, here are some books we think you'll enjoy.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-12-03T00:22,0,Promotions,No action,Low,,0
+SYN-0396,PR03,test,BookBarn,news@bookbarn.example,Free delivery ends tonight,"Hi there,
+
+Free delivery on all orders ends at midnight. Order now to save.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-12-02T23:51,0,Promotions,No action,Low,,0
+SYN-0296,P05,train,Chris Patel,chris.patel@example.net,Thank you so much,"Hey Alex!
+
+Thanks for the lovely present, it was really thoughtful of you.
+
+Chris",2026-12-02T23:23,0,Personal,No action,Low,,0
+SYN-0512,P02,train,Mum,mum.morgan@example.net,Call me when you can,"Hi Alex,
+
+Please call me as soon as you can. Dad has been taken to hospital - nothing too serious but I'd like to talk.
+
+Speak soon",2026-12-02T20:09,0,Personal,Reply required,High,emergency,1
+SYN-0251,PR11,train,BookBarn,news@bookbarn.example,How did we do? Rate order #A7251,"Hello Alex,
+
+Thanks for your recent order #A7251. Tell us how we did and get entered into our prize draw.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-12-02T19:54,0,Promotions,No action,Low,,1
+SYN-0523,PR12,train,BookBarn,news@bookbarn.example,Black Friday ends soon,"Hi there,
+
+These Black Friday deals end in a few hours. Up to 50% off top brands.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-12-02T19:32,0,Promotions,No action,Low,,0
+SYN-0362,W04,train,Mei Lin,mei.lin@meridian.example,Status: Horizon week 3,"Hi Alex,
+
+Here is this week's status for Horizon: design is complete and testing starts on Tuesday. No action needed from you.
+
+Best,
+Mei",2026-12-02T18:47,0,Work,Information only,Low,,0
+SYN-0461,W14,train,Liam O'Connor,liam.oconnor@meridian.example,Analyst candidates,"Alex,
+
+We have two final candidates for the analyst role. Which one would you prefer we make an offer to?
+
+Thanks,
+Liam",2026-12-02T18:43,0,Work,Reply required,Medium,,0
+SYN-0123,W11,train,Mei Lin,mei.lin@meridian.example,Escalation: Bluebird delays,"Hello Alex,
+
+Northpeak has raised serious concerns about delays on Bluebird and wants a call with you. Can you advise how we respond?
+
+Thanks,
+Mei",2026-12-02T18:08,0,Work,Reply required,High,escalation,0
+SYN-0435,M03,train,Hannah Fischer,hannah.fischer@oakridge.example,Reschedule: Atlas review,"Hello Alex,
+
+Something has come up and I need to move our Atlas review. Would Tuesday at 14:00 work instead?
+
+Thanks,
+Hannah",2026-12-02T17:36,0,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0319,PR01,train,TravelWise,offers@travelwise.example,30% off everything this weekend,"Hello Alex,
+
+Enjoy 30% off everything this weekend only. Shop now before your favourites sell out.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-12-02T17:26,0,Promotions,No action,Low,,0
+SYN-0343,P04,train,Mum,mum.morgan@example.net,Birthday present for Mum,"Alex,
+
+What should we get Mum for her birthday? Let me know your ideas so I can order something.
+
+Love,
+Mum",2026-12-02T17:14,0,Personal,Reply required,Low,,0
+SYN-0397,W05,train,Priya Raman,priya.raman@meridian.example,feedback from brightwave,"Hello Alex,
+
+Sharing the feedback Brightwave gave us on Bluebird, for your information. Overall they were positive about the timeline.
+
+Cheers,
+Priya",2026-12-02T17:12,0,Work,Information only,Low,vip,1
+SYN-0383,W16,train,Hannah Fischer,hannah.fischer@oakridge.example,Check tab 3 please,"Alex,
+
+The nubmers in tab 3 don't match the summary. Can you check them before we send the pack to Tallis Group? No rush - by the end of next week is fine.
+
+Kind regards,
+Hannah Fiscehr",2026-12-02T16:36,1,Work,Reply required,Medium,,0
+SYN-0451,CS12,train,George Brown,george.brown@kestrel-logistics.example,Cancel my subscription,"Hello Alex,
+
+Please cancel my subscription at the end of this month and confirm by email.
+
+Thanks,
+George",2026-12-02T16:36,0,Customer Support,Reply required,Medium,,1
+SYN-0493,P05,train,Leo Martins,leo.martins@example.net,Thanks!,"Thanks for the lovely present, it was really thoughtful of you.
+
+Cheers, Leo",2026-12-02T16:35,0,Personal,No action,Low,,0
+SYN-0339,W11,train,Jonas Weber,jonas.weber@meridian.example,re: client escalation - tallis group,"Alex,
+
+Tallis Group has raised serious concerns about delays on Phoenix and wants a call with you. Can you advise how we respond?
+
+Cheers,
+Jonas",2026-12-02T16:30,0,Work,Reply required,High,escalation;vip,0
+SYN-0184,F03,test,First Harbor Bank,alerts@firstharbor-bank.example,Your monthly statement is ready,"Your statement for the account ending 5786 is now availalbe in online banking.
+
+This is an autmoated message. Please do not reply directly.",2026-12-02T16:26,0,Finance,Information only,Low,,0
+SYN-0288,M06,train,Priya Raman,priya.raman@meridian.example,Updated agenda for Friday's meeting,"Hi Alex,
+
+Please find the upadted agenda for Friday's meeting attached. We will cover the Cobalt timeline first.
+
+Best,
+Priya",2026-12-02T16:25,0,Meetings,Information only,Low,vip,0
+SYN-0574,W15,test,Tom Becker,tom.becker@meridian.example,automatic reply: phoenix,"Hello Alex,
+
+I am out of the ofifce until Thursday with limited access to email. For urgent matters please cotnact Mei Lin.
+
+Best,
+Tom",2026-12-02T16:14,0,Work,No action,Low,,1
+SYN-0454,PR09,train,ShopNest Deals,deals@shopnest.example,double points are back,"Hi there,
+
+This month members earn double points on every purchase. Start shopping to collect yours.",2026-12-02T16:08,0,Promotions,No action,Low,,0
+SYN-0045,F10,train,OfficeLine Invoices,invoices@officeline.example,Change of bank details,"Hello,
+
+We have changed our bank details. Please confirm you will update your records before the next payment run.
+
+Regards,
+OfficeLine Invoices",2026-12-02T15:58,1,Finance,Reply required,Medium,,0
+SYN-0323,CS10,train,IT Service Desk,itdesk@meridian.example,Waiting for your confirmation on ticket #69893,"We are waiting for your cnofirmation that the fix for ticket #69893 works. The ticket will close automatically in 3 days.
+
+This is an automated message. Please do not reply directly.",2026-12-02T15:48,1,Customer Support,Follow-up required,Medium,,0
+SYN-0220,P07,train,Leo Martins,leo.martins@example.net,Football this Sunday,"Hey Alex!
+
+Just letting you know football is on this Sunday at 10am at the usual pitch.
+
+Cheers, Leo",2026-12-02T15:42,0,Personal,Information only,Low,,0
+SYN-0450,CS11,test,CloudVault Support,support-noreply@cloudvault.example,Scheduled maintenance on Friday,"Our service will be unavailable on Friday from 22:00 to 23:00 for planned maintenance.
+
+This is an automated message. Please do not reply directly.",2026-12-02T15:37,0,Customer Support,Information only,Low,,0
+SYN-0551,W12,train,Emma Walsh,emma.walsh@brightwave.example,Re: Pending: sign-off on Evergreen scope,"Hi Alex,
+
+We are still waiting for your sign-off on the Evregreen scope document. The team cannot start until it is approved. We need an answer today if possible. It's quite urgent.
+
+Best,
+Emma",2026-12-02T15:35,0,Work,Follow-up required,High,deadline_soon;urgent,0
+SYN-0361,M05,train,Aisha Khan,aisha.khan@meridian.example,Declined: team lunch,"Hello Alex,
+
+Aisha Khan has declined this invitation.
+
+Kind regards,
+Aisha Khan",2026-12-02T15:30,0,Meetings,No action,Low,,0
+SYN-0014,W13,train,Liam O'Connor,liam.oconnor@meridian.example,Notes from the Evergreen workshop,"Hi Alex,
+
+Attached are the notes from yesterday's workshop. The key decisions are summarised on page one.
+
+Best,
+Liam",2026-12-02T15:23,0,Work,Information only,Low,,0
+SYN-0231,PR14,test,FitLife,promos@fitlife.example,Books we think you'll like,"Based on your recent browsing, here are some books we think you'll enjoy.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-12-02T15:22,0,Promotions,No action,Low,,0
+SYN-0468,F07,train,Accounts Payable,accounts.payable@meridian.example,Budget pack Q1,"Hi Alex,
+
+Please send your team's forecast numbers for Q1 so we can complete the budget pack. It's quite urgent.
+
+Cheers,
+Accounts",2026-12-02T15:11,0,Finance,Reply required,High,urgent,0
+SYN-0240,W16,train,Ravi Menon,ravi.menon@tallis-group.example,Check tab 3 please,"Alex,
+
+The numbers in tab 3 don't match the summary. Can you check them before we send the pack to Northpeak?
+
+Thanks,
+Ravi",2026-12-02T14:46,1,Work,Reply required,Medium,,0
+SYN-0060,F12,train,First Harbor Bank,alerts@firstharbor-bank.example,Unusual card activity detected,"We noticed an unusual transaction of £5,521 on your corporate card. If this was you, no further action is needed.
+
+This is an automated message. Please do not reply directly.",2026-12-02T13:23,0,Finance,Information only,Medium,security,1
+SYN-0321,CS03,train,Marcus Lee,marcus.lee@harbourview.example,duplicate charge on inv-48510,"I've been charged twice for invoice INV-48510 (£37,786). Please refund the duplicate payment.
+
+Cheers,
+Marcus",2026-12-02T13:04,1,Customer Support,Reply required,Medium,,1
+SYN-0159,PR11,train,ShopNest Deals,deals@shopnest.example,How did we do? Rate order #A6939,"Hi there,
+
+Thanks for your recent order #A6939. Tell us how we did and get entered into our prize draw.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-12-02T13:01,0,Promotions,No action,Low,,1
+SYN-0163,PR05,train,TravelWise,offers@travelwise.example,Fresh picks for you,"Hello Alex,
+
+We've picked some new arrivals we think you'll love. Take a look today.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-12-02T12:06,0,Promotions,No action,Low,,0
+SYN-0314,M11,train,Liam O'Connor,liam.oconnor@meridian.example,Quarterly review - pick a date,"Hi Alex,
+
+Please pick a date for your quarterly review. The options are Tuesday, Wednesday or Thursday.
+
+Cheers,
+Liam",2026-12-02T12:03,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0146,F03,test,First Harbor Bank,alerts@firstharbor-bank.example,Statement available,"Your statement for the acocunt ending 2047 is now availalbe in online banking.
+
+This is an automated message. Please do not reply directly.",2026-12-02T11:59,0,Finance,Information only,Low,,0
+SYN-0328,M05,train,Mei Lin,mei.lin@meridian.example,Declined: team lunch,"Alex,
+
+Mei Lin has delcined this invitation.
+
+Cheers,
+Mei",2026-12-02T11:25,0,Meetings,No action,Low,,0
+SYN-0419,F03,test,First Harbor Bank,alerts@firstharbor-bank.example,Statement available,"Your statement for the account ending 7978 is now available in online banking.
+
+This is an automated message. Please do not reply directly.",2026-12-02T11:00,0,Finance,Information only,Low,,0
+SYN-0078,W05,train,Priya Raman,priya.raman@meridian.example,Fwd: FYI: client feedback on Cobalt,"---------- Forwarded message ---------
+From: Tom Becker
+
+Hi Alex,
+
+Sharing the feedback Oakridge Partners gave us on Cobalt, for your information. Overall they were positive about the timeline.
+
+Thanks,
+Priya",2026-12-02T10:38,0,Work,Information only,Low,vip,1
+SYN-0222,F01,train,Nina Petrova,nina.petrova@meridian.example,Approval required: INV-61257,"Alex,
+
+Invoice INV-61257 from OfficeLine for £25,768 is awaiting your approval in the finance system. Please approve or reject it.
+
+Thanks,
+Nina",2026-12-02T10:24,0,Finance,Reply required,Medium,,0
+SYN-0351,W05,train,Priya Raman,priya.raman@meridian.example,Feedback from Brightwave,"Alex,
+
+Sharing the feedback Brightwave gave us on Horizon, for your information. Overall they were positive about the timeline.
+
+Best,
+Priya",2026-12-02T09:12,0,Work,Information only,Low,vip,1
+SYN-0474,W15,test,Aisha Khan,aisha.khan@meridian.example,Out of office: Aisha,"Hi Alex,
+
+I am out of the office until Wednesday with limited access to email. For urgent matters please contact Aisha Khan.
+
+Thanks,
+Aisha",2026-12-02T08:56,0,Work,No action,Low,,1
+SYN-0418,PR03,test,FitLife,promos@fitlife.example,Free delivery ends tonight,"Free delivery on all orders ends at midnight. Order now to save.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-12-02T08:42,0,Promotions,No action,Low,,0
+SYN-0208,W03,train,Tom Becker,tom.becker@meridian.example,Following up: Horizon report,"Hello Alex,
+
+Just following up on my earlier note about the Horizon report. Have you had a chance to look at it yet? Please reply by end of day today.
+
+Best,
+Tom",2026-12-02T08:38,1,Work,Follow-up required,High,deadline_soon,0
+SYN-0022,F07,train,Nina Petrova,nina.petrova@meridian.example,Q3 forecast - your numbers,"Hi Alex,
+
+Please send your team's forecast numbers for Q3 so we can complete the budget pack. Please let me know by Tuesday.
+
+Best,
+Nina",2026-12-02T08:28,1,Finance,Reply required,Medium,,0
+SYN-0564,F12,train,First Harbor Bank,alerts@firstharbor-bank.example,Security alert on your card,"We noticed an unusual transaction of £11,012 on your corporate card. If this was you, no further action is needed.
+
+This is an automated message. Please do not reply directly.",2026-12-02T08:10,0,Finance,Information only,Medium,security,1
+SYN-0029,W13,train,Carlos Diaz,carlos.diaz@meridian.example,Evergreen workshop write-up,"Hi Alex,
+
+Attached are the notes from yesterday's workshop. The key decisions are summarised on page one.
+
+Cheers,
+Carlos",2026-12-02T08:09,0,Work,Information only,Low,,0
+SYN-0546,M01,train,Mei Lin,mei.lin@meridian.example,Invitation: Phoenix kick-off @ Wednesday 15:30,"Hi Alex,
+
+You have been invited to the Phoenix kick-off on Wednesday at 15:30. Please accept or decline the invitation.
+
+Cheers,
+Mei",2026-12-02T08:03,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0211,PR08,train,BookBarn,news@bookbarn.example,Webinar: the future of AI in finance,"Hi there,
+
+Join our free webinar on how AI is changing finance teams. Register today to save your seat.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-12-02T07:13,0,Promotions,No action,Low,,1
+SYN-0268,PR08,train,BookBarn,news@bookbarn.example,free webinar invitation,"Join our free webinar on how AI is changing finance teams. Register today to save your seat.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-12-02T06:56,0,Promotions,No action,Low,,1
+SYN-0378,PR07,test,TravelWise,offers@travelwise.example,Still thinking it over?,"You left items in your basket. Complete your order now and get 10% off.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-12-02T04:39,0,Promotions,No action,Low,,0
+SYN-0348,PR09,train,FitLife,promos@fitlife.example,Members earn double points this month,"This month members earn double points on every purchase. Start shopping to collect yours.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-12-02T01:54,0,Promotions,No action,Low,,0
+SYN-0284,PR07,test,BookBarn,news@bookbarn.example,You left something in your basket,"Hi there,
+
+You left items in your basket. Complete your order now and get 10% off.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-12-02T01:38,0,Promotions,No action,Low,,0
+SYN-0148,M11,train,Carlos Diaz,carlos.diaz@meridian.example,Quarterly review - pick a date,"Hi Alex,
+
+Please pick a date for your quarterly review. The options are Friday, Tuesady or Thursday.
+
+Thanks,
+Carlos",2026-12-01T18:57,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0054,CS07,train,George Brown,george.brown@kestrel-logistics.example,Any update on my request?,"Hello Alex,
+
+I contacted you last week about ticket #37114 but haven't heard back. Is there an update? Please reply by end of day today.
+
+Thanks,
+George",2026-12-01T18:42,1,Customer Support,Follow-up required,High,deadline_soon,0
+SYN-0194,M10,train,Tom Becker,tom.becker@meridian.example,Room booking for Monday workshop,"Alex,
+
+Can you book a meeting room for the Summit workshop on Monday at 16:00 for eight people?
+
+Cheers,
+Tom",2026-12-01T18:25,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0525,M02,train,Mei Lin,mei.lin@meridian.example,30 mins this week?,"Are you free for 30 minutes this week to talk about Cobalt? Let me know what times suit you.
+
+Cheers,
+Mei",2026-12-01T18:04,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0518,F04,train,OfficeLine Invoices,invoices@officeline.example,Payment received - thank you,"Dear Alex Morgan,
+
+We have received your payment of £37,743 for invoice INV-91098. Thank you.
+
+Kind regards,
+The Accounts Team",2026-12-01T17:34,0,Finance,No action,Low,,0
+SYN-0021,M05,train,Priya Raman,priya.raman@meridian.example,Declined: team lunch,"Priya Raman has declined this invitation.
+
+Thanks,
+Priya",2026-12-01T17:09,0,Meetings,No action,Low,vip,0
+SYN-0515,W04,train,Sara Novak,sara.novak@meridian.example,Summit weekly status update,"Hi Alex,
+
+Here is this week's status for Summit: design is complete and testing starts on Friday. No action needed from you.
+
+Cheers,
+Sara",2026-12-01T17:09,0,Work,Information only,Low,,0
+SYN-0309,M02,train,Mei Lin,mei.lin@meridian.example,30 mins this week?,"Alex,
+
+Are you free for 30 miuntes this week to talk about Evergreen? Let me know what times suit you.
+
+Kind regards,
+Mei Lin",2026-12-01T15:59,0,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0173,W15,test,Priya Raman,priya.raman@meridian.example,Re: Out of office: Priya,"Hi Alex,
+
+I am out of the office until Thursday with limited access to email. For urgent matters please contact Carlos Diaz.
+
+Thanks,
+Priya",2026-12-01T15:58,0,Work,No action,Low,vip,1
+SYN-0221,W11,train,Liam O'Connor,liam.oconnor@meridian.example,Re: Client escalation - Tallis Group,"Hi Alex,
+
+Tallis Group has raised serious concerns about delays on Summit and wants a call with you. Can you advise how we respond?
+
+Thanks,
+Liam",2026-12-01T15:46,1,Work,Reply required,High,escalation,0
+SYN-0259,CS03,train,Olivia Grant,olivia.grant@greenleaf-retail.example,Duplicate charge on INV-21536,"Hello Alex,
+
+I've been charged twice for invoice INV-21536 (£11,273). Please refund the duplicate payment.
+
+Cheers,
+Olivia",2026-12-01T15:42,1,Customer Support,Reply required,Medium,,1
+SYN-0283,W03,train,Aisha Khan,aisha.khan@meridian.example,Following up: Northstar report,"Just following up on my earlier note about the Northstar report. Have you had a chance to look at it yet?
+
+Kind regards,
+Aisha Khan",2026-12-01T15:21,1,Work,Follow-up required,Medium,,0
+SYN-0367,F02,test,PrintHub Accounts,accounts@printhub.example,Payment overdue - INV-51894,"Dear customer,
+
+Our records show invoice INV-51894 for £32,887 is now 34 days overdue. Please arrange payment or tell us if there is an issue.
+
+Regards,
+PrintHub Accounts",2026-12-01T15:02,1,Finance,Follow-up required,High,overdue,0
+SYN-0102,W01,train,Priya Raman,priya.raman@meridian.example,Latest Cobalt slides?,"Hi Alex,
+
+Could you send me the latest version of the Cobalt slides? I want to review them before I meet Oakridge Partners.
+
+Kind regards,
+Priya Raman",2026-12-01T14:50,1,Work,Reply required,High,vip,0
+SYN-0308,F01,train,Accounts Payable,accounts.payable@meridian.example,Approval required: INV-59189,"Hi Alex,
+
+Invoice INV-59189 from DataNest for £15,502 is awaiting your approval in the finance system. Please approve or reject it.
+
+Best,
+Accounts",2026-12-01T14:31,0,Finance,Reply required,Medium,,0
+SYN-0275,W13,train,Carlos Diaz,carlos.diaz@meridian.example,Re: Evergreen workshop write-up,"Attached are the notes from yesterday's workshop. The key decisions are summarised on page one.
+
+Kind regards,
+Carlos Diaz",2026-12-01T13:57,0,Work,Information only,Low,,0
+SYN-0390,CS05,train,IT Service Desk,itdesk@meridian.example,Ticket #79582 resolved,"We have marked ticket #79582 as resolved. If the problem comes back, reply to reopen it.
+
+This is an automated message. Please do not reply directly.",2026-12-01T13:53,0,Customer Support,No action,Low,,0
+SYN-0210,M13,train,Tom Becker,tom.becker@meridian.example,bluebird review cancelled,"Alex,
+
+The Bluebird review on Tuesday has been cancelled. I will send a new invite once we have the data.
+
+Thanks,
+Tom",2026-12-01T12:49,0,Meetings,Information only,Low,,0
+SYN-0404,W06,test,Aisha Khan,aisha.khan@meridian.example,Draft proposal for Oakridge Partners,"I've attached my draft proposal for Oakridge Partners. Could you review it and let me know your comments? No rush - by the end of next week is fine.
+
+Kind regards,
+Aisha Khan",2026-12-01T12:24,0,Work,Reply required,Medium,,0
+SYN-0395,W02,train,Mei Lin,mei.lin@meridian.example,Approval needed: Northstar budget,"I need your approval on the revised budget for Northstar (£24,996). Can you confirm you are happy with it?
+
+Best,
+Mei",2026-12-01T12:19,0,Work,Reply required,Medium,,0
+SYN-0057,M04,test,Priya Raman,priya.raman@meridian.example,Accepted: Horizon weekly,"Hi Alex,
+
+Priya Raman has accepted this invitation.
+
+Cheers,
+Priya",2026-12-01T11:51,0,Meetings,No action,Low,vip,0
+SYN-0161,W08,test,Meridian Communications,comms@meridian.example,Timesheet reminder,"Hello,
+
+Reminder that this month's timesheets are still pending from your team. Please make sure they are submitted. Please let me know by Monday.
+
+Regards,
+Meridian Communications",2026-12-01T11:26,1,Work,Follow-up required,Medium,,0
+SYN-0298,W01,train,Priya Raman,priya.raman@meridian.example,Latest Cobalt slides?,"Alex,
+
+Could you send me the latest version of the Cobalt slides? I want to review them before I meet Northpeak. Please let me know by Wednesday.
+
+Thanks,
+Priya",2026-12-01T11:17,0,Work,Reply required,High,vip,0
+SYN-0201,PR07,test,TravelWise,offers@travelwise.example,You left something in your basket,"Hi there,
+
+You left items in your basket. Complete your order now and get 10% off.",2026-12-01T11:05,0,Promotions,No action,Low,,0
+SYN-0452,CS12,train,Marcus Lee,marcus.lee@harbourview.example,cancel my subscription,"Alex,
+
+Please cancel my subscription at the end of this month and confirm by email.
+
+Kind regards,
+Marcus Lee",2026-12-01T11:02,0,Customer Support,Reply required,Medium,,1
+SYN-0522,W12,train,Hannah Fischer,hannah.fischer@oakridge.example,Still waiting on scope sign-off,"Alex,
+
+We are still waiting for your sign-off on the Evergreen scope document. The team cannot start until it is approved.
+
+Thanks,
+Hannah",2026-12-01T10:44,0,Work,Follow-up required,Medium,,0
+SYN-0243,PR02,train,TravelWise,offers@travelwise.example,Act now - offer ends today,"Hi there,
+
+Your exclusive member discount expires today. Don't miss out - claim it now!
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-12-01T10:39,0,Promotions,No action,Low,,1
+SYN-0467,F09,train,Finance System,finance-noreply@meridian.example,PO PO-3280 sent to CloudVault,"Purchase order PO-3280 for £37,582 has been created and sent to CloudVault.
+
+This is an automated message. Please do not reply directly.",2026-12-01T10:38,0,Finance,Information only,Low,,0
+SYN-0287,P04,train,Mum,mum.morgan@example.net,Re: Mum's birthday,"Alex,
+
+What should we get Mum for her birthday? Let me know your ideas so I can order something. Could you get back to me within 24 hours?
+
+Mum x",2026-12-01T09:54,0,Personal,Reply required,Medium,deadline_soon,0
+SYN-0179,M14,train,Sara Novak,sara.novak@meridian.example,Coffee catch-up?,"Hi Alex,
+
+Fancy a coffee catch-up next week? Let me know a day that works for you.
+
+Kind regards,
+Sara Novak",2026-12-01T09:47,0,Meetings,Meeting/scheduling action,Low,,0
+SYN-0542,W04,train,Mei Lin,mei.lin@meridian.example,Status: Bluebird week 4,"Alex,
+
+Here is this week's status for Bluebird: design is complete and testing starts on Thursday. No action needed from you.
+
+Best,
+Mei",2026-12-01T09:39,0,Work,Information only,Low,,0
+SYN-0457,CS10,train,IT Service Desk,itdesk@meridian.example,Please confirm the fix,"We are waiting for your confirmation that the fix for ticket #40002 works. The ticket will close automatically in 3 days.
+
+This is an automated message. Please do not reply directly.",2026-12-01T09:05,1,Customer Support,Follow-up required,Medium,,0
+SYN-0568,M01,train,Priya Raman,priya.raman@meridian.example,Invitation: Bluebird planning,"Alex,
+
+You have been invited to the Bluebird kick-off on Wednesday at 10:00. Please accept or decline the invitation.
+
+Thanks,
+Priya",2026-12-01T08:33,0,Meetings,Meeting/scheduling action,High,vip,0
+SYN-0443,PR04,train,BookBarn,news@bookbarn.example,Your weekly tech digest,"Here are this week's top stories: new laptops, AI tools for small business and the best budget phones.",2026-12-01T04:28,0,Promotions,Information only,Low,,0
+SYN-0432,PR01,train,BookBarn,news@bookbarn.example,Weekend sale: 50% off,"Hello Alex,
+
+Enjoy 50% off everything this weekend only. Shop now bfeore your favouirtes sell out.",2026-12-01T04:15,0,Promotions,No action,Low,,0
+SYN-0594,PR01,train,TechGear Weekly,newsletter@techgear.example,30% off everything this weekend,"Hi there,
+
+Enjoy 30% off everything this weekend only. Shop now before your favourites sell out.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-12-01T01:42,0,Promotions,No action,Low,,0
+SYN-0375,P07,train,Leo Martins,leo.martins@example.net,Football this Sunday,"Just letting you know football is on this Sunday at 10am at the usual pitch.
+
+Leo",2026-12-01T01:14,0,Personal,Information only,Low,,0
+SYN-0333,P05,train,Sophie Turner,sophie.turner@example.net,Thank you so much,"Hey Alex!
+
+Thanks for the lovely present, it was really thoughtful of you.
+
+Cheers, Sophie",2026-11-30T23:14,0,Personal,No action,Low,,0
+SYN-0233,PR04,train,ShopNest Deals,deals@shopnest.example,This week in tech,"Hi there,
+
+Here are this week's top stories: new laptops, AI tools for small business and the best budget phones.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-30T21:31,0,Promotions,Information only,Low,,0
+SYN-0255,PR06,train,TechGear Weekly,newsletter@techgear.example,Fly to Rome for less,"Hello Alex,
+
+Flash sale! Return flights to Rome from just £39. Limited seats available.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-30T21:12,0,Promotions,No action,Low,,0
+SYN-0246,PR06,train,TechGear Weekly,newsletter@techgear.example,Fly to Lisbon for less,"Hi there,
+
+Flash sale! Return flights to Lisbon from just £79. Limited seats available.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-30T19:30,0,Promotions,No action,Low,,0
+SYN-0456,PR03,test,TechGear Weekly,newsletter@techgear.example,Free delivery ends tonight,"Hello Alex,
+
+Free delivery on all orders ends at midnight. Order now to save.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-30T19:25,0,Promotions,No action,Low,,0
+SYN-0203,CS05,train,IT Service Desk,itdesk@meridian.example,Ticket #63602 resolved,"We have marked ticket #63602 as resolved. If the prbolem comes back, reply to reopen it.
+
+This is an automated message. Please do not reply directly.",2026-11-30T18:54,0,Customer Support,No action,Low,,0
+SYN-0573,PR05,train,FitLife,promos@fitlife.example,Fresh picks for you,"We've picked some new arrivals we think you'll love. Take a look today.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-30T18:45,0,Promotions,No action,Low,,0
+SYN-0460,F10,train,CloudVault Billing,billing@cloudvault.example,Change of bank details,"Dear customer,
+
+We have changed our bank details. Please confirm you will update your records before the next payment run.
+
+Kind regards,
+The Accounts Team",2026-11-30T18:12,1,Finance,Reply required,Medium,,0
+SYN-0006,W15,test,Priya Raman,priya.raman@meridian.example,Re: Out of office: Priya,"Alex,
+
+I am out of the office until Friday with limited access to email. For urgent matters please contact Tom Becker.
+
+Thanks,
+Priya",2026-11-30T17:58,0,Work,No action,Low,vip,1
+SYN-0169,F11,test,PrintHub Accounts,accounts@printhub.example,Receipt for your subscription,"Dear customer,
+
+Thanks for your payment of £17,054. This email is your receipt.
+
+Regards,
+PrintHub Accounts",2026-11-30T17:47,0,Finance,No action,Low,,1
+SYN-0562,W01,train,Aisha Khan,aisha.khan@meridian.example,Latest Evergreen slides?,"Hi Alex,
+
+Could you send me the latest version of the Evergreen slides? I want to review them before I meet Greenleaf Retail.
+
+Best,
+Aisha",2026-11-30T17:14,0,Work,Reply required,Medium,,0
+SYN-0357,CS03,train,Fatima Noor,fatima.noor@silverline.example,Charged twice for invoice INV-17938,"Hello Alex,
+
+I've been charged twice for invoice INV-17938 (£19,493). Please refund the duplicate payment.
+
+Kind regards,
+Fatima Noor",2026-11-30T17:08,1,Customer Support,Reply required,Medium,,1
+SYN-0575,PR10,train,FitLife,promos@fitlife.example,FitLife newsletter - July edition,"Welcome to our July newsletter: product news, customer stories and upcoming events.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-30T16:41,0,Promotions,Information only,Low,,0
+SYN-0213,W02,train,Liam O'Connor,liam.oconnor@meridian.example,Summit budget - need your OK,"Hi Alex,
+
+I need your approval on the revised budget for Summit (£47,415). Can you confirm you are happy with it?
+
+Kind regards,
+Liam O'Connor",2026-11-30T16:38,1,Work,Reply required,Medium,,0
+SYN-0519,W08,test,Meridian Communications,comms@meridian.example,Reminder: timesheets still pending,"Dear customer,
+
+Reminder that this month's timesheets are still pending from your team. Please make sure they are submitted. Could you get back to me within 24 hours?
+
+Regards,
+Meridian Communications",2026-11-30T16:35,1,Work,Follow-up required,High,deadline_soon,0
+SYN-0438,W12,train,Hannah Fischer,hannah.fischer@oakridge.example,Re: Still waiting on scope sign-off,"We are still waiting for your sign-off on the Cobalt scope document. The team cannot start until it is approved. Please let me know by Wednesday.
+
+Thanks,
+Hannah",2026-11-30T16:12,1,Work,Follow-up required,Medium,,0
+SYN-0385,M12,test,Tom Becker,tom.becker@meridian.example,Reminder: Horizon sync at 11:00,"Alex,
+
+This is a reminder that the Horizon sync starts at 11:00 today. The dial-in details are in the invite.
+
+Thanks,
+Tom",2026-11-30T15:56,0,Meetings,Information only,Low,,0
+SYN-0187,M14,train,Priya Raman,priya.raman@meridian.example,Coffee catch-up?,"Hi Alex,
+
+Fancy a coffee catch-up next week? Let me know a day that works for you.
+
+Best,
+Priya",2026-11-30T15:40,1,Meetings,Meeting/scheduling action,High,vip,0
+SYN-0590,W10,test,HR Team,hr@meridian.example,Policy update: remote working guidelines,"Dear Alex Morgan,
+
+Please note the updated guidelines are now available on the intranet. They take effect from 14 February.
+
+Kind regards,
+The Accounts Team",2026-11-30T15:18,0,Work,Information only,Low,,0
+SYN-0074,P05,train,Chris Patel,chris.patel@example.net,Thanks!,"Hi Alex,
+
+Thanks for the lovely present, it was really thoughtful of you.
+
+Cheers, Chris",2026-11-30T15:03,0,Personal,No action,Low,,0
+SYN-0547,W03,train,Aisha Khan,aisha.khan@meridian.example,Re: Evergreen report,"Just following up on my earlier note about the Evergreen report. Have you had a chance to look at it yet? Could you get back to me within 24 hours?
+
+Kind regards,
+Aisha Khan",2026-11-30T14:46,1,Work,Follow-up required,High,deadline_soon,0
+SYN-0366,CS02,train,George Brown,george.brown@kestrel-logistics.example,Very disappointed with the service,"Hi Alex,
+
+This is the third time I've rasied this issue and nobdoy has replied. I am very disappointed and will escalate this if it isn't resolved.
+
+Thanks,
+George",2026-11-30T14:23,1,Customer Support,Reply required,High,escalation,0
+SYN-0216,F06,train,Payroll,payroll-noreply@meridian.example,Payslip for December available,"Your payslip for December is now available on the HR portal.
+
+This is an automated message. Please do not reply directly.",2026-11-30T14:07,0,Finance,Information only,Low,,0
+SYN-0304,M07,train,Hannah Fischer,hannah.fischer@oakridge.example,Availability for a call,"Hi Alex,
+
+Tallis Group would like a call next week. Could you share two or three slots when you are available? No rush - by the end of next week is fine.
+
+Best,
+Hannah",2026-11-30T13:43,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0017,F05,train,Nina Petrova,nina.petrova@meridian.example,Question about claim EXP-2323,"Your expense claim EXP-2323 includes a receipt for £46,807 without a description. Can you tell us what it was for? No rush - by the end of next week is fine.
+
+Thanks,
+Nina",2026-11-30T13:42,1,Finance,Reply required,Medium,,0
+SYN-0096,PR08,train,ShopNest Deals,deals@shopnest.example,Free webinar invitation,"Hello Alex,
+
+Join our free webinar on how AI is changing finance teams. Register today to save your seat.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-30T13:23,0,Promotions,No action,Low,,1
+SYN-0541,P09,train,Chris Patel,chris.patel@example.net,Wedding RSVP,"Hey,
+
+Please let us know if you can come to the wedding on 9 January. We need final nubmers soon. No rush - by the end of next week is fine.
+
+Cheers, Chris",2026-11-30T12:17,1,Personal,Reply required,Low,,0
+SYN-0535,F05,train,Nina Petrova,nina.petrova@meridian.example,Expense claim EXP-4810 query,"Alex,
+
+Your expense claim EXP-4810 includes a receipt for £1,032 without a description. Can you tell us what it was for? Please let me know by Tuesday.
+
+Best,
+Nina",2026-11-30T12:04,1,Finance,Reply required,Medium,,0
+SYN-0442,F01,train,Nina Petrova,nina.petrova@meridian.example,Approval required: INV-90511,"Invoice INV-90511 from CloudVault for £23,832 is awaiting your approval in the finance system. Please approve or reject it. Could you get back to me within 24 hours?
+
+Cheers,
+Nina",2026-11-30T11:03,1,Finance,Reply required,High,deadline_soon,0
+SYN-0052,F11,test,OfficeLine Invoices,invoices@officeline.example,Receipt for your subscription,"Hello,
+
+Thanks for your payment of £31,512. This email is your receipt.
+
+Kind regards,
+The Accounts Team",2026-11-30T10:45,0,Finance,No action,Low,,1
+SYN-0407,W16,train,Daniel Okafor,daniel.okafor@northpeak.example,Re: Check tab 3 please,"Hi Alex,
+
+The numbers in tab 3 don't match the summary. Can you check them before we send the pack to Northpeak? We need an answer today if possible.
+
+Cheers,
+Daniel",2026-11-30T10:25,1,Work,Reply required,High,deadline_soon;vip,0
+SYN-0067,CS08,train,Fatima Noor,fatima.noor@silverline.example,Uploading several files,"Hi Alex,
+
+Is it possible to upolad several files at once? It would save my team a lot of time.
+
+Best,
+Fatima",2026-11-30T10:01,0,Customer Support,Reply required,Medium,,0
+SYN-0484,W11,train,Sara Novak,sara.novak@meridian.example,Client escalation - Brightwave,"Hi Alex,
+
+Brightwave has raised serious concerns about delays on Bluebird and wants a call with you. Can you advise how we respond?
+
+Kind regards,
+Sara Novak",2026-11-30T09:42,0,Work,Reply required,High,escalation,0
+SYN-0133,CS02,train,Olivia Grant,olivia.grant@greenleaf-retail.example,Complaint - no response,"Hi Alex,
+
+This is the third time I've raised this issue and nobody has replied. I am very disappointed and will escalate this if it isn't resolved.
+
+Cheers,
+Olivia",2026-11-30T09:19,0,Customer Support,Reply required,High,escalation,0
+SYN-0094,M03,train,Daniel Okafor,daniel.okafor@northpeak.example,Re: Moving our Horizon review,"Hi Alex,
+
+Something has come up and I need to move our Horizon review. Would Tuesday at 14:00 work instead? No rush - by the end of next week is fine.
+
+Best,
+Daniel",2026-11-30T09:18,0,Meetings,Meeting/scheduling action,High,vip,0
+SYN-0206,CS01,test,George Brown,george.brown@kestrel-logistics.example,Login problem,"Hello Alex,
+
+Since this morning I cannot log in to the client portal. It says my password is invalid. Can you help?
+
+Kind regards,
+George Brown",2026-11-30T08:09,1,Customer Support,Reply required,Medium,,0
+SYN-0415,PR07,test,TechGear Weekly,newsletter@techgear.example,Still thinking it over?,"Hello Alex,
+
+You left items in your basket. Complete your order now and get 10% off.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-30T08:02,0,Promotions,No action,Low,,0
+SYN-0139,PR10,train,TechGear Weekly,newsletter@techgear.example,Your June newsletter,"Welcome to our June newsletter: product news, customer stories and upcoming events.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-30T07:47,0,Promotions,Information only,Low,,0
+SYN-0387,PR09,train,TechGear Weekly,newsletter@techgear.example,Double points are back,"Hello Alex,
+
+This month members earn double points on every purchase. Start shopping to collect yours.",2026-11-30T07:45,0,Promotions,No action,Low,,0
+SYN-0157,PR12,train,FitLife,promos@fitlife.example,Black Friday ends soon,"Hello Alex,
+
+These Black Friday deals end in a few hours. Up to 50% off top brands.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-30T05:40,0,Promotions,No action,Low,,0
+SYN-0455,PR06,train,BookBarn,news@bookbarn.example,Fly to Prague for less,"Flash sale! Return flights to Prague from just £49. Limited seats available.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage prefeernces",2026-11-30T05:37,0,Promotions,No action,Low,,0
+SYN-0508,P10,train,Mum,mum.morgan@example.net,Catch-up call this weekend?,"Hi Alex,
+
+Shall we do a video call this weekend? Tell me what time suits you.
+
+Love,
+Mum",2026-11-30T03:53,1,Personal,Meeting/scheduling action,Low,,0
+SYN-0244,PR08,train,ShopNest Deals,deals@shopnest.example,webinar: the future of ai in finance,"Hi there,
+
+Join our free webianr on how AI is changnig finance teams. Register today to save your seat.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-30T00:19,0,Promotions,No action,Low,,1
+SYN-0549,PR12,train,FitLife,promos@fitlife.example,Black Friday ends soon,These Black Friday deals end in a few hours. Up to 25% off top brands.,2026-11-30T00:17,0,Promotions,No action,Low,,0
+SYN-0115,P02,train,Jake Morgan,jake.morgan@example.net,Call me when you can,"Alex,
+
+Please call me as soon as you can. Dad has been taken to hospital - nothing too serious but I'd like to talk.
+
+Speak soon",2026-11-29T22:04,0,Personal,Reply required,High,emergency,1
+SYN-0130,P08,test,Chris Patel,chris.patel@example.net,Can you help me move?,"Hi Alex,
+
+I'm moving flat on Thursday. Any chance you could help for a couple of hours?
+
+Cheers, Chris",2026-11-29T21:00,1,Personal,Reply required,Low,,0
+SYN-0155,PR14,test,TechGear Weekly,newsletter@techgear.example,Recommended reads for you,"Based on your recent browsing, here are some books we think you'll enjoy.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-29T20:38,0,Promotions,No action,Low,,0
+SYN-0440,PR06,train,TechGear Weekly,newsletter@techgear.example,Flash sale: flights to Lisbon from £49,Flash sale! Return flights to Lisbon from just £49. Limited seats available.,2026-11-29T20:08,0,Promotions,No action,Low,,0
+SYN-0552,PR10,train,BookBarn,news@bookbarn.example,Your December newsletter,"Welcome to our December newsletter: product news, customer stories and upcoming events.",2026-11-29T19:23,0,Promotions,Information only,Low,,0
+SYN-0485,PR10,train,FitLife,promos@fitlife.example,Your September newsletter,"Hello Alex,
+
+Welcome to our September newsletter: product news, customer stories and upcoming events.",2026-11-29T18:29,0,Promotions,Information only,Low,,0
+SYN-0355,PR02,train,FitLife,promos@fitlife.example,Act now - offer ends today,"Hello Alex,
+
+Your exclusive member discount expires today. Don't miss out - claim it now!
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-29T18:12,0,Promotions,No action,Low,,1
+SYN-0353,M08,test,Daniel Okafor,daniel.okafor@northpeak.example,Quick call about INV-58554?,"Hi Alex,
+
+Could we set up a short call to go through invoice INV-58554? I have a few questions about the line items.
+
+Thanks,
+Daniel",2026-11-29T18:09,1,Meetings,Meeting/scheduling action,High,vip,1
+SYN-0550,W06,test,Liam O'Connor,liam.oconnor@meridian.example,Can you review my draft proposal?,"Hi Alex,
+
+I've attached my draft proposal for Oakridge Partners. Could you review it and let me know your comments?
+
+Best,
+Liam",2026-11-29T17:50,1,Work,Reply required,Medium,,0
+SYN-0098,W13,train,Jonas Weber,jonas.weber@meridian.example,Notes from the Cobalt workshop,"Hi Alex,
+
+Attached are the notes from yesterday's workshop. The key decisinos are sumamrised on page one.
+
+Kind regards,
+Jonas Weber",2026-11-29T17:41,0,Work,Information only,Low,vip,0
+SYN-0070,M08,test,Emma Walsh,emma.walsh@brightwave.example,Re: Call to discuss invoice INV-85457,"Hi Alex,
+
+Could we set up a short call to go through invoice INV-85457? I have a few questions about the line items.
+
+Best,
+Emma",2026-11-29T17:12,0,Meetings,Meeting/scheduling action,Medium,,1
+SYN-0530,W01,train,Carlos Diaz,carlos.diaz@meridian.example,latest summit slides?,"Hi Alex,
+
+Could you send me the laetst vesrion of the Summit slides? I want to review them before I meet Northpeak. We need an answer today if possible.
+
+Cheers,
+Carlos",2026-11-29T16:31,1,Work,Reply required,High,deadline_soon,0
+SYN-0209,PR01,train,TechGear Weekly,newsletter@techgear.example,20% off everything this weekend,"Hi there,
+
+Enjoy 20% off everything this weekend only. Shop now before your favourites sell out.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-29T16:12,0,Promotions,No action,Low,,0
+SYN-0035,CS12,train,George Brown,george.brown@kestrel-logistics.example,Re: Cancel my subscription,"Hello Alex,
+
+Please cancel my subscription at the end of this month and confirm by email.
+
+Cheers,
+George",2026-11-29T15:33,1,Customer Support,Reply required,Medium,,1
+SYN-0291,F09,train,Finance System,finance-noreply@meridian.example,Purchase order PO-5095 created,"Purchase order PO-5095 for £13,730 has been created and sent to PrintHub.
+
+This is an automated message. Please do not reply directly.",2026-11-29T15:32,0,Finance,Information only,Low,,0
+SYN-0104,PR01,train,TravelWise,offers@travelwise.example,50% off everything this weekend,"Enjoy 50% off everything this weekend only. Shop now before your favourites sell out.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-29T15:07,0,Promotions,No action,Low,,0
+SYN-0149,PR02,train,ShopNest Deals,deals@shopnest.example,Act now - offer ends today,"Hi there,
+
+Your exclusive member discount expires today. Don't miss out - claim it now!",2026-11-29T14:56,0,Promotions,No action,Low,,1
+SYN-0571,PR08,train,FitLife,promos@fitlife.example,Webinar: the future of AI in finance,"Hi there,
+
+Join our free webinar on how AI is changing finance teams. Register today to save your seat.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-29T14:53,0,Promotions,No action,Low,,1
+SYN-0481,P10,train,Jake Morgan,jake.morgan@example.net,Catch-up call this weekend?,"Hi Alex,
+
+Shall we do a video call this weekend? Tell me what time suits you.
+
+Jake x",2026-11-29T14:50,1,Personal,Meeting/scheduling action,Low,,0
+SYN-0214,CS06,train,Fatima Noor,fatima.noor@silverline.example,export to excel?,"Hello Alex,
+
+How do I export the monthly report to Excel? I couldn't find the option anywhere.
+
+Cheers,
+Fatima",2026-11-29T14:47,1,Customer Support,Reply required,Medium,,0
+SYN-0521,PR13,test,FitLife,promos@fitlife.example,Upgrade to Premium,"Hi there,
+
+Your free trial ends soon. Upgrade to Premium today and get your first month half price.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-29T14:38,0,Promotions,No action,Low,,1
+SYN-0560,PR07,test,ShopNest Deals,deals@shopnest.example,Still thinking it over?,"Hi there,
+
+You left items in your basket. Complete your order now and get 10% off.
+
+You are receiving this email because you signed up at ShopNest. Unsubscrbie | Manage preferenecs",2026-11-29T14:10,0,Promotions,No action,Low,,0
+SYN-0399,PR14,test,TravelWise,offers@travelwise.example,Books we think you'll like,"Hello Alex,
+
+Based on your recent browsing, here are some books we think you'll enjoy.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-29T13:41,0,Promotions,No action,Low,,0
+SYN-0051,M07,train,Hannah Fischer,hannah.fischer@oakridge.example,Call with Northpeak next week,"Hi Alex,
+
+Northpeak would like a call next week. Could you share two or three slots when you are available? No rush - by the end of next week is fine.
+
+Thanks,
+Hannah",2026-11-29T13:27,0,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0033,P11,test,Sophie Turner,sophie.turner@example.net,The recipe you asked for,"Here's the recipe you asked for. Go easy on the chilli!
+
+Sophie",2026-11-29T13:25,0,Personal,Information only,Low,,0
+SYN-0377,M07,train,Hannah Fischer,hannah.fischer@oakridge.example,Availability for a call,"Hi Alex,
+
+Northpeak would like a call next week. Could you share two or three slots when you are available?
+
+Best,
+Hannah",2026-11-29T12:15,0,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0577,F02,test,PrintHub Accounts,accounts@printhub.example,OVERDUE: Invoice INV-62970,"Dear customer,
+
+Our records show invoice INV-62970 for £15,444 is now 40 days overdue. Please arrange payment or tell us if there is an issue.
+
+Kind regards,
+The Accounts Team",2026-11-29T12:15,1,Finance,Follow-up required,High,overdue,0
+SYN-0498,PR10,train,TechGear Weekly,newsletter@techgear.example,Your January newsletter,"Hello Alex,
+
+Welcome to our January newsletter: product news, customer stories and upcoming events.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-29T12:10,0,Promotions,Information only,Low,,0
+SYN-0476,M07,train,Daniel Okafor,daniel.okafor@northpeak.example,Re: Availability for a call,"Hi Alex,
+
+Oakridge Partners would like a call next week. Could you share two or three slots when you are available?
+
+Thanks,
+Daniel",2026-11-29T12:08,0,Meetings,Meeting/scheduling action,High,vip,0
+SYN-0532,M13,train,Sara Novak,sara.novak@meridian.example,Bluebird review cancelled,"Alex,
+
+The Bluebird review on Friday has been cancelled. I will send a new invite once we have the data.
+
+Kind regards,
+Sara Novak",2026-11-29T11:21,0,Meetings,Information only,Low,,0
+SYN-0558,CS04,test,CloudVault Support,support-noreply@cloudvault.example,Update on ticket #70797,"Your ticket #70797 has been updated by the support team. Reply to this email to add comments.
+
+This is an automated message. Please do not reply directly.",2026-11-29T10:36,0,Customer Support,Information only,Low,,0
+SYN-0055,W09,train,Priya Raman,priya.raman@meridian.example,Capacity next month?,"Alex,
+
+Do you have capacity to take on the Oakridge Partners workstream next month? Let me know so I can plan staffing.
+
+Cheers,
+Priya",2026-11-29T10:32,1,Work,Reply required,High,vip,0
+SYN-0217,P05,train,Chris Patel,chris.patel@example.net,thank you so much,"Hey,
+
+Thanks for the lovely present, it was really thoughtful of you.
+
+Chris",2026-11-29T10:21,0,Personal,No action,Low,,0
+SYN-0503,M03,train,Hannah Fischer,hannah.fischer@oakridge.example,Reschedule: Atlas review,"Hi Alex,
+
+Something has come up and I need to move our Atlas review. Would Friday at 14:00 work instead?
+
+Best,
+Hannah",2026-11-29T10:12,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0509,M11,train,Carlos Diaz,carlos.diaz@meridian.example,Your quarterly review,"Hello Alex,
+
+Please pick a date for your quarterly review. The options are Monday, Wednesday or Tuesday.
+
+Cheers,
+Carlos",2026-11-29T10:01,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0007,F06,train,Payroll,payroll-noreply@meridian.example,Payslip for December available,"Your payslip for December is now available on the HR portal.
+
+This is an automated message. Please do not reply directly.",2026-11-29T09:54,0,Finance,Information only,Low,,0
+SYN-0466,PR02,train,TravelWise,offers@travelwise.example,URGENT: your exclusive offer expires today,"Your exclusive member discount expires today. Don't miss out - claim it now!
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-29T09:54,0,Promotions,No action,Low,,1
+SYN-0570,CS10,train,IT Service Desk,itdesk@meridian.example,Please confirm the fix,"We are waiting for your conifrmation that the fix for ticket #79521 works. The ticket will close autmoatically in 3 days.
+
+This is an automated message. Please do not reply directly.",2026-11-29T09:34,1,Customer Support,Follow-up required,Medium,,0
+SYN-0445,M10,train,Carlos Diaz,carlos.diaz@meridian.example,Room booking for Friday workshop,"Alex,
+
+Can you book a meeting room for the Northstar workshop on Friday at 15:30 for eight people?
+
+Thanks,
+Carlos",2026-11-29T09:33,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0226,F05,train,Accounts Payable,accounts.payable@meridian.example,Question about claim EXP-9780,"Hi Alex,
+
+Your expense claim EXP-9780 includes a receipt for £44,456 without a description. Can you tell us what it was for?
+
+Best,
+Accounts",2026-11-29T09:23,0,Finance,Reply required,Medium,,0
+SYN-0305,W05,train,Priya Raman,priya.raman@meridian.example,FYI: client feedback on Northstar,"Hi Alex,
+
+Sharing the feedbcak Tallis Group gave us on Northstar, for your information. Ovreall they were positive about the timeline.
+
+Thanks,
+Priya",2026-11-29T09:21,0,Work,Information only,Low,vip,1
+SYN-0198,M06,train,Priya Raman,priya.raman@meridian.example,Updated agenda for Thursday's meeting,"Hello Alex,
+
+Please find the updated agenda for Thursday's meeting attached. We will cover the Phoenix timeline first.
+
+Cheers,
+Priya",2026-11-29T08:33,0,Meetings,Information only,Low,vip,0
+SYN-0241,PR02,train,ShopNest Deals,deals@shopnest.example,Act now - offer ends today,"Your exclusive member discount expires today. Don't miss out - claim it now!
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-29T08:30,0,Promotions,No action,Low,,1
+SYN-0003,PR13,test,TravelWise,offers@travelwise.example,Your free trial is ending - upgrade now,"Your free trial ends soon. Upgrade to Premium today and get your first month half price.
+
+You are receiving this email beacuse you signed up at TravelWise. Unsubscribe | Manage prefeernces",2026-11-29T06:35,0,Promotions,No action,Low,,1
+SYN-0236,PR02,train,TravelWise,offers@travelwise.example,URGENT: your exclusive offer expires today,"Your exclusive member discount expires today. Don't miss out - claim it now!
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-29T05:05,0,Promotions,No action,Low,,1
+SYN-0365,PR13,test,TravelWise,offers@travelwise.example,Your free trial is ending - upgrade now,"Your free trial ends soon. Upgrade to Premium today and get your first month half price.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-29T04:59,0,Promotions,No action,Low,,1
+SYN-0531,PR02,train,FitLife,promos@fitlife.example,URGENT: your exclusive offer expires today,"Hello Alex,
+
+Your exclusive member discount expires today. Don't miss out - claim it now!
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-29T02:15,0,Promotions,No action,Low,,1
+SYN-0085,PR06,train,ShopNest Deals,deals@shopnest.example,Fly to Vienna for less,"Hi there,
+
+Flash sale! Return flights to Vienna from just £49. Limited seats available.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-29T00:54,0,Promotions,No action,Low,,0
+SYN-0189,PR06,train,BookBarn,news@bookbarn.example,Flash sale: flights to Prague from £99,"Flash sale! Return flights to Prague from just £99. Limited seats available.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-11-28T23:57,0,Promotions,No action,Low,,0
+SYN-0111,PR04,train,BookBarn,news@bookbarn.example,This week in tech,"Here are this week's top stories: new laptops, AI tools for small business and the best budget phones.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-11-28T23:24,0,Promotions,Information only,Low,,0
+SYN-0073,P07,train,Sophie Turner,sophie.turner@example.net,Football this Sunday,"Hey,
+
+Just letting you know football is on this Sunday at 10am at the usual pitch.
+
+See ya",2026-11-28T21:35,0,Personal,Information only,Low,,0
+SYN-0486,P04,train,Jake Morgan,jake.morgan@example.net,Mum's birthday,"Alex,
+
+What should we get Mum for her birthday? Let me know your ideas so I can order something. Please let me know by Friday.
+
+Love,
+Jake",2026-11-28T20:54,1,Personal,Reply required,Low,,0
+SYN-0369,P10,train,Jake Morgan,jake.morgan@example.net,Catch-up call this weekend?,"Alex,
+
+Shall we do a video call this weekend? Tell me what time suits you.
+
+Love,
+Jake",2026-11-28T19:58,1,Personal,Meeting/scheduling action,Low,,0
+SYN-0281,W03,train,Tom Becker,tom.becker@meridian.example,Following up: Evergreen report,"Hi Alex,
+
+Just following up on my earlier note about the Evergreen report. Have you had a chance to look at it yet?
+
+Cheers,
+Tom",2026-11-28T17:52,0,Work,Follow-up required,Medium,,0
+SYN-0427,W16,train,Hannah Fischer,hannah.fischer@oakridge.example,Horizon numbers look off,"The numbers in tab 3 don't match the summary. Can you check them before we send the pack to Oakridge Partners?
+
+Thanks,
+Hannah",2026-11-28T17:21,0,Work,Reply required,Medium,,0
+SYN-0131,W13,train,Carlos Diaz,carlos.diaz@meridian.example,Notes from the Atlas workshop,"Hello Alex,
+
+Attached are the notes from yesterday's workshop. The key decisions are summarised on page one.
+
+Thanks,
+Carlos",2026-11-28T17:07,0,Work,Information only,Low,,0
+SYN-0278,M09,test,Mei Lin,mei.lin@meridian.example,Notes: Phoenix sync,"Alex,
+
+Notes from today's Phoenix sync are below. The next meetnig is on Tuesday at 11:00.
+
+Kind regards,
+Mei Lin",2026-11-28T17:05,0,Meetings,Information only,Low,,1
+SYN-0091,W11,train,Carlos Diaz,carlos.diaz@meridian.example,Escalation: Phoenix delays,"Greenleaf Retail has raised serious concerns about delays on Phoenix and wants a call with you. Can you advise how we respond?
+
+Cheers,
+Carlos",2026-11-28T16:16,1,Work,Reply required,High,escalation,0
+SYN-0225,W10,test,Meridian Communications,comms@meridian.example,Policy update: remote working guidelines,"Hello,
+
+Please note the updated guidelines are now available on the intranet. They take effect from 12 October.
+
+Regards,
+Meridian Communications",2026-11-28T16:16,0,Work,Information only,Low,,0
+SYN-0595,M05,train,Tom Becker,tom.becker@meridian.example,Declined: team lunch,"Hi Alex,
+
+Tom Becker has declined this invitation.
+
+Best,
+Tom",2026-11-28T15:51,0,Meetings,No action,Low,,0
+SYN-0193,W09,train,Mei Lin,mei.lin@meridian.example,Capacity next month?,"Hi Alex,
+
+Do you have capactiy to take on the Greenleaf Retail workstream next month? Let me know so I can plan staffing.
+
+Cheers,
+Mei",2026-11-28T15:48,1,Work,Reply required,Medium,,0
+SYN-0544,PR12,train,BookBarn,news@bookbarn.example,Final hours! Black Friday deals,"Hi there,
+
+These Black Friday deals end in a few hours. Up to 30% off top brands.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-11-28T15:01,0,Promotions,No action,Low,,0
+SYN-0042,F13,train,Accounts Payable,accounts.payable@meridian.example,Refund approval for Brightwave,"Hi Alex,
+
+Brightwave asked for a refund of £30,056. Can you approve it so we can process it this week?
+
+Thanks,
+Accounts",2026-11-28T14:24,1,Finance,Reply required,Medium,,1
+SYN-0336,CS04,test,IT Service Desk,itdesk@meridian.example,Ticket #89900 has been updated,"Your ticket #89900 has been updated by the support team. Reply to this email to add comments.
+
+This is an automated message. Please do not reply directly.",2026-11-28T14:24,0,Customer Support,Information only,Low,,0
+SYN-0488,W15,test,Tom Becker,tom.becker@meridian.example,Automatic reply: Bluebird,"Alex,
+
+I am out of the office until Thursday with limited access to email. For urgent matters please contact Carlos Diaz.
+
+Kind regards,
+Tom Becker",2026-11-28T13:56,0,Work,No action,Low,,1
+SYN-0250,CS02,train,George Brown,george.brown@kestrel-logistics.example,Very disappointed with the service,"Hello Alex,
+
+This is the third time I've raised this issue and nobody has replied. I am very disappointed and will escalate this if it isn't resolved.
+
+Best,
+George",2026-11-28T13:53,1,Customer Support,Reply required,High,escalation,0
+SYN-0388,M05,train,Priya Raman,priya.raman@meridian.example,Declined: Cobalt sync,"Hi Alex,
+
+Priya Raman has declined this invitation.
+
+Cheers,
+Priya",2026-11-28T13:04,0,Meetings,No action,Low,vip,0
+SYN-0080,PR14,test,TravelWise,offers@travelwise.example,Books we think you'll like,"Based on your recent browsing, here are some books we think you'll enjoy.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-28T12:56,0,Promotions,No action,Low,,0
+SYN-0107,W12,train,Hannah Fischer,hannah.fischer@oakridge.example,still waiting on scope sign-off,"Hello Alex,
+
+We are still waiting for your sign-off on the Phoenix scope document. The team cannot start until it is approved. I need this by tomorrow morning.
+
+Kind regards,
+Hannah Fischer",2026-11-28T10:57,0,Work,Follow-up required,High,deadline_soon,0
+SYN-0156,CS11,test,CloudVault Support,support-noreply@cloudvault.example,Planned downtime Friday,"Our service will be unavailable on Friday from 22:00 to 23:00 for planned maintenance.
+
+This is an automated message. Please do not reply directly.",2026-11-28T10:51,0,Customer Support,Information only,Low,,0
+SYN-0256,W11,train,Mei Lin,mei.lin@meridian.example,Re: Client escalation - Brightwave,"Hi Alex,
+
+Brightwave has raised serious concerns about delays on Northstar and wants a call with you. Can you advise how we respond?
+
+Cheers,
+Mei",2026-11-28T10:22,1,Work,Reply required,High,escalation,0
+SYN-0501,M12,test,Aisha Khan,aisha.khan@meridian.example,Starting soon: Atlas sync,"Hi Alex,
+
+This is a reminder that the Atlas sync starts at 09:30 today. The dial-in details are in the invite.
+
+Cheers,
+Aisha",2026-11-28T09:59,0,Meetings,Information only,Low,,0
+SYN-0495,P07,train,Chris Patel,chris.patel@example.net,Football this Sunday,"Just letting you know football is on this Sunday at 10am at the usual pitch.
+
+Cheers, Chris",2026-11-28T09:39,0,Personal,Information only,Low,,0
+SYN-0588,W01,train,Tom Becker,tom.becker@meridian.example,Fwd: Latest Northstar slides?,"---------- Forwarded message ---------
+From: Carlos Diaz
+
+Hello Alex,
+
+Could you send me the latest version of the Northstar slides? I want to review them before I meet Greenleaf Retail. No rush - by the end of next week is fine.
+
+Thanks,
+Tom",2026-11-28T09:39,0,Work,Reply required,Medium,,0
+SYN-0300,F12,train,First Harbor Bank,alerts@firstharbor-bank.example,Security alert on your card,"We noticed an unusual transaction of £41,373 on your corporate card. If this was you, no further action is needed.
+
+This is an automated message. Please do not reply directly.",2026-11-28T08:59,0,Finance,Information only,Medium,security,1
+SYN-0548,M07,train,Ravi Menon,ravi.menon@tallis-group.example,Call with Brightwave next week,"Hi Alex,
+
+Brightwave would like a call next week. Could you share two or three slots when you are available?
+
+Best,
+Ravi",2026-11-28T08:32,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0483,M02,train,Liam O'Connor,liam.oconnor@meridian.example,30 mins this week?,"Alex,
+
+Are you free for 30 minutes this week to talk about Atlas? Let me know what times suit you.
+
+Kind regards,
+Liam O'Connor",2026-11-28T08:19,0,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0584,W04,train,Sara Novak,sara.novak@meridian.example,Northstar weekly status update,"Hi Alex,
+
+Here is this week's status for Northstar: design is complete and testing starts on Tuesday. No action needed from you.
+
+Thanks,
+Sara",2026-11-28T08:15,0,Work,Information only,Low,,0
+SYN-0347,M09,test,Priya Raman,priya.raman@meridian.example,Notes: Cobalt sync,"Notes from today's Cobalt sync are below. The next meeting is on Wednesday at 15:30.
+
+Kind regards,
+Priya Raman",2026-11-28T08:08,0,Meetings,Information only,Low,vip,1
+SYN-0279,PR13,test,TechGear Weekly,newsletter@techgear.example,your free trial is ending - upgrade now,"Your free trial ends soon. Upgrade to Premium today and get your first month half price.
+
+You are receiving this email because you signed up at TechGear. Unusbscribe | Manage preferences",2026-11-28T04:32,0,Promotions,No action,Low,,1
+SYN-0447,P11,test,Leo Martins,leo.martins@example.net,That pasta recipe,"Hi Alex,
+
+Here's the recipe you asked for. Go easy on the chilli!
+
+See ya",2026-11-28T04:00,0,Personal,Information only,Low,,0
+SYN-0089,PR07,test,TravelWise,offers@travelwise.example,You left something in your basket,"Hello Alex,
+
+You left items in your basket. Complete your order now and get 10% off.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-28T01:08,0,Promotions,No action,Low,,0
+SYN-0183,P01,train,Chris Patel,chris.patel@example.net,Saturday plans,"Hey,
+
+Are you free for dinner on Saturday? I'm thinking of trying the new place near the station.
+
+See ya",2026-11-28T00:53,0,Personal,Reply required,Low,,0
+SYN-0088,PR13,test,FitLife,promos@fitlife.example,Your free trial is ending - upgrade now,"Your free trial ends soon. Upgrade to Premium today and get your first month half price.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-28T00:50,0,Promotions,No action,Low,,1
+SYN-0572,P01,train,Sophie Turner,sophie.turner@example.net,Re: Dinner on Saturday?,"Hey Alex!
+
+Are you free for dinner on Saturday? I'm thinking of trying the new place near the station.
+
+Sophie",2026-11-27T22:42,1,Personal,Reply required,Low,,0
+SYN-0381,PR02,train,BookBarn,news@bookbarn.example,URGENT: your exclusive offer expires today,"Your exclusive member discount expires today. Don't miss out - claim it now!
+
+You are receiving this email because you signed up at BookBarn. Unsubcsribe | Manage preferences",2026-11-27T21:29,0,Promotions,No action,Low,,1
+SYN-0046,CS08,train,Marcus Lee,marcus.lee@harbourview.example,Feature request: bulk upload,"Is it possible to upload several files at once? It would save my team a lot of time.
+
+Kind regards,
+Marcus Lee",2026-11-27T18:43,1,Customer Support,Reply required,Medium,,0
+SYN-0382,CS09,test,Fatima Noor,fatima.noor@silverline.example,platform outage,"Hi Alex,
+
+Your platform has been down for an hour and we cannot process any orders. This is critical for us, please respond immediately.
+
+Thanks,
+Fatima",2026-11-27T18:33,1,Customer Support,Reply required,High,urgent,0
+SYN-0047,M06,train,Jonas Weber,jonas.weber@meridian.example,Updated agenda for Thursday's meeting,"Plesae find the updated agenda for Thursday's meeting attached. We will cover the Cobalt timleine first.
+
+Kind regards,
+Jonas Weber",2026-11-27T18:27,0,Meetings,Information only,Low,vip,0
+SYN-0567,P08,test,Chris Patel,chris.patel@example.net,Moving day help,"Hi Alex,
+
+I'm moving flat on Tuesday. Any chance you could help for a couple of hours?
+
+See ya",2026-11-27T18:09,0,Personal,Reply required,Low,,0
+SYN-0248,PR09,train,FitLife,promos@fitlife.example,Double points are back,This month members earn double points on every purchase. Start shopping to collect yours.,2026-11-27T18:03,0,Promotions,No action,Low,,0
+SYN-0342,W06,test,Aisha Khan,aisha.khan@meridian.example,Can you review my draft proposal?,"Hello Alex,
+
+I've attached my draft proopsal for Tallis Group. Could you review it and let me know your comments? Any time before 4 February is fine.
+
+Thanks,
+Aisha",2026-11-27T18:03,1,Work,Reply required,Medium,,0
+SYN-0245,CS09,test,Olivia Grant,olivia.grant@greenleaf-retail.example,System down - cannot process orders,"Hi Alex,
+
+Your platform has been down for an hour and we cannot process any orders. This is critical for us, please respond immediately.
+
+Thanks,
+Olivia",2026-11-27T17:41,1,Customer Support,Reply required,High,urgent,0
+SYN-0237,PR10,train,BookBarn,news@bookbarn.example,BookBarn newsletter - January edition,"Welcome to our January newsletter: product news, customer stories and upcoming events.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-11-27T17:31,0,Promotions,Information only,Low,,0
+SYN-0537,W13,train,Aisha Khan,aisha.khan@meridian.example,notes from the atlas workshop,"Attached are the notes from yesterday's workshop. The key decisions are summarised on page one.
+
+Thanks,
+Aisha",2026-11-27T17:20,0,Work,Information only,Low,,0
+SYN-0002,W08,test,Meridian Communications,comms@meridian.example,Timesheet reminder,"Dear customer,
+
+Reminder that this month's timesheets are still pending from your team. Please make sure they are submitted.
+
+Kind regards,
+The Accounts Team",2026-11-27T17:17,1,Work,Follow-up required,Medium,,0
+SYN-0069,W15,test,Jonas Weber,jonas.weber@meridian.example,Re: Automatic reply: Phoenix,"I am out of the ofifce until Tuesday with limited access to email. For urgent matters please contact Mei Lin.
+
+Cheers,
+Jonas",2026-11-27T17:14,0,Work,No action,Low,vip,1
+SYN-0458,P06,train,Leo Martins,leo.martins@example.net,Holiday deposit,"Did you get my message about the holiday booking? We still need to pay the deposit.
+
+Leo",2026-11-27T17:14,1,Personal,Follow-up required,Low,,0
+SYN-0424,P01,train,Leo Martins,leo.martins@example.net,Dinner on Saturday?,"Are you free for dinner on Saturday? I'm thinking of trying the new place near the station.
+
+See ya",2026-11-27T17:03,1,Personal,Reply required,Low,,0
+SYN-0152,W14,train,Liam O'Connor,liam.oconnor@meridian.example,Re: Need your input on hiring,"We have two final candidates for the analyst role. Which one would you prefer we make an offer to?
+
+Cheers,
+Liam",2026-11-27T16:53,1,Work,Reply required,Medium,,0
+SYN-0037,PR08,train,ShopNest Deals,deals@shopnest.example,Free webinar invitation,"Hello Alex,
+
+Join our free webinar on how AI is changing finance teams. Register today to save your seat.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-27T16:35,0,Promotions,No action,Low,,1
+SYN-0453,W13,train,Carlos Diaz,carlos.diaz@meridian.example,Cobalt workshop write-up,"Hi Alex,
+
+Attached are the notes from yesterday's workshop. The key decisions are summarised on page one.
+
+Thanks,
+Carlos",2026-11-27T16:09,0,Work,Information only,Low,,0
+SYN-0354,F07,train,Nina Petrova,nina.petrova@meridian.example,Budget pack Q4,"Hi Alex,
+
+Please send your team's forecast numbers for Q4 so we can complete the budget pack.
+
+Best,
+Nina",2026-11-27T15:51,1,Finance,Reply required,Medium,,0
+SYN-0261,CS01,test,George Brown,george.brown@kestrel-logistics.example,URGENT: Unable to log in to the client portal,"Hello Alex,
+
+Since this monring I cannot log in to the client portal. It says my paswsord is invalid. Can you help?
+
+Best,
+George",2026-11-27T15:33,1,Customer Support,Reply required,High,urgent,0
+SYN-0412,CS05,train,IT Service Desk,itdesk@meridian.example,Ticket #90199 resolved,"We have marked ticket #90199 as resolved. If the problem comes back, reply to reopen it.
+
+This is an automated message. Please do not reply directly.",2026-11-27T15:16,0,Customer Support,No action,Low,,0
+SYN-0303,P03,test,Sophie Turner,sophie.turner@example.net,Pics!,"Hey Alex!
+
+Here are the photos from the weekend! Hope you had as much fun as we did.
+
+Cheers, Sophie",2026-11-27T14:42,0,Personal,Information only,Low,,0
+SYN-0062,F03,test,First Harbor Bank,alerts@firstharbor-bank.example,Statement available,"Your statement for the account ending 2163 is now available in online banking.
+
+This is an automated message. Please do not reply directly.",2026-11-27T14:27,0,Finance,Information only,Low,,0
+SYN-0360,F04,train,OfficeLine Invoices,invoices@officeline.example,Payment confirmation INV-31519,"Hello,
+
+We have received your payment of £33,487 for invoice INV-31519. Thank you.
+
+Kind regards,
+The Accounts Team",2026-11-27T14:13,0,Finance,No action,Low,,0
+SYN-0174,CS04,test,CloudVault Support,support-noreply@cloudvault.example,Ticket #65481 has been updated,"Your ticket #65481 has been updated by the support team. Reply to this email to add comments.
+
+This is an automated message. Please do not reply directly.",2026-11-27T13:56,0,Customer Support,Information only,Low,,0
+SYN-0405,P03,test,Chris Patel,chris.patel@example.net,photos from the weekend,"Hey Alex!
+
+Here are the photos from the weekend! Hope you had as much fun as we did.
+
+Cheers, Chris",2026-11-27T13:53,0,Personal,Information only,Low,,0
+SYN-0053,W15,test,Sara Novak,sara.novak@meridian.example,Automatic reply: Summit,"Alex,
+
+I am out of the office until Thursday with limited access to email. For urgent matters please contact Tom Becker.
+
+Cheers,
+Sara",2026-11-27T13:01,0,Work,No action,Low,,1
+SYN-0219,P11,test,Leo Martins,leo.martins@example.net,The recipe you asked for,"Hey,
+
+Here's the recipe you asked for. Go easy on the chilli!
+
+Cheers, Leo",2026-11-27T12:50,0,Personal,Information only,Low,,0
+SYN-0058,W11,train,Priya Raman,priya.raman@meridian.example,Client escalation - Greenleaf Retail,"Hi Alex,
+
+Greenleaf Retail has raised serious concerns about delays on Northstar and wants a call with you. Can you advise how we respond?
+
+Cheers,
+Priya",2026-11-27T12:44,0,Work,Reply required,High,escalation;vip,0
+SYN-0229,W09,train,Aisha Khan,aisha.khan@meridian.example,Staffing for Horizon,"Hi Alex,
+
+Do you have capacity to take on the Oakridge Partners workstream next month? Let me know so I can plan staffing.
+
+Cheers,
+Aisha",2026-11-27T12:13,1,Work,Reply required,Medium,,0
+SYN-0028,PR04,train,BookBarn,news@bookbarn.example,This week in tech,"Hi there,
+
+Here are this week's top stories: new laptops, AI tools for small business and the best budget phones.",2026-11-27T11:31,0,Promotions,Information only,Low,,0
+SYN-0489,W14,train,Aisha Khan,aisha.khan@meridian.example,Re: Need your input on hiring,"Alex,
+
+We have two final candidates for the analyst role. Which one would you prefer we make an offer to?
+
+Thanks,
+Aisha",2026-11-27T11:07,1,Work,Reply required,Medium,,0
+SYN-0196,M01,train,Mei Lin,mei.lin@meridian.example,Invitation: Atlas kick-off @ Thursday 16:00,"You have been invited to the Atlas kick-off on Thursday at 16:00. Please accept or decline the invitation.
+
+Best,
+Mei",2026-11-27T11:04,0,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0356,F08,test,Nina Petrova,nina.petrova@meridian.example,Final reminder: expense report,"Alex,
+
+This is a final reminder that your expense report for March is past due. Please submit it as soon as possible.
+
+Kind regards,
+Nina Petrova",2026-11-27T10:50,1,Finance,Follow-up required,High,overdue,0
+SYN-0307,CS13,train,Fatima Noor,fatima.noor@silverline.example,Request for a demo call,"Hi Alex,
+
+Could we book a call so you can show my team how the dasbhoard works?
+
+Best,
+Fatima",2026-11-27T10:39,1,Customer Support,Meeting/scheduling action,Medium,,1
+SYN-0167,M04,test,Tom Becker,tom.becker@meridian.example,Accepted: Horizon sync,"Hi Alex,
+
+Tom Becker has accepted this invitation.
+
+Kind regards,
+Tom Becker",2026-11-27T10:36,0,Meetings,No action,Low,,0
+SYN-0545,CS04,test,IT Service Desk,itdesk@meridian.example,Ticket #17034 has been updated,"Your ticket #17034 has been updated by the support team. Reply to this email to add comments.
+
+This is an automated message. Please do not reply directly.",2026-11-27T09:31,0,Customer Support,Information only,Low,,0
+SYN-0239,M10,train,Carlos Diaz,carlos.diaz@meridian.example,Room booking for Monday workshop,"Hi Alex,
+
+Can you book a meeting room for the Summit workshop on Monday at 09:30 for eight people? I need this by tomorrow morning.
+
+Cheers,
+Carlos",2026-11-27T09:14,1,Meetings,Meeting/scheduling action,High,deadline_soon,0
+SYN-0108,PR08,train,BookBarn,news@bookbarn.example,Free webinar invitation,Join our free webinar on how AI is changing finance teams. Register today to save your seat.,2026-11-27T06:49,0,Promotions,No action,Low,,1
+SYN-0327,PR13,test,ShopNest Deals,deals@shopnest.example,Upgrade to Premium,"Hi there,
+
+Your free trial ends soon. Upgrade to Premium today and get your first month half price.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-26T23:03,0,Promotions,No action,Low,,1
+SYN-0394,PR08,train,FitLife,promos@fitlife.example,Webinar: the future of AI in finance,"Join our free webinar on how AI is changing finance teams. Register today to save your seat.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-26T21:27,0,Promotions,No action,Low,,1
+SYN-0121,P02,train,Jake Morgan,jake.morgan@example.net,Re: Please call me,"Hi Alex,
+
+Please call me as soon as you can. Dad has been taken to hospital - nothing too serious but I'd like to talk.
+
+Speak soon",2026-11-26T21:13,1,Personal,Reply required,High,emergency,1
+SYN-0125,W06,test,Jonas Weber,jonas.weber@meridian.example,Draft proposal for Brightwave,"Hi Alex,
+
+I've attached my draft proposal for Brightwave. Could you review it and let me know your comments?
+
+Kind regards,
+Jonas Weber",2026-11-26T18:56,0,Work,Reply required,High,vip,0
+SYN-0072,W02,train,Priya Raman,priya.raman@meridian.example,Phoenix budget - need your OK,"Hi Alex,
+
+I need your approval on the revised budget for Phoenix (£32,637). Can you confirm you are happy with it?
+
+Thanks,
+Priya",2026-11-26T18:14,1,Work,Reply required,High,vip,0
+SYN-0426,W03,train,Mei Lin,mei.lin@meridian.example,Following up: Northstar report,"Just following up on my earlier note about the Northstar report. Have you had a chance to look at it yet? Please confirm by EOD.
+
+Kind regards,
+Mei Lin",2026-11-26T18:11,1,Work,Follow-up required,High,deadline_soon,0
+SYN-0212,PR06,train,ShopNest Deals,deals@shopnest.example,Fly to Vienna for less,"Hello Alex,
+
+Flash sale! Return flights to Vienna from just £49. Limited seats available.",2026-11-26T17:50,0,Promotions,No action,Low,,0
+SYN-0330,W05,train,Jonas Weber,jonas.weber@meridian.example,FYI: client feedback on Horizon,"Hi Alex,
+
+Sharing the feedback Northpeak gave us on Horizon, for your information. Overall they were positive about the timeline.
+
+Kind regards,
+Jonas Weber",2026-11-26T17:33,0,Work,Information only,Low,vip,1
+SYN-0223,F01,train,Accounts Payable,accounts.payable@meridian.example,approval required: inv-25380,"Hi Alex,
+
+Invoice INV-25380 from PrintHub for £3,558 is awaiting your approval in the finance system. Please approve or reject it.
+
+Kind regards,
+Accounts Paayble",2026-11-26T17:30,1,Finance,Reply required,Medium,,0
+SYN-0117,CS06,train,Olivia Grant,olivia.grant@greenleaf-retail.example,How do I export the monthly report?,"How do I export the monthly report to Excel? I couldn't find the option anywhere.
+
+Kind regards,
+Olivia Grant",2026-11-26T17:28,0,Customer Support,Reply required,Medium,,0
+SYN-0020,F07,train,Accounts Payable,accounts.payable@meridian.example,URGENT: Budget pack Q4,"Hello Alex,
+
+Please send your team's forecast numbers for Q4 so we can complete the budget pack. We need an answer today if possible.
+
+Best,
+Accounts",2026-11-26T17:25,0,Finance,Reply required,High,deadline_soon;urgent,0
+SYN-0015,F02,test,OfficeLine Invoices,invoices@officeline.example,Payment overdue - INV-90694,"Hello,
+
+Our records show inovice INV-90694 for £32,189 is now 22 days overdue. Please arrange payment or tell us if there is an issue.
+
+Regards,
+OfficeLine Ivnoices",2026-11-26T17:13,0,Finance,Follow-up required,High,overdue,0
+SYN-0391,P03,test,Leo Martins,leo.martins@example.net,Pics!,"Here are the photos from the weekend! Hope you had as much fun as we did.
+
+See ya",2026-11-26T16:49,0,Personal,Information only,Low,,0
+SYN-0576,W03,train,Priya Raman,priya.raman@meridian.example,Following up: Cobalt report,"Hi Alex,
+
+Just following up on my earlier note about the Cobalt report. Have you had a chance to look at it yet? No rush - by the end of next week is fine.
+
+Kind regards,
+Priya Raman",2026-11-26T15:53,0,Work,Follow-up required,High,vip,0
+SYN-0431,M03,train,Emma Walsh,emma.walsh@brightwave.example,Reschedule: Atlas review,"Something has come up and I need to move our Atlas review. Would Monday at 14:00 work instead?
+
+Thanks,
+Emma",2026-11-26T14:50,0,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0023,P08,test,Chris Patel,chris.patel@example.net,Moving day help,"Hi Alex,
+
+I'm moving flat on Monday. Any chance you could help for a couple of hours?
+
+Cheers, Chris",2026-11-26T14:41,0,Personal,Reply required,Low,,0
+SYN-0005,F02,test,OfficeLine Invoices,invoices@officeline.example,OVERDUE: Invoice INV-54657,"Dear customer,
+
+Our records show invoice INV-54657 for £28,986 is now 38 days overdue. Please arrange payment or tell us if there is an issue.
+
+Kind regards,
+The Accounts Team",2026-11-26T14:19,1,Finance,Follow-up required,High,overdue,0
+SYN-0050,W05,train,Jonas Weber,jonas.weber@meridian.example,Re: Feedback from Oakridge Partners,"Hi Alex,
+
+Sharing the feedback Oakridge Partners gave us on Evergreen, for your information. Oevrall they were psoitive about the timeline.
+
+Cheers,
+Jonas",2026-11-26T13:55,0,Work,Information only,Low,vip,1
+SYN-0092,PR03,test,BookBarn,news@bookbarn.example,Last chance: free delivery ends at midnight,"Hello Alex,
+
+Free delivery on all orders ends at midnight. Order now to save.",2026-11-26T13:48,0,Promotions,No action,Low,,0
+SYN-0135,W09,train,Aisha Khan,aisha.khan@meridian.example,Capacity next month?,"Hi Alex,
+
+Do you have capacity to take on the Northpeak workstream next month? Let me know so I can plan staffing.
+
+Kind regards,
+Aisha Khan",2026-11-26T13:34,0,Work,Reply required,Medium,,0
+SYN-0168,PR13,test,FitLife,promos@fitlife.example,Your free trial is ending - upgrade now,"Hi there,
+
+Your free trial ends soon. Upgrade to Premium today and get your first month half price.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-26T13:27,0,Promotions,No action,Low,,1
+SYN-0027,M11,train,Jonas Weber,jonas.weber@meridian.example,Your quarterly review,"Hi Alex,
+
+Please pick a date for your quarterly review. The options are Friday, Monday or Wednesday.
+
+Best,
+Jonas",2026-11-26T13:08,1,Meetings,Meeting/scheduling action,High,vip,0
+SYN-0170,CS09,test,George Brown,george.brown@kestrel-logistics.example,Platform outage,"Alex,
+
+Your platform has been down for an hour and we cannot process any orders. This is critical for us, please respond immediately.
+
+Best,
+George",2026-11-26T12:40,0,Customer Support,Reply required,High,urgent,0
+SYN-0465,W10,test,HR Team,hr@meridian.example,Fwd: New travel policy,"---------- Forwarded message ---------
+From: Aisha Khan
+
+Dear Alex Morgan,
+
+Please note the updated guidelines are now available on the intranet. They take effect from 21 July.
+
+Regards,
+HR Team",2026-11-26T12:35,0,Work,Information only,Low,,0
+SYN-0555,CS01,test,Olivia Grant,olivia.grant@greenleaf-retail.example,Unable to log in to the client portal,"Hello Alex,
+
+Since this morning I cnanot log in to the client portal. It says my psasword is invalid. Can you help?
+
+Best,
+Olivia",2026-11-26T12:34,0,Customer Support,Reply required,Medium,,0
+SYN-0516,W01,train,Tom Becker,tom.becker@meridian.example,Quick question on Bluebird,"Alex,
+
+Could you send me the latest version of the Bluebrid slides? I want to review them before I meet Oakridge Partners.
+
+Kind regards,
+Tom Becker",2026-11-26T12:22,0,Work,Reply required,Medium,,0
+SYN-0266,M09,test,Priya Raman,priya.raman@meridian.example,Summary of today's Cobalt sync,"Alex,
+
+Notes from today's Cobalt sync are below. The next meeting is on Monday at 16:00.
+
+Kind regards,
+Priya Raman",2026-11-26T12:19,0,Meetings,Information only,Low,vip,1
+SYN-0230,M02,train,Sara Novak,sara.novak@meridian.example,30 mins this week?,"Hi Alex,
+
+Are you free for 30 minutes this week to talk about Atlas? Let me know what times suit you. This is urgent, please treat it as a priority.
+
+Cheers,
+Sara",2026-11-26T12:06,0,Meetings,Meeting/scheduling action,High,urgent,0
+SYN-0373,M09,test,Aisha Khan,aisha.khan@meridian.example,Summary of today's Summit sync,"Alex,
+
+Notes from today's Summit sync are below. The next meeting is on Thursday at 11:00.
+
+Thanks,
+Aisha",2026-11-26T11:51,0,Meetings,Information only,Low,,1
+SYN-0482,PR08,train,FitLife,promos@fitlife.example,Webinar: the future of AI in finance,"Hi there,
+
+Join our free webinar on how AI is changing finance teams. Register today to save your seat.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-26T11:51,0,Promotions,No action,Low,,1
+SYN-0118,M10,train,Carlos Diaz,carlos.diaz@meridian.example,Re: Can you book a room?,"Alex,
+
+Can you book a meeting room for the Evergreen workshop on Friday at 11:00 for eight people? Please let me know by Friday.
+
+Thanks,
+Carlos",2026-11-26T11:16,0,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0359,M04,test,Priya Raman,priya.raman@meridian.example,accepted: horizon weekly,"Hi Alex,
+
+Priya Raman has accepted this invitation.
+
+Cheers,
+Priya",2026-11-26T11:14,0,Meetings,No action,Low,vip,0
+SYN-0056,CS11,test,CloudVault Support,support-noreply@cloudvault.example,Planned downtime Friday,"Our service will be unavailable on Friday from 22:00 to 23:00 for planned maintenance.
+
+This is an automated message. Please do not reply directly.",2026-11-26T10:49,0,Customer Support,Information only,Low,,0
+SYN-0202,F05,train,Accounts Payable,accounts.payable@meridian.example,Expense claim EXP-3932 query,"Hi Alex,
+
+Your expense claim EXP-3932 includes a receipt for £32,795 without a description. Can you tell us what it was for?
+
+Kind regards,
+Accounts Payable",2026-11-26T10:48,1,Finance,Reply required,Medium,,0
+SYN-0316,PR12,train,TechGear Weekly,newsletter@techgear.example,Final hours! Black Friday deals,"These Black Friday deals end in a few hours. Up to 30% off top brands.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-26T10:09,0,Promotions,No action,Low,,0
+SYN-0277,P06,train,Chris Patel,chris.patel@example.net,Did you see my message?,"Hey Alex!
+
+Did you get my message about the holiday booking? We still need to pay the deposit. Any time before 25 June is fine.
+
+See ya",2026-11-26T09:36,0,Personal,Follow-up required,Low,,0
+SYN-0274,W03,train,Carlos Diaz,carlos.diaz@meridian.example,Following up: Horizon report,"Just following up on my earlier note about the Horizon report. Have you had a chance to look at it yet? I need this by tomorrow morning.
+
+Best,
+Carlos",2026-11-26T09:28,1,Work,Follow-up required,High,deadline_soon,0
+SYN-0180,F10,train,PrintHub Accounts,accounts@printhub.example,Change of bank details,"Hello,
+
+We have changed our bank details. Please confirm you will update your records before the next payment run.
+
+Kind regards,
+The Accounts Team",2026-11-26T09:19,0,Finance,Reply required,Medium,,0
+SYN-0238,W09,train,Aisha Khan,aisha.khan@meridian.example,Staffing for Phoenix,"Hi Alex,
+
+Do you have capacity to take on the Greenleaf Retail workstream next month? Let me know so I can plan staffing.
+
+Best,
+Aisha",2026-11-26T08:50,1,Work,Reply required,Medium,,0
+SYN-0425,CS06,train,George Brown,george.brown@kestrel-logistics.example,How do I export the monthly report?,"Hi Alex,
+
+How do I export the monthly report to Excel? I couldn't find the option anywhere.
+
+Thanks,
+George",2026-11-26T08:35,1,Customer Support,Reply required,Medium,,0
+SYN-0578,CS03,train,George Brown,george.brown@kestrel-logistics.example,Charged twice for invoice INV-65680,"Hi Alex,
+
+I've been charged twice for invoice INV-65680 (£17,618). Please refund the duplicate payment.
+
+Best,
+George",2026-11-26T08:24,1,Customer Support,Reply required,Medium,,1
+SYN-0581,M09,test,Aisha Khan,aisha.khan@meridian.example,Summary of today's Summit sync,"Hi Alex,
+
+Notes from today's Summit sync are below. The next meeting is on Monday at 10:00.
+
+Kind regards,
+Aisha Khan",2026-11-26T08:06,0,Meetings,Information only,Low,,1
+SYN-0376,PR02,train,BookBarn,news@bookbarn.example,URGENT: your exclusive offer expires today,"Your exclusive member discount expires today. Don't miss out - claim it now!
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-11-26T07:38,0,Promotions,No action,Low,,1
+SYN-0374,PR11,train,FitLife,promos@fitlife.example,How did we do? Rate order #A9142,"Hello Alex,
+
+Thanks for your recent order #A9142. Tell us how we did and get entered into our prize draw.",2026-11-26T05:17,0,Promotions,No action,Low,,1
+SYN-0312,PR03,test,TechGear Weekly,newsletter@techgear.example,Free delivery ends tonight,"Free delivery on all orders ends at midnight. Order now to save.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-26T05:16,0,Promotions,No action,Low,,0
+SYN-0413,PR06,train,TechGear Weekly,newsletter@techgear.example,Flash sale: flights to Lisbon from £99,"Hi there,
+
+Flash sale! Return flights to Lisbon from just £99. Limited seats available.",2026-11-25T23:09,0,Promotions,No action,Low,,0
+SYN-0371,PR10,train,FitLife,promos@fitlife.example,FitLife newsletter - March edition,"Hi there,
+
+Welcome to our March newsletter: product news, customer stories and upcoming events.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-25T22:55,0,Promotions,Information only,Low,,0
+SYN-0526,P04,train,Mum,mum.morgan@example.net,Birthday present for Mum,"Hi Alex,
+
+What should we get Mum for her birthday? Let me know your ideas so I can order something.
+
+Speak soon",2026-11-25T22:16,0,Personal,Reply required,Low,,0
+SYN-0182,P11,test,Leo Martins,leo.martins@example.net,Re: That pasta recipe,"Hey,
+
+Here's the recipe you asked for. Go easy on the chilli!
+
+See ya",2026-11-25T22:06,0,Personal,Information only,Low,,0
+SYN-0076,PR01,train,BookBarn,news@bookbarn.example,50% off everything this weekend,"Hello Alex,
+
+Enjoy 50% off everything this weekend only. Shop now before your favourites sell out.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-11-25T21:44,0,Promotions,No action,Low,,0
+SYN-0340,P08,test,Chris Patel,chris.patel@example.net,Moving day help,"Hey Alex!
+
+I'm moving flat on Thursday. Any chance you could help for a couple of hours?
+
+Cheers, Chris",2026-11-25T20:02,0,Personal,Reply required,Low,,0
+SYN-0286,W07,test,Carlos Diaz,carlos.diaz@meridian.example,Re: Thanks for the help,"Thanks for helping me with the Cobalt analysis yesterday. Much appreciated!
+
+Best,
+Carlos",2026-11-25T18:37,0,Work,No action,Low,,0
+SYN-0579,F05,train,Nina Petrova,nina.petrova@meridian.example,Question about claim EXP-6286,"Hi Alex,
+
+Your expense claim EXP-6286 includes a receipt for £26,321 without a description. Can you tell us what it was for? I need this by tomorrow morning.
+
+Best,
+Nina",2026-11-25T18:36,0,Finance,Reply required,High,deadline_soon,0
+SYN-0257,W04,train,Liam O'Connor,liam.oconnor@meridian.example,Re: Cobalt weekly status update,"Here is this week's sttaus for Cobalt: design is complete and tesitng starts on Wednesday. No action needed from you.
+
+Cheers,
+Liam",2026-11-25T17:24,0,Work,Information only,Low,,0
+SYN-0350,M04,test,Mei Lin,mei.lin@meridian.example,Accepted: Northstar sync,"Hi Alex,
+
+Mei Lin has accepted this invitation.
+
+Best,
+Mei",2026-11-25T17:07,0,Meetings,No action,Low,,0
+SYN-0185,W04,train,Liam O'Connor,liam.oconnor@meridian.example,Status: Evergreen week 26,"Hi Alex,
+
+Here is this week's status for Evergreen: design is complete and testing starts on Tuesday. No action needed from you.
+
+Cheers,
+Liam",2026-11-25T16:39,0,Work,Information only,Low,,0
+SYN-0380,W16,train,Emma Walsh,emma.walsh@brightwave.example,Check tab 3 please,"Hi Alex,
+
+The numbers in tab 3 don't match the summary. Can you check them before we send the pack to Tallis Group? I need this by tomorrow morning. This is urgent, please treat it as a priority.
+
+Kind regards,
+Emma Walsh",2026-11-25T16:22,0,Work,Reply required,High,deadline_soon;urgent,0
+SYN-0075,PR04,train,TravelWise,offers@travelwise.example,Your weekly tech digest,"Hi there,
+
+Here are this week's top stories: new laptops, AI tools for small business and the best budget phones.",2026-11-25T15:53,0,Promotions,Information only,Low,,0
+SYN-0299,W12,train,Emma Walsh,emma.walsh@brightwave.example,Fwd: Still waiting on scope sign-off,"---------- Forwarded message ---------
+From: Tom Becker
+
+Alex,
+
+We are still waiting for your sign-off on the Summit scope document. The team cannot start until it is approved.
+
+Cheers,
+Emma",2026-11-25T15:08,1,Work,Follow-up required,Medium,,0
+SYN-0329,F01,train,Nina Petrova,nina.petrova@meridian.example,Approval required: INV-39662,"Invoice INV-39662 from OfficeLine for £4,742 is awaiting your approval in the finance system. Please approve or reject it. Please reply by end of day today.
+
+Cheers,
+Nina",2026-11-25T14:37,1,Finance,Reply required,High,deadline_soon,0
+SYN-0207,PR10,train,FitLife,promos@fitlife.example,Your December newsletter,"Welcome to our December newsletter: product news, customer stories and upcoming events.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-25T14:18,0,Promotions,Information only,Low,,0
+SYN-0389,M01,train,Tom Becker,tom.becker@meridian.example,Invitation: Bluebird planning,"Alex,
+
+You have been invited to the Bluebird kick-off on Monday at 09:30. Please accept or decline the invitation.
+
+Kind regards,
+Tom Becker",2026-11-25T13:51,0,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0197,F09,train,Payroll,payroll-noreply@meridian.example,PO PO-6132 sent to CloudVault,"Purchase order PO-6132 for £2,305 has been created and sent to CloudVault.
+
+This is an automated message. Please do not reply directly.",2026-11-25T13:41,0,Finance,Information only,Low,,0
+SYN-0154,W13,train,Carlos Diaz,carlos.diaz@meridian.example,Notes from the Cobalt workshop,"Attcahed are the notes from yesterday's workshop. The key decisions are summraised on page one.
+
+Thanks,
+Carlos",2026-11-25T13:09,0,Work,Information only,Low,,0
+SYN-0315,W02,train,Liam O'Connor,liam.oconnor@meridian.example,Horizon budget - need your OK,"Hello Alex,
+
+I need your approval on the revised budget for Horizon (£21,016). Can you confirm you are happy with it? It's quite urgent.
+
+Kind regards,
+Liam O'Connor",2026-11-25T12:55,1,Work,Reply required,High,urgent,0
+SYN-0011,M09,test,Sara Novak,sara.novak@meridian.example,Re: Summary of today's Atlas sync,"Alex,
+
+Notes from today's Atlas sync are below. The next meeting is on Wednesday at 09:30.
+
+Kind regards,
+Sara Novak",2026-11-25T11:31,0,Meetings,Information only,Low,,1
+SYN-0325,CS07,train,Marcus Lee,marcus.lee@harbourview.example,Chasing ticket #89071,"I contacted you last week about ticket #89071 but haven't heard back. Is there an update?
+
+Thanks,
+Marcus",2026-11-25T11:14,1,Customer Support,Follow-up required,Medium,,0
+SYN-0517,W07,test,Aisha Khan,aisha.khan@meridian.example,Thank you!,"Hello Alex,
+
+Thanks for helping me with the Evergreen analysis yesterday. Much appreciated!
+
+Best,
+Aisha",2026-11-25T10:48,0,Work,No action,Low,,0
+SYN-0171,P06,train,Chris Patel,chris.patel@example.net,re: holiday deposit,"Hey,
+
+Did you get my message about the holiday booking? We still need to pay the deposit.
+
+See ya",2026-11-25T10:40,1,Personal,Follow-up required,Low,,0
+SYN-0280,CS12,train,Olivia Grant,olivia.grant@greenleaf-retail.example,Cancel my subscription,"Please cancel my subscription at the end of this month and confirm by email.
+
+Cheers,
+Olivia",2026-11-25T10:24,0,Customer Support,Reply required,Medium,,1
+SYN-0066,W06,test,Liam O'Connor,liam.oconnor@meridian.example,can you review my draft proposal?,"I've attached my draft proposal for Brightwave. Could you review it and let me know your comments?
+
+Best,
+Liam",2026-11-25T10:15,1,Work,Reply required,Medium,,0
+SYN-0177,CS13,train,George Brown,george.brown@kestrel-logistics.example,Can you show my team the dashboard?,"Alex,
+
+Could we book a call so you can show my team how the dashboard works?
+
+Best,
+George",2026-11-25T09:19,1,Customer Support,Meeting/scheduling action,Medium,,1
+SYN-0306,W06,test,Mei Lin,mei.lin@meridian.example,Can you review my draft proposal?,"Hello Alex,
+
+I've attached my draft proposal for Tallis Group. Could you review it and let me know your comments?
+
+Kind regards,
+Mei Lin",2026-11-25T09:14,1,Work,Reply required,Medium,,0
+SYN-0026,F07,train,Nina Petrova,nina.petrova@meridian.example,URGENT: Q2 forecast - your numbers,"Hello Alex,
+
+Please send your team's forecast numbers for Q2 so we can complete the budget pack.
+
+Thanks,
+Nina",2026-11-25T09:07,0,Finance,Reply required,High,urgent,0
+SYN-0386,M11,train,Jonas Weber,jonas.weber@meridian.example,Quarterly review - pick a date,"Hello Alex,
+
+Please pick a date for your quarterly review. The options are Thursday, Tuesday or Friday.
+
+Best,
+Jonas",2026-11-25T09:02,1,Meetings,Meeting/scheduling action,High,vip,0
+SYN-0313,F12,train,First Harbor Bank,alerts@firstharbor-bank.example,Unusual card activity detected,"We noticed an unusual transaction of £38,598 on your corporate card. If this was you, no further action is needed.
+
+This is an automated message. Please do not reply directly.",2026-11-25T08:53,0,Finance,Information only,Medium,security,1
+SYN-0462,PR01,train,TechGear Weekly,newsletter@techgear.example,Weekend sale: 20% off,"Enjoy 20% off everything this weekend only. Shop now before your favourites sell out.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-25T08:37,0,Promotions,No action,Low,,0
+SYN-0439,F08,test,Nina Petrova,nina.petrova@meridian.example,final reminder: expense report,"Hi Alex,
+
+This is a final reminder that your expense report for December is past due. Please submit it as soon as possible.
+
+Kind regards,
+Nina Petrova",2026-11-25T08:28,1,Finance,Follow-up required,High,overdue,0
+SYN-0514,F06,train,Payroll,payroll-noreply@meridian.example,Payslip for July available,"Your payslip for July is now available on the HR portal.
+
+This is an automated message. Please do not reply directly.",2026-11-25T08:28,0,Finance,Information only,Low,,0
+SYN-0141,PR09,train,TravelWise,offers@travelwise.example,Double points are back,"This month members earn double points on every purchase. Start shopping to collect yours.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-25T06:25,0,Promotions,No action,Low,,0
+SYN-0534,PR12,train,BookBarn,news@bookbarn.example,Final hours! Black Friday deals,"Hi there,
+
+These Black Friday deals end in a few hours. Up to 30% off top brands.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-11-25T06:22,0,Promotions,No action,Low,,0
+SYN-0227,PR04,train,TechGear Weekly,newsletter@techgear.example,Your weekly tech digest,"Hello Alex,
+
+Here are this week's top stories: new laptops, AI tools for small business and the best budget phones.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-25T05:09,0,Promotions,Information only,Low,,0
+SYN-0140,P03,test,Leo Martins,leo.martins@example.net,Photos from the weekend,"Hey Alex!
+
+Here are the photos from the weekend! Hope you had as much fun as we did.
+
+Leo",2026-11-25T04:46,0,Personal,Information only,Low,,0
+SYN-0398,P01,train,Leo Martins,leo.martins@example.net,Dinner on Saturday?,"Hey,
+
+Are you free for dinner on Saturday? I'm thinking of trying the new place near the station.
+
+See ya",2026-11-25T04:43,1,Personal,Reply required,Low,,0
+SYN-0247,PR05,train,TechGear Weekly,newsletter@techgear.example,New arrivals picked for you,"Hello Alex,
+
+We've picked some new arrivals we think you'll love. Take a look today.",2026-11-25T01:22,0,Promotions,No action,Low,,0
+SYN-0095,PR14,test,FitLife,promos@fitlife.example,Recommended reads for you,"Hello Alex,
+
+Based on your recent browsing, here are some books we think you'll enjoy.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-25T00:36,0,Promotions,No action,Low,,0
+SYN-0267,PR09,train,ShopNest Deals,deals@shopnest.example,Members earn double points this month,"This month members earn double points on every purchase. Start shopping to collect yours.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-25T00:29,0,Promotions,No action,Low,,0
+SYN-0539,PR05,train,ShopNest Deals,deals@shopnest.example,fresh picks for you,"Hello Alex,
+
+We've picked some new arrivals we think you'll love. Take a look today.",2026-11-24T23:26,0,Promotions,No action,Low,,0
+SYN-0119,PR05,train,ShopNest Deals,deals@shopnest.example,New arrivals picked for you,"Hi there,
+
+We've picked some new arrivals we think you'll love. Take a look today.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-24T23:25,0,Promotions,No action,Low,,0
+SYN-0162,PR09,train,TechGear Weekly,newsletter@techgear.example,Double points are back,"This month members earn double points on every purchase. Start shopping to collect yours.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-24T22:07,0,Promotions,No action,Low,,0
+SYN-0041,PR01,train,TechGear Weekly,newsletter@techgear.example,50% off everything this weekend,"Enjoy 50% off everything this weekend only. Shop now before your favourites sell out.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-24T21:45,0,Promotions,No action,Low,,0
+SYN-0292,P03,test,Leo Martins,leo.martins@example.net,Pics!,"Hey Alex!
+
+Here are the photos from the weekend! Hope you had as much fun as we did.
+
+Cheers, Leo",2026-11-24T19:51,0,Personal,Information only,Low,,0
+SYN-0144,PR05,train,TechGear Weekly,newsletter@techgear.example,New arrivals picked for you,"We've picked some new arrivals we think you'll love. Take a look today.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-24T18:31,0,Promotions,No action,Low,,0
+SYN-0114,P04,train,Jake Morgan,jake.morgan@example.net,Mum's birthday,"Hi love,
+
+What should we get Mum for her birthday? Let me know your ideas so I can order something.
+
+Speak soon",2026-11-24T18:22,0,Personal,Reply required,Low,,0
+SYN-0039,M13,train,Jonas Weber,jonas.weber@meridian.example,Cancelled: Cobalt review on Thursday,"Alex,
+
+The Cobalt review on Thursday has been cancelled. I will send a new invite once we have the data.
+
+Kind regards,
+Jonas Weber",2026-11-24T18:16,0,Meetings,Information only,Low,vip,0
+SYN-0083,F11,test,PrintHub Accounts,accounts@printhub.example,Receipt for your subscription,"Hello,
+
+Thanks for your payment of £15,089. This email is your receipt.
+
+Kind regards,
+The Accounts Team",2026-11-24T18:00,0,Finance,No action,Low,,1
+SYN-0310,F04,train,CloudVault Billing,billing@cloudvault.example,Payment received - thank you,"Dear customer,
+
+We have received your payment of £37,973 for invoice INV-70447. Thank you.
+
+Kind regards,
+The Accounts Team",2026-11-24T17:41,0,Finance,No action,Low,,0
+SYN-0496,M02,train,Sara Novak,sara.novak@meridian.example,Re: 30 mins this week?,"Hello Alex,
+
+Are you free for 30 minutes this week to talk about Atlas? Let me know what times suit you.
+
+Best,
+Sara",2026-11-24T17:40,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0151,M12,test,Tom Becker,tom.becker@meridian.example,Starting soon: Evergreen sync,"Hi Alex,
+
+This is a reminder that the Evergreen sync starts at 14:00 today. The dial-in details are in the invite.
+
+Kind regards,
+Tom Becker",2026-11-24T17:34,0,Meetings,Information only,Low,,0
+SYN-0372,P02,train,Mum,mum.morgan@example.net,Call me when you can,"Hi Alex,
+
+Please call me as soon as you can. Dad has been taken to hospital - nothing too serious but I'd like to talk.
+
+Mum x",2026-11-24T16:59,0,Personal,Reply required,High,emergency,1
+SYN-0540,F06,train,Payroll,payroll-noreply@meridian.example,Payslip for May available,"Your payslip for May is now available on the HR portal.
+
+This is an automated message. Please do not reply directly.",2026-11-24T16:56,0,Finance,Information only,Low,,0
+SYN-0138,M13,train,Aisha Khan,aisha.khan@meridian.example,Evergreen review cancelled,"The Evergreen review on Monday has been cancelled. I will send a new invite once we have the data.
+
+Kind regards,
+Aisha Khan",2026-11-24T16:54,0,Meetings,Information only,Low,,0
+SYN-0065,F06,train,Finance System,finance-noreply@meridian.example,Payslip for April available,"Your payslip for April is now available on the HR portal.
+
+This is an automated message. Please do not reply directly.",2026-11-24T16:48,0,Finance,Information only,Low,,0
+SYN-0480,F02,test,OfficeLine Invoices,invoices@officeline.example,OVERDUE: Invoice INV-50762,"Dear Alex Morgan,
+
+Our records show invoice INV-50762 for £21,858 is now 17 days overdue. Please arrange payment or tell us if there is an issue.
+
+Kind regards,
+The Accounts Team",2026-11-24T16:47,1,Finance,Follow-up required,High,overdue,0
+SYN-0409,CS05,train,CloudVault Support,support-noreply@cloudvault.example,Ticket #59556 resolved,"We have marked ticket #59556 as resolved. If the problem comes back, reply to reopen it.
+
+This is an automated message. Please do not reply directly.",2026-11-24T16:27,0,Customer Support,No action,Low,,0
+SYN-0263,CS01,test,Fatima Noor,fatima.noor@silverline.example,Login problem,"Hi Alex,
+
+Since this morning I cannot log in to the client portal. It says my password is invalid. Can you help?
+
+Thanks,
+Fatima",2026-11-24T16:16,0,Customer Support,Reply required,Medium,,0
+SYN-0479,P10,train,Mum,mum.morgan@example.net,Video call Sunday?,"Hi love,
+
+Shall we do a video call this weekend? Tell me what time suits you.
+
+Speak soon",2026-11-24T15:54,1,Personal,Meeting/scheduling action,Low,,0
+SYN-0137,W12,train,Daniel Okafor,daniel.okafor@northpeak.example,re: pending: sign-off on northstar scope,"Hello Alex,
+
+We are still waiting for your sign-off on the Northstar scope document. The team cannot start until it is approved.
+
+Thanks,
+Daniel",2026-11-24T15:42,1,Work,Follow-up required,High,vip,0
+SYN-0024,M14,train,Aisha Khan,aisha.khan@meridian.example,Re: Lunch next week?,"Fancy a coffee catch-up next week? Let me know a day that works for you.
+
+Thanks,
+Aisha",2026-11-24T15:39,1,Meetings,Meeting/scheduling action,Low,,0
+SYN-0103,PR07,test,BookBarn,news@bookbarn.example,You left something in your basket,"Hi there,
+
+You left items in your basket. Complete your order now and get 10% off.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-11-24T15:39,0,Promotions,No action,Low,,0
+SYN-0437,M03,train,Emma Walsh,emma.walsh@brightwave.example,Reschedule: Bluebird review,"Hello Alex,
+
+Something has come up and I need to move our Bluebird review. Would Thursady at 11:00 work instead? Please let me know by Thursday.
+
+Best,
+Emma",2026-11-24T15:33,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0030,W11,train,Jonas Weber,jonas.weber@meridian.example,Client escalation - Tallis Group,"Hi Alex,
+
+Tallis Group has raised serious concerns about delays on Phoenix and wants a call with you. Can you advise how we respond?
+
+Kind regards,
+Jonas Weber",2026-11-24T15:12,1,Work,Reply required,High,escalation;vip,0
+SYN-0004,PR14,test,BookBarn,news@bookbarn.example,Recommended reads for you,"Hi there,
+
+Based on your recent browsing, here are some books we think you'll enjoy.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-11-24T15:08,0,Promotions,No action,Low,,0
+SYN-0116,W06,test,Sara Novak,sara.novak@meridian.example,Draft proposal for Greenleaf Retail,"I've attached my draft proposal for Greenleaf Retail. Could you rveiew it and let me know your comments?
+
+Thanks,
+Sara",2026-11-24T14:52,1,Work,Reply required,Medium,,0
+SYN-0043,M08,test,Emma Walsh,emma.walsh@brightwave.example,quick call about inv-39188?,"Could we set up a short call to go through invoice INV-39188? I have a few questions about the line items.
+
+Best,
+Emma",2026-11-24T14:28,1,Meetings,Meeting/scheduling action,Medium,,1
+SYN-0297,W12,train,Daniel Okafor,daniel.okafor@northpeak.example,Re: Still waiting on scope sign-off,"Hi Alex,
+
+We are still waiting for your sign-off on the Bluebird scope document. The team cannot start until it is approved.
+
+Thanks,
+Daniel",2026-11-24T14:11,0,Work,Follow-up required,High,vip,0
+SYN-0172,PR07,test,TravelWise,offers@travelwise.example,Still thinking it over?,"Hi there,
+
+You left items in your basket. Compelte your order now and get 10% off.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-24T14:10,0,Promotions,No action,Low,,0
+SYN-0249,CS01,test,Marcus Lee,marcus.lee@harbourview.example,Unable to log in to the client portal,"Hello Alex,
+
+Since this morning I cannot log in to the clinet portal. It says my password is invalid. Can you help? We need an answer today if possible.
+
+Kind regards,
+Marcus Lee",2026-11-24T13:00,1,Customer Support,Reply required,High,deadline_soon,0
+SYN-0301,M08,test,Emma Walsh,emma.walsh@brightwave.example,Re: Quick call about INV-13742?,"Hello Alex,
+
+Could we set up a short call to go throguh invoice INV-13742? I have a few questions about the line items.
+
+Thanks,
+Emma",2026-11-24T13:00,1,Meetings,Meeting/scheduling action,Medium,,1
+SYN-0471,CS09,test,Marcus Lee,marcus.lee@harbourview.example,Platform outage,"Hello Alex,
+
+Your platform has been down for an hour and we cannot process any orders. This is critical for us, please respond immediately.
+
+Kind regards,
+Marcus Lee",2026-11-24T12:57,1,Customer Support,Reply required,High,urgent,0
+SYN-0317,W14,train,Carlos Diaz,carlos.diaz@meridian.example,Fwd: Analyst candidates,"---------- Forwarded message ---------
+From: Aisha Khan
+
+Hi Alex,
+
+We have two final candidates for the analyst role. Which one would you prefer we make an offer to?
+
+Kind regards,
+Carlos Diaz",2026-11-24T12:53,1,Work,Reply required,Medium,,0
+SYN-0063,CS04,test,IT Service Desk,itdesk@meridian.example,Update on ticket #52827,"Your ticket #52827 has been updated by the support team. Reply to this email to add comments.
+
+This is an automated message. Please do not reply directly.",2026-11-24T10:23,0,Customer Support,Information only,Low,,0
+SYN-0506,F04,train,OfficeLine Invoices,invoices@officeline.example,Payment received - thank you,"Dear customer,
+
+We have received your payment of £17,402 for invoice INV-16559. Thank you.
+
+Kind regards,
+The Accounts Team",2026-11-24T10:15,0,Finance,No action,Low,,0
+SYN-0205,W10,test,Meridian Communications,comms@meridian.example,New travel policy,"Dear Alex Morgan,
+
+Please note the updated guidelines are now available on the intranet. They take effect from 21 October.
+
+Kind regards,
+The Accounts Team",2026-11-24T10:02,0,Work,Information only,Low,,0
+SYN-0505,F08,test,Nina Petrova,nina.petrova@meridian.example,Final reminder: expense report,"Hello Alex,
+
+This is a final reminder that your expense report for January is past due. Please submit it as soon as possible.
+
+Kind regards,
+Nina Petrova",2026-11-24T09:53,0,Finance,Follow-up required,High,overdue,0
+SYN-0269,W06,test,Tom Becker,tom.becker@meridian.example,Draft proposal for Northpeak,"Hello Alex,
+
+I've attached my draft proposal for Northpeak. Could you review it and let me know your comments? I need this by tomorrow morning.
+
+Cheers,
+Tom",2026-11-24T09:29,1,Work,Reply required,High,deadline_soon,0
+SYN-0597,PR04,train,TravelWise,offers@travelwise.example,this week in tech,"Hello Alex,
+
+Here are this week's top stories: new laptops, AI tools for small business and the best budget phones.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Mnaage preferences",2026-11-24T09:27,0,Promotions,Information only,Low,,0
+SYN-0109,CS11,test,IT Service Desk,itdesk@meridian.example,Planned downtime Monday,"Our service will be unavailable on Monday from 22:00 to 23:00 for planned maintenance.
+
+This is an automated message. Please do not reply directly.",2026-11-24T09:13,0,Customer Support,Information only,Low,,0
+SYN-0520,W01,train,Jonas Weber,jonas.weber@meridian.example,Quick question on Cobalt,"Hi Alex,
+
+Could you send me the latest version of the Cobalt slides? I want to review them before I meet Oakridge Partners. Any time before 13 November is fine.
+
+Thanks,
+Jonas",2026-11-24T08:41,1,Work,Reply required,High,vip,0
+SYN-0289,CS04,test,CloudVault Support,support-noreply@cloudvault.example,Update on ticket #12625,"Your ticket #12625 has been updated by the support team. Reply to this email to add comments.
+
+This is an automated message. Please do not reply directly.",2026-11-24T08:00,0,Customer Support,Information only,Low,,0
+SYN-0195,PR03,test,TechGear Weekly,newsletter@techgear.example,last chance: free delivery ends at midnight,"Hello Alex,
+
+Free delivery on all orders ends at midnight. Order now to save.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-24T07:03,0,Promotions,No action,Low,,0
+SYN-0127,P09,train,Chris Patel,chris.patel@example.net,Re: Are you coming to the wedding?,"Hi Alex,
+
+Please let us know if you can come to the wedding on 12 February. We need final numbers soon. No rush - by the end of next week is fine.
+
+Chris",2026-11-24T04:28,1,Personal,Reply required,Low,,0
+SYN-0218,PR05,train,ShopNest Deals,deals@shopnest.example,Fresh picks for you,We've picked some new arrivals we think you'll love. Take a look today.,2026-11-24T03:18,0,Promotions,No action,Low,,0
+SYN-0145,PR09,train,ShopNest Deals,deals@shopnest.example,members earn double points this month,"This month members earn double points on every purchase. Start shopping to collect yours.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-24T02:31,0,Promotions,No action,Low,,0
+SYN-0322,PR12,train,TechGear Weekly,newsletter@techgear.example,Black Friday ends soon,"These Black Friday deals end in a few hours. Up to 25% off top brands.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-24T01:22,0,Promotions,No action,Low,,0
+SYN-0464,P01,train,Sophie Turner,sophie.turner@example.net,Dinner on Saturday?,"Are you free for dinner on Saturday? I'm thinking of trying the new place near the station.
+
+Sophie",2026-11-23T21:58,1,Personal,Reply required,Low,,0
+SYN-0553,P02,train,Mum,mum.morgan@example.net,Call me when you can,"Alex,
+
+Please call me as soon as you can. Dad has been taken to hospital - nothing too serious but I'd like to talk.
+
+Speak soon",2026-11-23T19:40,0,Personal,Reply required,High,emergency,1
+SYN-0311,PR05,train,BookBarn,news@bookbarn.example,New arrivals picked for you,"Hi there,
+
+We've picked some new arrivals we think you'll love. Take a look today.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-11-23T19:21,0,Promotions,No action,Low,,0
+SYN-0583,PR11,train,ShopNest Deals,deals@shopnest.example,tell us about your order,"Thanks for your recent order #A2233. Tell us how we did and get entered into our prize draw.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-23T19:11,0,Promotions,No action,Low,,1
+SYN-0400,F11,test,CloudVault Billing,billing@cloudvault.example,Your receipt from DataNest,"Dear customer,
+
+Thanks for your payment of £17,791. This email is your receipt.
+
+Regards,
+CloudVault Billing",2026-11-23T18:59,0,Finance,No action,Low,,1
+SYN-0565,F02,test,CloudVault Billing,billing@cloudvault.example,OVERDUE: Invoice INV-43953,"Hello,
+
+Our records show invoice INV-43953 for £18,436 is now 19 days overdue. Please arrange payment or tell us if there is an issue.
+
+Regards,
+CloudVault Billing",2026-11-23T18:57,1,Finance,Follow-up required,High,overdue,0
+SYN-0064,W07,test,Aisha Khan,aisha.khan@meridian.example,thanks for the help,"Thanks for helping me with the Cobalt analysis yesterday. Much appreciated!
+
+Best,
+Aisha",2026-11-23T18:26,0,Work,No action,Low,,0
+SYN-0436,M07,train,Emma Walsh,emma.walsh@brightwave.example,Availability for a call,"Hi Alex,
+
+Tallis Group would like a call next week. Could you share two or three slots when you are available? Any time before 19 September is fine.
+
+Thanks,
+Emma",2026-11-23T17:45,0,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0524,M01,train,Mei Lin,mei.lin@meridian.example,Invitation: Horizon planning,"Hello Alex,
+
+You have been invited to the Horizon kick-off on Thursday at 11:00. Please accept or decline the invitation.
+
+Cheers,
+Mei",2026-11-23T17:29,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0110,F13,train,Nina Petrova,nina.petrova@meridian.example,Refund approval for Oakridge Partners,"Hi Alex,
+
+Oakridge Partners asked for a refund of £1,847. Can you approve it so we can process it this week? Any time before 8 December is fine.
+
+Thanks,
+Nina",2026-11-23T17:27,1,Finance,Reply required,Medium,,1
+SYN-0081,PR09,train,TechGear Weekly,newsletter@techgear.example,Double points are back,"Hello Alex,
+
+This month members earn double pionts on every purchase. Start shoppnig to collect yours.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-23T17:05,0,Promotions,No action,Low,,0
+SYN-0234,M12,test,Mei Lin,mei.lin@meridian.example,Reminder: Horizon sync at 09:30,"This is a reminder that the Horizon sync starts at 09:30 today. The dial-in details are in the invite.
+
+Kind regards,
+Mei Lin",2026-11-23T16:46,0,Meetings,Information only,Low,,0
+SYN-0494,PR14,test,TechGear Weekly,newsletter@techgear.example,books we think you'll like,"Based on your recent browsing, here are some books we think you'll enjoy.",2026-11-23T16:43,0,Promotions,No action,Low,,0
+SYN-0031,P09,train,Sophie Turner,sophie.turner@example.net,Are you coming to the wedding?,"Please let us know if you can come to the wedding on 8 February. We need final numbers soon. No rush - by the end of next week is fine.
+
+Cheers, Sophie",2026-11-23T15:52,1,Personal,Reply required,Low,,0
+SYN-0272,W12,train,Daniel Okafor,daniel.okafor@northpeak.example,Pending: sign-off on Summit scope,"Hi Alex,
+
+We are still waiting for your sign-off on the Summit scope document. The team cannot start until it is approved. Please let me know by Tuesday.
+
+Kind regards,
+Daniel Okafor",2026-11-23T15:27,0,Work,Follow-up required,High,vip,0
+SYN-0358,W09,train,Priya Raman,priya.raman@meridian.example,Staffing for Summit,"Hi Alex,
+
+Do you have capacity to take on the Tallis Group workstream next month? Let me know so I can plan staffing.
+
+Thanks,
+Priya",2026-11-23T15:25,1,Work,Reply required,High,vip,0
+SYN-0013,CS12,train,George Brown,george.brown@kestrel-logistics.example,Cancel my subscription,"Hello Alex,
+
+Please cancel my subscription at the end of this month and confirm by email.
+
+Cheers,
+George",2026-11-23T15:04,1,Customer Support,Reply required,Medium,,1
+SYN-0557,W02,train,Sara Novak,sara.novak@meridian.example,Phoenix budget - need your OK,"I need your approval on the revised budget for Phoenix (£21,153). Can you confirm you are happy with it? Please reply by end of day today.
+
+Kind regards,
+Sara Novak",2026-11-23T14:49,1,Work,Reply required,High,deadline_soon,0
+SYN-0416,W07,test,Tom Becker,tom.becker@meridian.example,Thank you!,"Hi Alex,
+
+Thanks for helping me with the Atlas analysis yesterday. Much appreciated!
+
+Best,
+Tom",2026-11-23T14:48,0,Work,No action,Low,,0
+SYN-0349,M08,test,Ravi Menon,ravi.menon@tallis-group.example,Call to discuss invoice INV-16817,"Could we set up a short call to go through invioce INV-16817? I have a few quetsions about the line items.
+
+Thanks,
+Ravi",2026-11-23T14:45,1,Meetings,Meeting/scheduling action,Medium,,1
+SYN-0235,CS09,test,Marcus Lee,marcus.lee@harbourview.example,System down - cannot process orders,"Your platform has been down for an hour and we cannot process any orders. This is critical for us, please respond immediately.
+
+Kind regards,
+Marcus Lee",2026-11-23T14:38,1,Customer Support,Reply required,High,urgent,0
+SYN-0191,M14,train,Carlos Diaz,carlos.diaz@meridian.example,Lunch next week?,"Hello Alex,
+
+Fancy a coffee catch-up next week? Let me know a day that works for you.
+
+Best,
+Carlos",2026-11-23T14:07,1,Meetings,Meeting/scheduling action,Low,,0
+SYN-0199,W05,train,Aisha Khan,aisha.khan@meridian.example,Feedback from Oakridge Partners,"Hello Alex,
+
+Sharing the feedback Oakridge Partners gave us on Atlas, for your information. Overall they were positive about the timeline.
+
+Thanks,
+Aisha",2026-11-23T13:51,0,Work,Information only,Low,,1
+SYN-0434,W03,train,Liam O'Connor,liam.oconnor@meridian.example,Re: Horizon report,"Alex,
+
+Just following up on my earlier note about the Horizon report. Have you had a chance to look at it yet? Any time before 24 January is fine.
+
+Best,
+Liam",2026-11-23T13:35,0,Work,Follow-up required,Medium,,0
+SYN-0285,P05,train,Sophie Turner,sophie.turner@example.net,Thank you so much,"Hi Alex,
+
+Thanks for the lovely present, it was really thoughtful of you.
+
+See ya",2026-11-23T12:45,0,Personal,No action,Low,,0
+SYN-0084,PR03,test,TechGear Weekly,newsletter@techgear.example,Last chance: free delivery ends at midnight,"Free delivery on all orders ends at midnight. Order now to save.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preefrences",2026-11-23T12:04,0,Promotions,No action,Low,,0
+SYN-0215,CS07,train,George Brown,george.brown@kestrel-logistics.example,Chasing ticket #42429,"Hi Alex,
+
+I contacted you last week about ticket #42429 but haven't heard back. Is there an update? Please confirm by EOD.
+
+Best,
+George",2026-11-23T12:00,0,Customer Support,Follow-up required,High,deadline_soon,0
+SYN-0090,W16,train,Emma Walsh,emma.walsh@brightwave.example,check tab 3 please,"Hi Alex,
+
+The numbers in tab 3 don't match the summary. Can you check them before we send the pack to Greenleaf Retail?
+
+Best,
+Emma",2026-11-23T11:48,1,Work,Reply required,Medium,,0
+SYN-0500,W07,test,Aisha Khan,aisha.khan@meridian.example,Thanks for the help,"Hi Alex,
+
+Thanks for helping me with the Cobalt analysis yesterday. Much appreciated!
+
+Cheers,
+Aisha",2026-11-23T10:54,0,Work,No action,Low,,0
+SYN-0270,P06,train,Chris Patel,chris.patel@example.net,Holiday deposit,"Hey Alex!
+
+Did you get my message about the holiday booking? We still need to pay the deposit.
+
+See ya",2026-11-23T10:42,1,Personal,Follow-up required,Low,,0
+SYN-0001,W16,train,Daniel Okafor,daniel.okafor@northpeak.example,Bluebird numbers look off,"Hi Alex,
+
+The numbers in tab 3 don't match the summary. Can you check them before we send the pack to Northpeak?
+
+Thanks,
+Daniel",2026-11-23T10:38,0,Work,Reply required,High,vip,0
+SYN-0556,CS05,train,CloudVault Support,support-noreply@cloudvault.example,Ticket #39967 resolved,"We have marked ticket #39967 as resolved. If the probelm comes back, reply to reopen it.
+
+This is an automated message. Please do not reply directly.",2026-11-23T10:31,0,Customer Support,No action,Low,,0
+SYN-0332,CS08,train,Olivia Grant,olivia.grant@greenleaf-retail.example,Uploading several files,"Alex,
+
+Is it possible to upload several files at once? It would save my team a lot of time.
+
+Kind regards,
+Olivia Grant",2026-11-23T10:20,1,Customer Support,Reply required,Medium,,0
+SYN-0273,M02,train,Tom Becker,tom.becker@meridian.example,30 mins this week?,"Hi Alex,
+
+Are you free for 30 minutes this week to talk about Northstar? Let me know what times suit you.
+
+Cheers,
+Tom",2026-11-23T10:13,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0379,W14,train,Priya Raman,priya.raman@meridian.example,Analyst candidates,"Hello Alex,
+
+We have two final candidates for the analyst role. Which one would you prefer we make an offer to?
+
+Best,
+Priya",2026-11-23T10:09,1,Work,Reply required,High,vip,0
+SYN-0393,W08,test,Meridian Communications,comms@meridian.example,Reminder: timesheets still pending,"Dear customer,
+
+Reminder that this month's timesheets are still pedning from your team. Please make sure they are submitted. Please confirm by EOD.
+
+Kind regards,
+The Accoutns Team",2026-11-23T09:47,1,Work,Follow-up required,High,deadline_soon,0
+SYN-0529,M04,test,Aisha Khan,aisha.khan@meridian.example,Accepted: Cobalt weekly,"Hi Alex,
+
+Aisha Khan has accepted this invitation.
+
+Thanks,
+Aisha",2026-11-23T09:40,0,Meetings,No action,Low,,0
+SYN-0341,W09,train,Liam O'Connor,liam.oconnor@meridian.example,Re: Staffing for Phoenix,"Hi Alex,
+
+Do you have cpaacity to take on the Tallis Group worksteram next month? Let me know so I can plan staffing.
+
+Cheers,
+Liam",2026-11-23T09:11,1,Work,Reply required,Medium,,0
+SYN-0491,PR03,test,TravelWise,offers@travelwise.example,Free delivery ends tonight,"Hello Alex,
+
+Free delivery on all orders ends at midnight. Order now to save.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-23T09:07,0,Promotions,No action,Low,,0
+SYN-0421,CS13,train,Marcus Lee,marcus.lee@harbourview.example,request for a demo call,"Could we book a call so you can show my team how the dashboard works?
+
+Kind regards,
+Marcus Lee",2026-11-23T08:25,0,Customer Support,Meeting/scheduling action,Medium,,1
+SYN-0188,PR07,test,FitLife,promos@fitlife.example,You left something in your basket,You left items in your basket. Complete your order now and get 10% off.,2026-11-23T08:09,0,Promotions,No action,Low,,0
+SYN-0598,PR03,test,ShopNest Deals,deals@shopnest.example,Free delivery ends tonight,"Hi there,
+
+Free delivery on all orders ends at midnight. Order now to save.",2026-11-23T07:23,0,Promotions,No action,Low,,0
+SYN-0370,PR11,train,TravelWise,offers@travelwise.example,How did we do? Rate order #A5309,"Thanks for your recent order #A5309. Tell us how we did and get entered into our prize draw.
+
+You are receiving this email because you sgined up at TravelWise. Unsubscribe | Manage preferences",2026-11-23T04:12,0,Promotions,No action,Low,,1
+SYN-0368,P06,train,Leo Martins,leo.martins@example.net,Re: Holiday deposit,"Hey,
+
+Did you get my message about the holiday booking? We still need to pay the deposit. I need this by tomorrow morning.
+
+Leo",2026-11-23T02:57,1,Personal,Follow-up required,Medium,deadline_soon,0
+SYN-0444,PR01,train,FitLife,promos@fitlife.example,30% off everything this weekend,"Hello Alex,
+
+Enjoy 30% off everything this weekend only. Shop now before your favourites sell out.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-23T00:18,0,Promotions,No action,Low,,0
+SYN-0497,PR13,test,TravelWise,offers@travelwise.example,Upgrade to Premium,"Hello Alex,
+
+Your free trial ends soon. Upgrade to Premium today and get your first month half price.",2026-11-22T23:24,0,Promotions,No action,Low,,1
+SYN-0449,PR03,test,BookBarn,news@bookbarn.example,Last chance: free delivery ends at midnight,Free delivery on all orders ends at midnight. Order now to save.,2026-11-22T23:17,0,Promotions,No action,Low,,0
+SYN-0061,F11,test,PrintHub Accounts,accounts@printhub.example,Your receipt from CloudVault,"Hello,
+
+Thanks for your payment of £40,117. This email is your receipt.
+
+Kind regards,
+The Accounts Team",2026-11-22T18:56,0,Finance,No action,Low,,1
+SYN-0176,PR10,train,FitLife,promos@fitlife.example,FitLife newsletter - October edition,"Welcome to our October newsletter: product news, customer stories and upcoming events.",2026-11-22T18:42,0,Promotions,Information only,Low,,0
+SYN-0463,M01,train,Priya Raman,priya.raman@meridian.example,Invitation: Horizon kick-off @ Tuesday 10:00,"Hello Alex,
+
+You have been invited to the Horizon kick-off on Tuesday at 10:00. Please accpet or decline the invitation.
+
+Kind regards,
+Priya Raman",2026-11-22T18:30,0,Meetings,Meeting/scheduling action,High,vip,0
+SYN-0559,PR14,test,TravelWise,offers@travelwise.example,Recommended reads for you,"Hello Alex,
+
+Based on your recent browsing, here are some books we think you'll enjoy.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-22T17:38,0,Promotions,No action,Low,,0
+SYN-0079,W01,train,Priya Raman,priya.raman@meridian.example,latest northstar slides?,"Hi Alex,
+
+Could you send me the latest version of the Northstar slides? I want to review them before I meet Tallis Group.
+
+Cheers,
+Priya",2026-11-22T17:25,0,Work,Reply required,High,vip,0
+SYN-0258,CS02,train,Marcus Lee,marcus.lee@harbourview.example,Complaint - no response,"Hi Alex,
+
+This is the third time I've raised this issue and nobody has replied. I am very disappointed and will escalate this if it isn't resolved.
+
+Best,
+Marcus",2026-11-22T17:06,1,Customer Support,Reply required,High,escalation,0
+SYN-0086,W05,train,Jonas Weber,jonas.weber@meridian.example,Feedback from Northpeak,"Hi Alex,
+
+Sharing the feedback Northpeak gave us on Bluebird, for your information. Overall they were positive about the timeline.
+
+Best,
+Jonas",2026-11-22T17:03,0,Work,Information only,Low,vip,1
+SYN-0561,W01,train,Sara Novak,sara.novak@meridian.example,Latest Northstar slides?,"Hi Alex,
+
+Could you send me the latest version of the Northstar slides? I want to reveiw them befroe I meet Brightwave.
+
+Best,
+Sara",2026-11-22T17:00,1,Work,Reply required,Medium,,0
+SYN-0100,W14,train,Aisha Khan,aisha.khan@meridian.example,Need your input on hiring,"We have two final candidates for the analyst role. Which one would you prefer we make an offer to?
+
+Cheers,
+Aisha",2026-11-22T16:43,1,Work,Reply required,Medium,,0
+SYN-0326,W04,train,Mei Lin,mei.lin@meridian.example,Status: Northstar week 22,"Alex,
+
+Here is this week's status for Northstar: design is complete and testing strats on Wednesday. No aciton needed from you.
+
+Kind regards,
+Mei Lin",2026-11-22T16:29,0,Work,Information only,Low,,0
+SYN-0016,W09,train,Liam O'Connor,liam.oconnor@meridian.example,Re: Staffing for Atlas,"Hi Alex,
+
+Do you have capacity to take on the Tallis Group workstream next month? Let me know so I can plan staffing.
+
+Best,
+Liam",2026-11-22T16:19,1,Work,Reply required,Medium,,0
+SYN-0128,PR11,train,TravelWise,offers@travelwise.example,How did we do? Rate order #A1094,"Hi there,
+
+Thanks for your recent order #A1094. Tell us how we did and get entered into our prize draw.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-22T16:19,0,Promotions,No action,Low,,1
+SYN-0166,CS08,train,Fatima Noor,fatima.noor@silverline.example,Feature request: bulk upload,"Alex,
+
+Is it possible to upload several files at once? It would save my team a lot of time.
+
+Cheers,
+Fatima",2026-11-22T16:13,1,Customer Support,Reply required,Medium,,0
+SYN-0527,W04,train,Sara Novak,sara.novak@meridian.example,Status: Atlas week 5,"Hello Alex,
+
+Here is this week's status for Atlas: design is complete and testing starts on Wednesday. No action needed from you.
+
+Cheers,
+Sara",2026-11-22T15:21,0,Work,Information only,Low,,0
+SYN-0093,M12,test,Tom Becker,tom.becker@meridian.example,Starting soon: Phoenix sync,"Hello Alex,
+
+This is a reminder that the Phoenix sync starts at 15:30 today. The dial-in details are in the invite.
+
+Best,
+Tom",2026-11-22T14:53,0,Meetings,Information only,Low,,0
+SYN-0018,PR07,test,TravelWise,offers@travelwise.example,You left something in your basket,"Hi there,
+
+You left items in your basket. Complete your order now and get 10% off.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-22T14:49,0,Promotions,No action,Low,,0
+SYN-0228,M12,test,Priya Raman,priya.raman@meridian.example,Reminder: Cobalt sync at 11:00,"Hi Alex,
+
+This is a reminder that the Cobalt sync starts at 11:00 today. The dial-in details are in the invite.
+
+Best,
+Priya",2026-11-22T14:43,0,Meetings,Information only,Low,vip,0
+SYN-0554,F12,train,First Harbor Bank,alerts@firstharbor-bank.example,Unusual card activity detected,"We noticed an unusual transaction of £14,976 on your corporate card. If this was you, no further action is needed.
+
+This is an automated message. Please do not reply directly.",2026-11-22T14:37,0,Finance,Information only,Medium,security,1
+SYN-0582,P08,test,Chris Patel,chris.patel@example.net,Can you help me move?,"I'm moving flat on Wednesday. Any chance you could help for a couple of hours?
+
+Cheers, Chris",2026-11-22T14:20,0,Personal,Reply required,Low,,0
+SYN-0499,M10,train,Aisha Khan,aisha.khan@meridian.example,Can you book a room?,"Hi Alex,
+
+Can you book a meeting room for the Phoenix workshop on Thursday at 11:00 for eight people?
+
+Thanks,
+Aisha",2026-11-22T14:16,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0242,M13,train,Aisha Khan,aisha.khan@meridian.example,cancelled: cobalt review on monday,"Hi Alex,
+
+The Cobalt review on Monday has been cancelled. I will send a new invite once we have the data.
+
+Thanks,
+Aisha",2026-11-22T14:09,0,Meetings,Information only,Low,,0
+SYN-0025,W07,test,Jonas Weber,jonas.weber@meridian.example,Re: Thanks for the help,"Thanks for helping me with the Summit analysis yesterday. Much appreciated!
+
+Cheers,
+Jonas",2026-11-22T13:59,0,Work,No action,Low,vip,0
+SYN-0596,F06,train,Payroll,payroll-noreply@meridian.example,Payslip for March available,"Your payslip for March is now available on the HR portal.
+
+This is an automated message. Please do not reply directly.",2026-11-22T13:02,0,Finance,Information only,Low,,0
+SYN-0204,M06,train,Mei Lin,mei.lin@meridian.example,Re: Agenda: Northstar review,"Alex,
+
+Please find the updated agenda for Tuesday's meeting attached. We will cover the Northstar timeline first.
+
+Kind regards,
+Mei Lin",2026-11-22T12:47,0,Meetings,Information only,Low,,0
+SYN-0044,PR01,train,TravelWise,offers@travelwise.example,25% off everything this weekend,"Hello Alex,
+
+Enjoy 25% off everything this weekend only. Shop now before your favourites sell out.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-22T12:19,0,Promotions,No action,Low,,0
+SYN-0010,P04,train,Jake Morgan,jake.morgan@example.net,Birthday present for Mum,"Hi love,
+
+What sholud we get Mum for her birthday? Let me know your ideas so I can order something.
+
+Jake x",2026-11-22T11:54,0,Personal,Reply required,Low,,0
+SYN-0153,F04,train,OfficeLine Invoices,invoices@officeline.example,payment confirmation inv-21443,"Hello,
+
+We have received your payment of £30,127 for invoice INV-21443. Thank you.
+
+Regards,
+OfficeLine Invoices",2026-11-22T11:53,0,Finance,No action,Low,,0
+SYN-0363,W16,train,Daniel Okafor,daniel.okafor@northpeak.example,Re: Check tab 3 please,"The numbers in tab 3 don't match the summary. Can you check them before we send the pack to Northpeak?
+
+Cheers,
+Daniel",2026-11-22T11:44,1,Work,Reply required,High,vip,0
+SYN-0344,PR06,train,ShopNest Deals,deals@shopnest.example,Flash sale: flights to Rome from £49,"Flash sale! Return flights to Rome from just £49. Limited seats available.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-22T11:25,0,Promotions,No action,Low,,0
+SYN-0262,W05,train,Priya Raman,priya.raman@meridian.example,FYI: client feedback on Horizon,"Alex,
+
+Sharing the feedback Northpeak gave us on Horizon, for your information. Overall they were positive about the timeline.
+
+Cheers,
+Priya",2026-11-22T11:10,0,Work,Information only,Low,vip,1
+SYN-0113,W09,train,Carlos Diaz,carlos.diaz@meridian.example,Staffing for Northstar,"Alex,
+
+Do you have capacity to take on the Oakridge Partners workstream next month? Let me know so I can plan staffing.
+
+Best,
+Carlos",2026-11-22T11:07,1,Work,Reply required,Medium,,0
+SYN-0164,CS01,test,Olivia Grant,olivia.grant@greenleaf-retail.example,URGENT: Unable to log in to the client portal,"Hi Alex,
+
+Since this morning I cannot log in to the client portal. It says my password is invalid. Can you help?
+
+Kind regards,
+Olivia Grant",2026-11-22T10:31,1,Customer Support,Reply required,High,urgent,0
+SYN-0403,CS07,train,Fatima Noor,fatima.noor@silverline.example,Any update on my request?,"Hello Alex,
+
+I contacted you last week about ticket #92209 but haven't heard back. Is there an update? We need an answer today if possible.
+
+Thanks,
+Fatima",2026-11-22T10:30,1,Customer Support,Follow-up required,High,deadline_soon,0
+SYN-0106,F08,test,Nina Petrova,nina.petrova@meridian.example,Expense report past due,"This is a final reminder that your expense report for Fberuary is past due. Plesae submit it as soon as possible.
+
+Cheers,
+Nina",2026-11-22T10:29,0,Finance,Follow-up required,High,overdue,0
+SYN-0470,W01,train,Jonas Weber,jonas.weber@meridian.example,Quick question on Atlas,"Could you send me the latest version of the Atlas slides? I want to review them before I meet Northpeak.
+
+Thanks,
+Jonas",2026-11-22T09:39,0,Work,Reply required,High,vip,0
+SYN-0254,W10,test,Meridian Communications,comms@meridian.example,Policy update: remote working guidelines,"Dear customer,
+
+Please note the updated guidelines are now available on the intranet. They take effect from 4 August.
+
+Regards,
+Meridian Communications",2026-11-22T09:21,0,Work,Information only,Low,,0
+SYN-0097,PR10,train,TravelWise,offers@travelwise.example,Your March newsletter,"Hello Alex,
+
+Welcome to our March newsletter: product news, customer stories and upcoming events.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-22T09:08,0,Promotions,Information only,Low,,0
+SYN-0077,F10,train,PrintHub Accounts,accounts@printhub.example,Change of bank details,"Dear customer,
+
+We have changed our bank details. Please cnofirm you will update your records before the next pamyent run.
+
+Regards,
+PrintHub Accounts",2026-11-22T08:15,1,Finance,Reply required,Medium,,0
+SYN-0563,W14,train,Jonas Weber,jonas.weber@meridian.example,Need your input on hiring,"Hello Alex,
+
+We have two final candidates for the analyst role. Which one would you prefer we make an offer to?
+
+Thanks,
+Jonas",2026-11-22T08:08,0,Work,Reply required,High,vip,0
+SYN-0224,W15,test,Tom Becker,tom.becker@meridian.example,Out of office: Tom,"Hi Alex,
+
+I am out of the office until Friday with limited access to email. For urgent matters please contact Tom Becker.
+
+Kind regards,
+Tom Becker",2026-11-22T08:05,0,Work,No action,Low,,1
+SYN-0293,PR11,train,BookBarn,news@bookbarn.example,Tell us about your order,"Hi there,
+
+Thanks for your recent order #A1160. Tell us how we did and get entered into our prize draw.
+
+You are receiving this email because you singed up at BookBarn. Unsubscribe | Manage preferences",2026-11-22T06:37,0,Promotions,No action,Low,,1
+SYN-0513,PR06,train,FitLife,promos@fitlife.example,flash sale: flights to lisbon from £79,"Flash sale! Return flights to Lisbon from just £79. Limited seats available.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-22T03:27,0,Promotions,No action,Low,,0
+SYN-0459,P11,test,Leo Martins,leo.martins@example.net,Re: The recipe you asked for,"Here's the recipe you asked for. Go easy on the chilli!
+
+See ya",2026-11-22T02:07,0,Personal,Information only,Low,,0
+SYN-0200,PR04,train,FitLife,promos@fitlife.example,This week in tech,"Hi there,
+
+Here are this week's top stories: new laptops, AI tools for small business and the best budget phones.",2026-11-22T00:21,0,Promotions,Information only,Low,,0
+SYN-0082,PR04,train,TravelWise,offers@travelwise.example,Your weekly tech digest,"Hi there,
+
+Here are this week's top stories: new laptops, AI tools for small business and the best budget phones.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-21T23:08,0,Promotions,Information only,Low,,0
+SYN-0490,PR12,train,BookBarn,news@bookbarn.example,Final hours! Black Friday deals,"These Black Friday deals end in a few hours. Up to 25% off top brands.
+
+You are receiving this email because you signed up at BookBarn. Unsubscribe | Manage preferences",2026-11-21T21:42,0,Promotions,No action,Low,,0
+SYN-0423,PR10,train,BookBarn,news@bookbarn.example,BookBarn newsletter - May edition,"Welcome to our May newsletter: product news, customer stories and upcoming events.",2026-11-21T21:37,0,Promotions,Information only,Low,,0
+SYN-0345,PR14,test,TravelWise,offers@travelwise.example,Books we think you'll like,"Based on your recent browsing, here are some books we think you'll enjoy.
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-21T18:49,0,Promotions,No action,Low,,0
+SYN-0352,M05,train,Aisha Khan,aisha.khan@meridian.example,Declined: team lunch,"Hi Alex,
+
+Aisha Khan has decliend this invitation.
+
+Best,
+Aisha",2026-11-21T18:38,0,Meetings,No action,Low,,0
+SYN-0338,CS03,train,Fatima Noor,fatima.noor@silverline.example,Duplicate charge on INV-22709,"Hi Alex,
+
+I've been charged twice for invoice INV-22709 (£22,746). Please refund the duplicate payment.
+
+Thanks,
+Fatima",2026-11-21T18:35,0,Customer Support,Reply required,Medium,,1
+SYN-0142,W02,train,Jonas Weber,jonas.weber@meridian.example,Approval needed: Cobalt budget,"Hi Alex,
+
+I need your approval on the revised budget for Cobalt (£36,008). Can you confirm you are happy with it? I need this by tomorrow morning.
+
+Thanks,
+Jonas",2026-11-21T18:29,0,Work,Reply required,High,deadline_soon;vip,0
+SYN-0406,M02,train,Liam O'Connor,liam.oconnor@meridian.example,Can we meet this week?,"Hi Alex,
+
+Are you free for 30 minutes this week to talk about Horizon? Let me know what times suit you.
+
+Best,
+Liam",2026-11-21T18:23,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0302,W07,test,Carlos Diaz,carlos.diaz@meridian.example,Thank you!,"Hi Alex,
+
+Thanks for helping me with the Evergreen analysis yesterday. Much appreciated!
+
+Thanks,
+Carlos",2026-11-21T18:14,0,Work,No action,Low,,0
+SYN-0337,PR11,train,FitLife,promos@fitlife.example,how did we do? rate order #a4023,"Hello Alex,
+
+Thanks for your recent order #A4023. Tell us how we did and get entered into our prize draw.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-21T17:36,0,Promotions,No action,Low,,1
+SYN-0048,W04,train,Aisha Khan,aisha.khan@meridian.example,Bluebird weekly status update,"Hi Alex,
+
+Here is this week's status for Bluebird: design is cmoplete and testing starts on Monday. No actoin needed from you.
+
+Best,
+Aisha",2026-11-21T17:30,0,Work,Information only,Low,,0
+SYN-0422,W08,test,HR Team,hr@meridian.example,Reminder: timesheets still pending,"Dear Alex Morgan,
+
+Reminder that this month's timesheets are still pending from your team. Please make sure they are submitted. We need an answer today if possible.
+
+Kind regards,
+The Accounts Team",2026-11-21T16:18,1,Work,Follow-up required,High,deadline_soon,0
+SYN-0087,M14,train,Priya Raman,priya.raman@meridian.example,Lunch next week?,"Hi Alex,
+
+Fancy a cofefe catch-up next week? Let me know a day that works for you.
+
+Best,
+Priya",2026-11-21T16:13,0,Meetings,Meeting/scheduling action,High,vip,0
+SYN-0252,W14,train,Jonas Weber,jonas.weber@meridian.example,Analyst candidates,"Hello Alex,
+
+We have two final candidates for the analyst role. Which one would you prefer we make an offer to? We need an answer today if possible.
+
+Kind regards,
+Jonas Weber",2026-11-21T16:10,1,Work,Reply required,High,deadline_soon;vip,0
+SYN-0126,F10,train,CloudVault Billing,billing@cloudvault.example,Updated remittance details,"Hello,
+
+We have changed our bank details. Please confirm you will update your records before the next payment run.
+
+Regards,
+CloudVault Billing",2026-11-21T16:08,1,Finance,Reply required,Medium,,0
+SYN-0477,W05,train,Aisha Khan,aisha.khan@meridian.example,Feedback from Brightwave,"Hello Alex,
+
+Sharing the feedbcak Brightwave gave us on Northstar, for your information. Overall they were poistive about the timeline.
+
+Thanks,
+Aisha",2026-11-21T15:21,0,Work,Information only,Low,,1
+SYN-0186,CS10,train,IT Service Desk,itdesk@meridian.example,Waiting for your confirmation on ticket #78219,"We are waiting for your confirmation that the fix for ticket #78219 works. The ticket will close automatically in 3 days.
+
+This is an automated message. Please do not reply directly.",2026-11-21T15:19,1,Customer Support,Follow-up required,Medium,,0
+SYN-0475,P03,test,Sophie Turner,sophie.turner@example.net,Pics!,"Hey Alex!
+
+Here are the photos from the weekend! Hope you had as much fun as we did.
+
+See ya",2026-11-21T14:52,0,Personal,Information only,Low,,0
+SYN-0586,CS08,train,George Brown,george.brown@kestrel-logistics.example,Feature request: bulk upload,"Is it possilbe to upolad several files at once? It would save my team a lot of time.
+
+Kind regards,
+George Brown",2026-11-21T14:39,0,Customer Support,Reply required,Medium,,0
+SYN-0282,W07,test,Aisha Khan,aisha.khan@meridian.example,Thank you!,"Alex,
+
+Thanks for helping me with the Bluebird analysis yesterday. Much appreciated!
+
+Thanks,
+Aisha",2026-11-21T14:22,0,Work,No action,Low,,0
+SYN-0408,W08,test,Meridian Communications,comms@meridian.example,Timesheet reminder,"Dear customer,
+
+Reminder that this month's timesheets are still pending from your team. Please make sure they are submitted.
+
+Regards,
+Meridian Communications",2026-11-21T14:16,0,Work,Follow-up required,Medium,,0
+SYN-0335,CS06,train,George Brown,george.brown@kestrel-logistics.example,Export to Excel?,"Hello Alex,
+
+How do I export the monthly report to Excel? I couldn't find the option anywhere.
+
+Cheers,
+George",2026-11-21T14:13,0,Customer Support,Reply required,Medium,,0
+SYN-0136,PR07,test,TravelWise,offers@travelwise.example,Still thinking it over?,"Hi there,
+
+You left items in your basket. Complete your order now and get 10% off.",2026-11-21T14:05,0,Promotions,No action,Low,,0
+SYN-0264,M11,train,Mei Lin,mei.lin@meridian.example,Your quarterly review,"Hello Alex,
+
+Please pick a date for your quarterly review. The options are Wednesday, Thursday or Monday.
+
+Best,
+Mei",2026-11-21T13:56,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0032,W06,test,Aisha Khan,aisha.khan@meridian.example,Can you review my draft proposal?,"Alex,
+
+I've attached my draft proposal for Greenleaf Retail. Could you review it and let me know your comments? No rush - by the end of next week is fine.
+
+Best,
+Aisha",2026-11-21T13:53,0,Work,Reply required,Medium,,0
+SYN-0334,PR04,train,FitLife,promos@fitlife.example,This week in tech,"Here are this week's top stories: new laptops, AI tools for small business and the best budget phones.
+
+You are receiving this email because you signed up at FitLife. Unsubscribe | Manage preferences",2026-11-21T13:32,0,Promotions,Information only,Low,,0
+SYN-0134,F08,test,Accounts Payable,accounts.payable@meridian.example,Expense report past due,"Hello Alex,
+
+This is a final reminder that your expense report for July is past due. Pelase sbumit it as soon as possible.
+
+Thanks,
+Accounts",2026-11-21T12:58,1,Finance,Follow-up required,High,overdue,0
+SYN-0040,M03,train,Emma Walsh,emma.walsh@brightwave.example,Moving our Phoenix review,"Something has come up and I need to move our Phoenix review. Would Monday at 14:00 work instead?
+
+Thanks,
+Emma",2026-11-21T12:44,1,Meetings,Meeting/scheduling action,Medium,,0
+SYN-0068,W15,test,Jonas Weber,jonas.weber@meridian.example,Out of office: Jonas,"Alex,
+
+I am out of the office until Friday with limited access to email. For urgent matters please contact Aisha Khan.
+
+Thanks,
+Jonas",2026-11-21T12:17,0,Work,No action,Low,vip,1
+SYN-0192,PR05,train,TechGear Weekly,newsletter@techgear.example,new arrivals picked for you,"Hello Alex,
+
+We've picked some new arrivals we think you'll love. Take a look today.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-21T12:17,0,Promotions,No action,Low,,0
+SYN-0105,F09,train,Payroll,payroll-noreply@meridian.example,Purchase order PO-8517 created,"Purchase order PO-8517 for £16,063 has been created and sent to DataNest.
+
+This is an automated message. Please do not reply directly.",2026-11-21T12:11,0,Finance,Information only,Low,,0
+SYN-0178,F03,test,First Harbor Bank,alerts@firstharbor-bank.example,Your monthly statement is ready,"Your statement for the account ending 2478 is now available in online banking.
+
+This is an automated message. Please do not reply directly.",2026-11-21T11:33,0,Finance,Information only,Low,,0
+SYN-0428,W08,test,Meridian Communications,comms@meridian.example,Timesheet reminder,"Hello,
+
+Reminder that this month's timesheets are still pending from your team. Please make sure they are submitted.
+
+Kind regards,
+The Accounts Team",2026-11-21T10:58,0,Work,Follow-up required,Medium,,0
+SYN-0165,W02,train,Mei Lin,mei.lin@meridian.example,Summit budget - need your OK,"Alex,
+
+I need your approval on the revised budget for Summit (£31,309). Can you confirm you are happy with it? Please let me know by Thursday.
+
+Cheers,
+Mei",2026-11-21T09:55,1,Work,Reply required,Medium,,0
+SYN-0507,F13,train,Accounts Payable,accounts.payable@meridian.example,Refund approval for Brightwave,"Hi Alex,
+
+Brightwave asked for a refund of £8,639. Can you apporve it so we can prcoess it this week?
+
+Thanks,
+Accounts",2026-11-21T09:31,1,Finance,Reply required,Medium,,1
+SYN-0472,W03,train,Liam O'Connor,liam.oconnor@meridian.example,Re: Re: Cobalt report,"Hello Alex,
+
+Just folloiwng up on my earlier note about the Coblat report. Have you had a chance to look at it yet? We need an answer today if possible.
+
+Best,
+Liam",2026-11-21T09:29,0,Work,Follow-up required,High,deadline_soon,0
+SYN-0129,PR11,train,TechGear Weekly,newsletter@techgear.example,How did we do? Rate order #A6901,"Thanks for your recent order #A6901. Tell us how we did and get entered into our prize draw.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Mangae preferences",2026-11-21T08:45,0,Promotions,No action,Low,,1
+SYN-0593,P09,train,Sophie Turner,sophie.turner@example.net,Wedding RSVP,"Please let us know if you can come to the wedding on 1 March. We need final numbers soon. Any time before 1 March is fine.
+
+See ya",2026-11-21T08:38,0,Personal,Reply required,Low,,0
+SYN-0487,W04,train,Tom Becker,tom.becker@meridian.example,Status: Northstar week 22,"Alex,
+
+Here is this week's status for Northstar: design is complete and testing starts on Tuesday. No action needed from you.
+
+Kind regards,
+Tom Becker",2026-11-21T08:34,0,Work,Information only,Low,,0
+SYN-0414,CS08,train,Olivia Grant,olivia.grant@greenleaf-retail.example,Uploading several files,"Hi Alex,
+
+Is it possible to upload several files at once? It would save my team a lot of time.
+
+Best,
+Olivia",2026-11-21T08:33,0,Customer Support,Reply required,Medium,,0
+SYN-0294,M04,test,Mei Lin,mei.lin@meridian.example,Accepted: Phoenix sync,"Hello Alex,
+
+Mei Lin has accepted this invitation.
+
+Thanks,
+Mei",2026-11-21T08:08,0,Meetings,No action,Low,,0
+SYN-0122,CS02,train,Fatima Noor,fatima.noor@silverline.example,Very disappointed with the service,"Hi Alex,
+
+This is the third time I've raised this issue and nobody has replied. I am very disappointed and will escalate this if it isn't resolved.
+
+Best,
+Fatima",2026-11-21T08:02,1,Customer Support,Reply required,High,escalation,0
+SYN-0392,PR13,test,ShopNest Deals,deals@shopnest.example,Your free trial is ending - upgrade now,"Hi there,
+
+Your free trial ends soon. Upgrade to Premium today and get your first month half price.
+
+You are receiving this email because you signed up at ShopNest. Unsubscribe | Manage preferences",2026-11-21T07:15,0,Promotions,No action,Low,,1
+SYN-0585,PR13,test,BookBarn,news@bookbarn.example,Your free trial is ending - upgrade now,Your free trial ends soon. Upgrade to Premium today and get your first month half price.,2026-11-21T06:25,0,Promotions,No action,Low,,1
+SYN-0420,P01,train,Sophie Turner,sophie.turner@example.net,Saturday plans,"Hey Alex!
+
+Are you free for dinner on Saturday? I'm thinking of trying the new place near the station.
+
+Cheers, Sophie",2026-11-21T02:41,1,Personal,Reply required,Low,,0
+SYN-0599,P07,train,Sophie Turner,sophie.turner@example.net,Five-a-side this week,"Hi Alex,
+
+Just lteting you know football is on this Sudnay at 10am at the usual pitch.
+
+See ya",2026-11-21T02:27,0,Personal,Information only,Low,,0
+SYN-0478,P02,train,Jake Morgan,jake.morgan@example.net,Please call me,"Alex,
+
+Please call me as soon as you can. Dad has been taken to hospiatl - nothing too sreious but I'd like to talk.
+
+Love,
+Jake",2026-11-21T00:06,0,Personal,Reply required,High,emergency,1
+SYN-0384,PR02,train,TravelWise,offers@travelwise.example,Act now - offer ends today,"Hi there,
+
+Your exclusive member discount expires today. Don't miss out - claim it now!
+
+You are receiving this email because you signed up at TravelWise. Unsubscribe | Manage preferences",2026-11-20T19:25,0,Promotions,No action,Low,,1
+SYN-0008,M14,train,Aisha Khan,aisha.khan@meridian.example,Lunch next week?,"Fancy a coffee catch-up next week? Let me know a day that works for you.
+
+Cheers,
+Aisha",2026-11-20T17:51,1,Meetings,Meeting/scheduling action,Low,,0
+SYN-0012,F03,test,First Harbor Bank,alerts@firstharbor-bank.example,Statement available,"Your statemnet for the account endnig 3588 is now available in online banking.
+
+This is an automated message. Please do not reply directly.",2026-11-20T17:47,0,Finance,Information only,Low,,0
+SYN-0260,CS13,train,Fatima Noor,fatima.noor@silverline.example,Request for a demo call,"Alex,
+
+Could we book a call so you can show my team how the dashboard works?
+
+Kind regards,
+Fatima Noor",2026-11-20T17:32,1,Customer Support,Meeting/scheduling action,Medium,,1
+SYN-0410,M06,train,Liam O'Connor,liam.oconnor@meridian.example,Agenda: Horizon review,"Hello Alex,
+
+Please find the updated agenda for Monday's meeting attached. We will cover the Horizon timeline first.
+
+Kind regards,
+Liam O'Connor",2026-11-20T16:32,0,Meetings,Information only,Low,,0
+SYN-0528,F07,train,Accounts Payable,accounts.payable@meridian.example,Q1 forecast - your numbers,"Please send your team's forecast numbers for Q1 so we can complete the budget pack.
+
+Cheers,
+Accounts",2026-11-20T16:06,1,Finance,Reply required,Medium,,0
+SYN-0587,M10,train,Aisha Khan,aisha.khan@meridian.example,room booking for friday workshop,"Hello Alex,
+
+Can you book a meeting room for the Cobalt workshop on Friday at 11:00 for eight people? Please confirm by EOD.
+
+Kind regards,
+Aisha Khan",2026-11-20T15:59,1,Meetings,Meeting/scheduling action,High,deadline_soon,0
+SYN-0009,W03,train,Aisha Khan,aisha.khan@meridian.example,Following up: Evergreen report,"Just following up on my earlier note about the Evergreen report. Have you had a chance to look at it yet?
+
+Kind regards,
+Aisha Khan",2026-11-20T15:55,1,Work,Follow-up required,Medium,,0
+SYN-0112,W12,train,Emma Walsh,emma.walsh@brightwave.example,Pending: sign-off on Phoenix scope,"Alex,
+
+We are still waiting for your sign-off on the Phoenix scope document. The team cannot start until it is approved. Please confirm by EOD. Need this ASAP please.
+
+Thanks,
+Emma",2026-11-20T15:44,0,Work,Follow-up required,High,deadline_soon;urgent,0
+SYN-0417,CS11,test,IT Service Desk,itdesk@meridian.example,Scheduled maintenance on Friday,"Our service will be unavailable on Friday from 22:00 to 23:00 for planned maintenance.
+
+This is an automated message. Please do not reply directly.",2026-11-20T15:09,0,Customer Support,Information only,Low,,0
+SYN-0448,W02,train,Tom Becker,tom.becker@meridian.example,Approval needed: Bluebird budget,"I need your approval on the revised budget for Bluebird (£30,742). Can you confirm you are happy with it? No rush - by the end of next week is fine.
+
+Best,
+Tom",2026-11-20T14:57,1,Work,Reply required,Medium,,0
+SYN-0318,M06,train,Carlos Diaz,carlos.diaz@meridian.example,updated agenda for thursday's meeting,"Hi Alex,
+
+Please find the updated agenda for Thursday's meeting attached. We will cover the Phoenix timeline first.
+
+Cheers,
+Carlos",2026-11-20T14:52,0,Meetings,Information only,Low,,0
+SYN-0492,CS06,train,Marcus Lee,marcus.lee@harbourview.example,Export to Excel?,"Hello Alex,
+
+How do I export the monthly report to Excel? I couldn't find the option anywhere. Could you get back to me within 24 hours?
+
+Thanks,
+Marcus",2026-11-20T13:35,0,Customer Support,Reply required,High,deadline_soon,0
+SYN-0049,CS13,train,Fatima Noor,fatima.noor@silverline.example,Request for a demo call,"Could we book a call so you can show my team how the dashboard works?
+
+Kind regards,
+Fatima Noor",2026-11-20T13:01,0,Customer Support,Meeting/scheduling action,Medium,,1
+SYN-0430,F04,train,PrintHub Accounts,accounts@printhub.example,payment confirmation inv-14940,"Hello,
+
+We have received your payment of £17,757 for invoice INV-14940. Thank you.
+
+Kind regards,
+The Accounts Team",2026-11-20T12:54,0,Finance,No action,Low,,0
+SYN-0511,PR09,train,TechGear Weekly,newsletter@techgear.example,Members earn double points this month,This month members earn double points on every purchase. Start shopping to collect yours.,2026-11-20T12:19,0,Promotions,No action,Low,,0
+SYN-0059,PR04,train,TechGear Weekly,newsletter@techgear.example,This week in tech,"Hello Alex,
+
+Here are this week's top stories: new laptops, AI tools for small business and the best budget phones.
+
+You are receiving this email because you signed up at TechGear. Unsubscribe | Manage preferences",2026-11-20T11:58,0,Promotions,Information only,Low,,0
+SYN-0071,PR08,train,TechGear Weekly,newsletter@techgear.example,Free webinar invitation,"Hello Alex,
+
+Join our free webinar on how AI is changing finance teams. Register today to save your seat.",2026-11-20T11:36,0,Promotions,No action,Low,,1
+SYN-0295,M13,train,Jonas Weber,jonas.weber@meridian.example,Northstar review cancelled,"Hi Alex,
+
+The Northstar review on Thurdsay has been cancelled. I will send a new inivte once we have the data.
+
+Kind regards,
+Jonas Weber",2026-11-20T11:24,0,Meetings,Information only,Low,vip,0
+SYN-0331,W06,test,Sara Novak,sara.novak@meridian.example,Can you review my draft proposal?,"Hi Alex,
+
+I've attached my draft proposal for Greenleaf Retail. Could you review it and let me know your comments?
+
+Kind regards,
+Sara Novak",2026-11-20T11:17,1,Work,Reply required,Medium,,0
+SYN-0433,W16,train,Emma Walsh,emma.walsh@brightwave.example,Re: Check tab 3 please,"Hello Alex,
+
+The numbers in tab 3 don't match the summary. Can you check them before we send the pack to Brightwave? No rush - by the end of next week is fine.
+
+Cheers,
+Emma",2026-11-20T10:58,1,Work,Reply required,Medium,,0
+SYN-0320,M08,test,Hannah Fischer,hannah.fischer@oakridge.example,Call to discuss invoice INV-84149,"Could we set up a short call to go through invoice INV-84149? I have a few questions about the line items.
+
+Thanks,
+Hannah",2026-11-20T10:41,1,Meetings,Meeting/scheduling action,Medium,,1
+SYN-0232,W10,test,Meridian Communications,comms@meridian.example,policy update: remote working guidelines,"Dear customer,
+
+Please note the updated guidelines are now available on the intranet. They take effect from 8 May.
+
+Regards,
+Meridian Communications",2026-11-20T10:27,0,Work,Information only,Low,,0
+SYN-0147,W10,test,Meridian Communications,comms@meridian.example,Fwd: Policy update: remote working guidelines,"---------- Forwarded message ---------
+From: Aisha Khan
+
+Dear customer,
+
+Please note the updated guidelines are now available on the intranet. They take effect from 5 November.
+
+Kind regards,
+The Accounts Team",2026-11-20T09:39,0,Work,Information only,Low,,0
+SYN-0538,F13,train,Nina Petrova,nina.petrova@meridian.example,Can you approve this refund?,"Hi Alex,
+
+Brightwave asked for a refund of £37,022. Can you approve it so we can process it this week?
+
+Best,
+Nina",2026-11-20T09:36,1,Finance,Reply required,Medium,,1
+SYN-0276,CS13,train,Marcus Lee,marcus.lee@harbourview.example,Request for a demo call,"Alex,
+
+Could we book a call so you can show my team how the dasbhoard works?
+
+Kind regards,
+Marcus Lee",2026-11-20T08:17,0,Customer Support,Meeting/scheduling action,Medium,,1

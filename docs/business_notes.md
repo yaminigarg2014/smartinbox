@@ -1,0 +1,86 @@
+# SmartInbox – business notes (digital transformation view)
+
+Short notes for the MBA report. By agreement with the project owner, this version has **no KPI
+dashboard and no user-satisfaction results**. Any numbers below are either measured
+model results on **synthetic** data (see `model_results.md`) or clearly labelled assumptions.
+
+## 1. Business problem
+Knowledge workers receive a mixed stream of email: client requests, invoices,
+meeting changes, customer complaints, personal messages and marketing. Reading and
+sorting it by hand causes three problems:
+- **Important requests get buried.** An escalation or an overdue invoice can sit beneath newsletters.
+- **No consistent prioritisation.** Each person decides "urgent" differently, and does it differently on different days.
+- **No view of commitments.** It is hard to see what needs a reply and by when, so replies are late.
+
+## 2. Root causes
+- Email clients sort by **time**, not by **importance or required action**.
+- Built-in tabs (Primary/Promotions) separate marketing but do not show **priority, action or deadline**.
+- Reply-by deadlines live in people's heads, not in a system that can remind them.
+- Manual rules (filters) are brittle and need constant maintenance.
+
+## 3. AS-IS process
+1. Email arrives in the inbox (newest first).
+2. The person scans subjects and senders, often several times a day.
+3. They decide, in their head, what matters and what needs an answer.
+4. Some emails are starred or left unread as a reminder.
+5. Deadlines are remembered, or not. Follow-ups depend on memory.
+
+## 4. TO-BE process with SmartInbox
+1. SmartInbox reads new emails. In Gmail this is read-only until you confirm a write.
+2. Each email is given a **category, priority, required action and reply-by deadline**,
+   plus a plain-English **reason** and a **confidence** score.
+3. Uncertain emails go to a **Review Queue**. A person confirms or corrects them. Every decision is logged.
+4. After a **preview and a typed confirmation**, SmartInbox adds `SmartInbox/…` **labels in Gmail**,
+   so the inbox can be filtered by priority, action or deadline.
+5. Deadlines appear on a **Timeline** (Overdue, Due today, Upcoming) and, if confirmed, as
+   **Google Calendar reminders**.
+6. A **suggested reply draft** is offered. Nothing is ever sent automatically.
+
+The human stays in control. SmartInbox suggests and organises; it does not act on the person's behalf.
+
+## 5. Alternatives considered
+| Option | Pros | Cons | Decision |
+|---|---|---|---|
+| Keep manual sorting and Gmail filters | Free, familiar | Brittle, no priority or deadlines | Baseline (AS-IS) |
+| Commercial email assistant (SaaS) | Polished | Paid, opaque, sends data to a vendor, hard to evaluate | Rejected for this project |
+| Large language model (LLM) API only | Flexible understanding | Paid API key, results vary run to run, harder to measure, privacy concerns | Documented as a future extension |
+| Google Apps Script | Runs inside Google | Needs real Gmail from day one, hard to test offline | Rejected |
+| **Python + Streamlit + rules + classic ML** | Free, explainable, testable offline with synthetic data, runs on a laptop | Less flexible than an LLM; accuracy on real email unknown | **Chosen** |
+
+## 6. Technology choice in one paragraph
+A **hybrid** approach: transparent rules catch clear cases (meeting invites, ticket
+numbers, unsubscribe footers, invoices). A TF-IDF + logistic regression model handles the
+rest and gives a confidence score. A points-based priority score explains every decision.
+Everything is free, runs offline, and can be measured on a held-out test set.
+Streamlit gives a web interface in pure Python. SQLite stores results in a single file.
+Gmail and Calendar access uses Google's official libraries with the narrowest scopes that
+still allow labelling (`gmail.modify`, `calendar.events`). There is no permission to send email.
+
+## 7. Risks and mitigations
+| Risk | Mitigation in this version |
+|---|---|
+| Model is wrong on real email (only trained on synthetic data) | Confidence threshold and Review Queue; reasons shown; labels are additive and easy to remove |
+| A High-priority email is labelled Low | Priority rules are tuned towards catching High (High recall 100% on the synthetic test and challenge sets, measured, synthetic only) |
+| Wrong Google account connected | Account guard: SmartInbox refuses any address except the configured test account |
+| Accidental changes to the mailbox | Preview first, typed confirmation, and only labels and `[SmartInbox]` calendar events can be written; never send, delete or archive |
+| Privacy of email content | Runs locally; data stays in a local SQLite file; the online demo uses synthetic emails only; no third-party AI API |
+| Secrets leaked | `credentials.json`, `token.json` and `.env` are excluded from Git |
+| Over-reliance on automation | Suggestions only; replies are drafts; the person decides |
+
+## 8. Costs (assumptions, December 2026)
+| Item | Cost |
+|---|---|
+| Python, Streamlit, scikit-learn, SQLite, pandas | Free (open source) |
+| GitHub public repository | Free |
+| Streamlit Community Cloud demo | Free tier (check current limits) |
+| Gmail and Google Calendar APIs at this volume | Free within normal quota |
+| Paid AI API | Not used: £0 |
+| Main real cost | People's time: set-up (about 1–2 hours) and reviewing uncertain emails |
+
+## 9. Limitations and next steps
+- Accuracy figures are measured on **synthetic** data and are likely optimistic. A real
+  pilot would need a labelled sample of real (consented) emails.
+- The deadline detector uses simple patterns and will miss unusual wording.
+- The model does not yet learn from Review Queue corrections. Retraining from corrections is a natural next step.
+- Possible extensions: an optional LLM for reply drafting, Outlook/Microsoft 365 support,
+  and a team-shared view of the Review Queue.

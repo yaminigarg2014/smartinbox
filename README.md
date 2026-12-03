@@ -45,11 +45,15 @@ to a **Review Queue** for a person to confirm. On your own laptop it can also pu
 
 You do this once. It takes about 10–15 minutes, most of it waiting for downloads.
 
-### Step 1 – Install Python (skip if you already have Python 3.10 or newer)
-1. Go to <https://www.python.org/downloads/> and download **Python 3.12** (any 3.12.x)
-   or 3.13 for Windows.
+### Step 1 – Install Python (skip if you already have Python 3.12, 3.13, 3.14 or 3.15)
+1. Go to <https://www.python.org/downloads/windows/>, find the newest **Python 3.13.x** release
+   and click **Windows installer (64-bit)**. (3.13 and 3.12 are the versions SmartInbox was
+   tested on most; 3.14 and 3.15 also install.)
 2. Run the installer. **On the first screen, tick "Add python.exe to PATH"**, then click **Install Now**.
 3. When it finishes, click **Close**.
+
+Already have several Pythons? That's fine. `setup_windows.bat` picks 3.13 or 3.12 if
+they are installed, otherwise the newest one.
 
 ### Step 2 – Download SmartInbox
 1. On this project's GitHub page click the green **Code** button, then **Download ZIP**.
@@ -211,6 +215,8 @@ The second command rewrites `docs/model_results.md`.
 | Typing `python` opens the **Microsoft Store** | Install Python from python.org as above. Optionally turn off *Settings → Apps → Advanced app settings → App execution aliases → python.exe*. |
 | **"Windows protected your PC"** | Click **More info**, then **Run anyway**. |
 | Setup fails while **installing packages** | Check your internet connection and run `setup_windows.bat` again (it is safe to re-run). On a work or university network a firewall may block downloads; try a home network. |
+| Setup shows **"No matching distribution"**, **"metadata-generation-failed"** or **"Could not find … vswhere.exe"** | Your Python version has no ready-made packages. Install **Python 3.13 "Windows installer (64-bit)"** (section 1, step 1), **delete the `.venv` folder** in the SmartInbox folder, and run `setup_windows.bat` again. |
+| Setup says **"not the 64-bit Intel/AMD version"** | Common on ARM (Snapdragon) laptops. Install Python 3.13 **"Windows installer (64-bit)"** (it runs on ARM too), delete the `.venv` folder and run the setup again. |
 | Setup error mentions **long paths** or a very long file name | Move the folder to a short path such as `C:\smartinbox` and run the setup again. |
 | `run_app.bat` says **"Setup has not been run yet"** | The `.venv` folder is missing. Run `setup_windows.bat`. |
 | Browser shows **"This site can't be reached"** | Wait 30 seconds and refresh. The app takes a while to start. Check that the black window is still open. |

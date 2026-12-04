@@ -15,8 +15,6 @@ How a decision is made for each email
 4. Every decision comes with a plain-English reason.
 """
 
-from __future__ import annotations
-
 import re
 from dataclasses import dataclass
 

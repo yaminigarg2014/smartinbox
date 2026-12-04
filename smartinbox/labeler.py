@@ -12,8 +12,6 @@ SmartInbox labels that no longer fit are removed; any other label you have
 is never touched. Emails are never archived, deleted or marked as read.
 """
 
-from __future__ import annotations
-
 from dataclasses import dataclass, field
 from datetime import datetime
 

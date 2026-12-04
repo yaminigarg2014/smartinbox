@@ -20,8 +20,6 @@ How it works
 Run it with:  python -m smartinbox.data_generator
 """
 
-from __future__ import annotations
-
 import random
 import re
 from dataclasses import dataclass, field

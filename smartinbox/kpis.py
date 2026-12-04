@@ -12,8 +12,6 @@ row here has three clearly different kinds of number:
                     change; user satisfaction needs a user study and is not measured.
 """
 
-from __future__ import annotations
-
 from dataclasses import dataclass
 
 import pandas as pd

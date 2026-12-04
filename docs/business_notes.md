@@ -68,7 +68,7 @@ The human stays in control. SmartInbox suggests and organises; it does not act o
 | N5 | Cost | Free tools and free AI model; runs on a normal laptop |
 | N6 | Usability for non-experts | Double-click Windows scripts, step-by-step README, plain-English screens |
 | N7 | Robustness | Typo stress test; template fallback when the AI is busy; Review Queue for unsure cases |
-| N8 | Testability | 150 automated tests, including fake Google and fake AI services |
+| N8 | Testability | 175 automated tests, including fake Google and fake AI services |
 
 ## 6. Stakeholders and the value they get
 

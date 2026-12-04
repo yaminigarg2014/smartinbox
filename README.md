@@ -236,7 +236,7 @@ assumptions, not measured facts.
 
 ## 6. Running the tests
 
-Double-click **`run_tests.bat`**. The last line should say **`150 passed`**.
+Double-click **`run_tests.bat`**. The last line should say **`175 passed`**.
 
 The tests cover the data generator, rules, priority scoring, deadline detection, the model,
 the database, every app page (run headlessly), the KPI calculations, the theme, the AI reply
@@ -279,6 +279,7 @@ The second command rewrites `docs/model_results.md`.
 | App says **permissions are missing** | During sign-in you didn't tick both boxes. Delete `token.json` and run `connect_gmail.bat` again, ticking Gmail **and** Calendar. |
 | Error **403 … API has not been used / is disabled** | Enable the Gmail API and Google Calendar API in your Google Cloud project (GOOGLE_SETUP step 3), wait a minute, try again. |
 | Gmail fetch finds **0 emails** | The test inbox is empty or the search filter is too narrow. Run `load_test_emails.bat`, or change the search to `in:inbox`. |
+| Online demo shows **`AttributeError: 'NoneType' object has no attribute '__dict__'`** | Fixed in the current code (it happened when the online app updated itself). Make sure the app runs the latest version: **Manage app → ⋮ → Reboot app**. |
 | Online demo shows **"Your app is in the oven"** for a long time | The first build can take 5 minutes. If it fails, open **Manage app → Logs**; check the Python version is 3.12. |
 
 Still stuck? Copy the exact error text from the black window and search for it, or ask your tutor.

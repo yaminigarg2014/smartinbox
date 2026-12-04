@@ -16,8 +16,6 @@ The email is therefore wrapped in <email> tags and the model is told to treat it
 data only, and the answer is checked before it is shown.
 """
 
-from __future__ import annotations
-
 import json
 import re
 import time

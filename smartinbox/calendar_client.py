@@ -13,8 +13,6 @@ Safety
     instead of creating duplicates. Only events SmartInbox created are touched.
 """
 
-from __future__ import annotations
-
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 

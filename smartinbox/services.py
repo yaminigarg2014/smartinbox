@@ -3,8 +3,6 @@
 Keeping this separate means the same steps can be tested without a browser.
 """
 
-from __future__ import annotations
-
 import sqlite3
 from dataclasses import dataclass
 from datetime import datetime

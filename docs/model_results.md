@@ -109,3 +109,5 @@ Random typos (letters swapped, dropped or doubled) added to a share of the words
 | 5% | 85.7% | 78.6% | 88.1% | 100.0% | 28.6% |
 | 10% | 85.7% | 81.0% | 88.1% | 100.0% | 31.0% |
 | 20% | 88.1% | 73.8% | 85.7% | 100.0% | 35.7% |
+
+How to read this: a figure that rises with more typos is not a real gain. Accuracy moves up and down by a few emails between typo levels, so the honest reading is 'no real loss'. The steady signal is the Review Queue share, which grows as emails get messier.

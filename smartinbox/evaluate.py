@@ -166,6 +166,9 @@ def extra_sections(results: dict) -> list[str]:
         for _, row in table.iterrows():
             lines.append("| " + " | ".join([row.iloc[0]] + [_pct(v) for v in row.values[1:]]) + " |")
         lines.append("")
+    lines += ["How to read this: a figure that rises with more typos is not a real gain. Accuracy moves up "
+              "and down by a few emails between typo levels, so the honest reading is 'no real loss'. "
+              "The steady signal is the Review Queue share, which grows as emails get messier.", ""]
     return lines
 
 

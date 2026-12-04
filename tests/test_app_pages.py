@@ -30,6 +30,15 @@ def test_home_page_analyses_an_example():
     assert {"Category", "Priority", "Action", "Reply by"} <= set(labels)
 
 
+def test_typo_caption_never_presents_a_rise_as_a_gain():
+    """Category accuracy happens to rise with 20% typos on the test set; the page must say that is noise."""
+    from smartinbox import ui
+    typo = ui.get_typo_test()["test"]
+    rose = typo.iloc[-1]["Category accuracy"] > typo.iloc[0]["Category accuracy"]
+    captions = " ".join(c.value for c in run("views/model_demo.py").caption)
+    assert ("not a gain" in captions) == rose
+
+
 def test_inbox_lists_synthetic_emails():
     at = run("views/inbox.py")
     assert any("Showing **600** of 600" in m.value for m in at.markdown)

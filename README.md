@@ -236,7 +236,7 @@ assumptions, not measured facts.
 
 ## 6. Running the tests
 
-Double-click **`run_tests.bat`**. The last line should say **`175 passed`**.
+Double-click **`run_tests.bat`**. The last line should say **`176 passed`**.
 
 The tests cover the data generator, rules, priority scoring, deadline detection, the model,
 the database, every app page (run headlessly), the KPI calculations, the theme, the AI reply

@@ -129,9 +129,14 @@ with tab_check:
     typo = ui.get_typo_test()[set_name]
     st.dataframe(ui.percent_table(typo), hide_index=True)
     clean, worst = typo.iloc[0], typo.iloc[-1]
+    rose = worst["Category accuracy"] > clean["Category accuracy"]
     st.caption(f"With typos in {worst['Words with a typo']} of words: category accuracy "
                f"{clean['Category accuracy']:.1%} → {worst['Category accuracy']:.1%}, High-priority recall "
-               f"{clean['High-priority recall']:.0%} → {worst['High-priority recall']:.0%}. Uncertain emails "
-               "go to the Review Queue more often, which is the safe reaction. Measured, synthetic data.")
+               f"{clean['High-priority recall']:.0%} → {worst['High-priority recall']:.0%}. "
+               + ("Typos do not really make it better: the figure moves up and down by a few emails between "
+                  "typo levels (see the table), so the honest reading is 'no real loss', not a gain. "
+                  if rose else "")
+               + "Uncertain emails go to the Review Queue more often, which is the safe reaction. "
+               "Measured, synthetic data.")
     st.caption("Full results, including cross-validation: docs/model_results.md "
                "(regenerate with `python -m smartinbox.evaluate`).")

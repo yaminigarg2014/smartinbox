@@ -8,13 +8,22 @@ import streamlit as st
 from smartinbox import config, database, services
 from smartinbox.classifier import train_default_model
 
-PRIORITY_ICON = {"High": "🔴", "Medium": "🟡", "Low": "🟢"}
+# Priority shown as a three-dot level marker (plain text, not emoji), so it never relies on colour alone.
+PRIORITY_ICON = {"High": "●●●", "Medium": "●●○", "Low": "●○○"}
+PRIORITY_TEXT_COLOUR = {"High": "#E67571", "Medium": "#E0B060", "Low": "#A0A8A4"}
 
 
 @st.cache_resource(show_spinner="Training the model on the synthetic training emails...")
 def get_model():
     """Trained once per app start (takes a few seconds), then reused."""
     return train_default_model()
+
+
+@st.cache_resource(show_spinner="Measuring the model on the test and challenge emails...")
+def get_evaluation():
+    """Model check results (synthetic test + challenge sets), computed once per app start."""
+    from smartinbox import evaluate
+    return evaluate.run_evaluation(include_cv=False)
 
 
 def get_conn():
@@ -62,22 +71,30 @@ def now_picker(source: str):
 
 def synthetic_banner(source: str) -> None:
     if source == "synthetic":
-        st.caption("📌 Synthetic demo data: every email, person and company here is fictional.")
+        st.caption("Synthetic demo data: every email, person and company here is fictional.")
 
 
 def label_chip(priority: str) -> str:
-    return f"{PRIORITY_ICON.get(priority, '')} {priority}"
+    return f"{PRIORITY_ICON.get(priority, '')} {priority}".strip()
+
+
+def colour_priorities(table: pd.DataFrame, column: str = "Priority"):
+    """Pandas Styler that tints the priority column (High crimson, Medium amber, Low sage)."""
+    def tint(value):
+        level = str(value).split()[-1] if value else ""
+        return f"color: {PRIORITY_TEXT_COLOUR[level]}" if level in PRIORITY_TEXT_COLOUR else ""
+    return table.style.map(tint, subset=[column])
 
 
 def reply_box(email: dict, now, key: str) -> None:
-    """Template reply draft, plus an optional '✨ Draft with AI' button (OpenRouter)."""
+    """Template reply draft, plus an optional 'Draft with AI' button (OpenRouter)."""
     from smartinbox import ai_reply
     from smartinbox.reply_suggester import suggest_reply
 
     ai_key = f"ai_draft_{key}"
     draft = st.session_state.get(ai_key)
     if draft is not None:
-        st.text_area("✨ AI reply draft (edit before sending from your own email program)",
+        st.text_area("AI reply draft (edit before sending from your own email program)",
                      draft.text, height=220, key=f"{ai_key}_text")
         (st.success if draft.source == "ai" else st.warning)(draft.note)
         with st.expander("Template draft (no AI)"):
@@ -89,14 +106,14 @@ def reply_box(email: dict, now, key: str) -> None:
     if email.get("action") in ("Information only", "No action"):
         return
     if not ai_reply.is_enabled():
-        st.caption("✨ AI-written drafts are available when you run SmartInbox on your laptop with an "
+        st.caption("AI-written drafts are available when you run SmartInbox on your laptop with an "
                    "OpenRouter key in `.env` (see README, section 'AI reply drafts').")
         return
-    if st.button("✨ Draft with AI", key=f"ai_btn_{key}",
+    if st.button("Draft with AI", key=f"ai_btn_{key}",
                  help="Sends this one email's sender, subject and text to OpenRouter's AI model. "
                       "Use only with synthetic or Gmail TEST-account emails."):
         with st.spinner("Asking the AI model (free models can take up to a minute)..."):
             st.session_state[ai_key] = ai_reply.ai_draft(email, now=now)
         st.rerun()
-    st.caption("🔒 Clicking sends only this email to OpenRouter. Nothing is ever sent to the sender. "
+    st.caption("Clicking sends only this email to OpenRouter. Nothing is ever sent to the sender. "
                "Free AI models may keep what they receive, so use synthetic or test-account emails only.")

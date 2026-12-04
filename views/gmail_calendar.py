@@ -8,13 +8,13 @@ from datetime import datetime
 
 import streamlit as st
 
-from smartinbox import calendar_client, config, database, labeler, services, ui
+from smartinbox import calendar_client, config, database, labeler, services, theme, ui
 from smartinbox.gmail_auth import CALENDAR_SCOPE, GoogleSetupError
 
 ui.ensure_synthetic_data()
 conn = ui.get_conn()
 
-st.title("🔗 Gmail & Calendar (test account only)")
+theme.page_title("Gmail & Calendar", "Gmail & Calendar", "(test account only)")
 st.markdown(
     "**Safety rules:** SmartInbox only ever *adds or removes its own `SmartInbox/…` labels* and "
     "*creates or updates its own `[SmartInbox]` calendar events*. It never sends, deletes, archives "
@@ -23,7 +23,7 @@ st.markdown(
 
 status = services.google_status()
 if status.running_in_cloud:
-    st.info("🌐 This is the online demo, which uses synthetic data only. Gmail and Google Calendar work "
+    st.info("This is the online demo, which uses synthetic data only. Gmail and Google Calendar work "
             "only when you run SmartInbox on your own laptop with a separate test account – see the "
             "README on GitHub.")
     st.stop()
@@ -39,13 +39,13 @@ checks = [
 ]
 with st.expander("Setup checklist", expanded=not status.ready):
     for ok, text, fix in checks:
-        st.markdown(("✅ " if ok else "❌ ") + text + ("" if ok else f"  \n  ↳ {fix}"))
+        st.markdown(("✓ " if ok else "✕ ") + text + ("" if ok else f"  \n  ↳ {fix}"))
 if not status.ready:
     st.warning("Finish the checklist above to use Gmail and Calendar. The synthetic inbox works without it.")
     st.stop()
 
 # ---------------- connect + account guard ----------------
-if st.button("🔄 Reconnect to Google") or "google" not in st.session_state:
+if st.button("Reconnect to Google") or "google" not in st.session_state:
     try:
         with st.spinner("Connecting to Google..."):
             st.session_state["google"] = services.connect_google()
@@ -59,9 +59,9 @@ if st.button("🔄 Reconnect to Google") or "google" not in st.session_state:
 
 client, calendar, account, guard_ok, guard_message, missing = st.session_state["google"]
 if not guard_ok:
-    st.error("🛑 " + guard_message)
+    st.error(guard_message)
     st.stop()
-st.success("🔒 " + guard_message)
+st.success(guard_message)
 if missing:
     st.warning("You did not grant every permission: " + ", ".join(missing) +
                ". Run connect_gmail.bat again and tick all boxes.")
@@ -75,14 +75,14 @@ def label_names() -> dict:
 
 
 # ---------------- 1. read ----------------
-st.header("1️⃣ Read and analyse emails")
+st.header("01 · Read and analyse emails")
 with st.form("fetch"):
     query = st.text_input("Which emails? (Gmail search syntax, exactly like the Gmail search box)",
                           config.DEFAULT_GMAIL_QUERY,
                           help="Examples: `in:inbox is:unread`, `newer_than:3d`, `from:someone@example.com`, "
                                "`label:\"SmartInbox Test Data\"`")
     max_n = st.slider("Maximum number of emails", 10, 200, config.DEFAULT_GMAIL_MAX_RESULTS, step=10)
-    fetch = st.form_submit_button("📥 Fetch & analyse", type="primary")
+    fetch = st.form_submit_button("Fetch & analyse", type="primary")
 if fetch:
     try:
         with st.spinner("Reading emails from Gmail (read-only step)..."):
@@ -103,7 +103,7 @@ st.caption(f"{len(inbox)} Gmail emails are stored on this computer (only subject
            "SmartInbox's decisions).")
 
 # ---------------- 2. labels ----------------
-st.header("2️⃣ Label the emails in Gmail")
+st.header("02 · Label the emails in Gmail")
 st.markdown("Preview of the changes. Due labels (`Due/Overdue`, `Due/Today`, `Due/Upcoming`) depend on "
             "the time, so applying again later moves emails between them.")
 try:
@@ -116,7 +116,7 @@ if not plan:
 else:
     st.dataframe(labeler.plan_to_frame(plan), hide_index=True, height=260)
     typed = st.text_input(f"To apply these {len(plan)} changes, type the test account address", key="confirm_labels")
-    if st.button("🏷️ Apply labels in Gmail", type="primary", disabled=typed.strip().lower() != account):
+    if st.button("Apply labels in Gmail", type="primary", disabled=typed.strip().lower() != account):
         current = {r["email_id"]: labeler.split_label_ids(r["gmail_label_ids"])
                    for r in inbox.to_dict("records")}
         try:
@@ -133,7 +133,7 @@ else:
             st.error(f"Gmail returned an error: {exc}")
 
 # ---------------- 3. calendar ----------------
-st.header("3️⃣ Put reply-by deadlines in Google Calendar")
+st.header("03 · Put reply-by deadlines in Google Calendar")
 if CALENDAR_SCOPE in missing:
     st.warning("Calendar permission was not granted. Run connect_gmail.bat again and tick the Calendar box.")
 else:
@@ -150,7 +150,7 @@ else:
                    "no guests, and show you as 'free'.")
         typed_cal = st.text_input(f"To create/update these {len(events)} events, type the test account address",
                                   key="confirm_calendar")
-        if st.button("🗓️ Add to Google Calendar", type="primary", disabled=typed_cal.strip().lower() != account):
+        if st.button("Add to Google Calendar", type="primary", disabled=typed_cal.strip().lower() != account):
             try:
                 with st.spinner("Creating events..."):
                     created = calendar_client.apply_event_plan(calendar, events, inbox, account, dry_run=False)
@@ -161,8 +161,8 @@ else:
                 st.error(f"Google Calendar returned an error: {exc}")
 
 # ---------------- 4. local data ----------------
-st.header("4️⃣ Local data")
-if st.button("🧹 Forget the fetched Gmail emails on this computer"):
+st.header("04 · Local data")
+if st.button("Forget the fetched Gmail emails on this computer"):
     database.delete_source(conn, "gmail")
     st.session_state["source"] = "synthetic"
     st.success("Removed from SmartInbox's local database. Nothing was changed in Gmail.")

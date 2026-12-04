@@ -4,14 +4,14 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from smartinbox import config, database, services, ui
+from smartinbox import config, database, services, theme, ui
 
 ui.ensure_synthetic_data()
 source = ui.source_picker()
 now = ui.now_picker(source)
 conn = ui.get_conn()
 
-st.title("🗓️ Timeline – what needs a response, and by when")
+theme.page_title("Timeline", "Timeline", "what needs a response, and by when")
 ui.synthetic_banner(source)
 st.markdown(
     "Each email that needs a reply, follow-up or meeting action gets a **reply-by deadline**: the "
@@ -24,10 +24,10 @@ tracked = inbox[inbox.due_at.notna()].copy()
 
 counts = tracked.bucket.value_counts()
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("🔥 Overdue", int(counts.get("Overdue", 0)))
-c2.metric("⏰ Due today", int(counts.get("Due today", 0)))
-c3.metric("📅 Upcoming", int(counts.get("Upcoming", 0)))
-c4.metric("✅ Done", int(counts.get("Done", 0)))
+c1.metric("Overdue", int(counts.get("Overdue", 0)))
+c2.metric("Due today", int(counts.get("Due today", 0)))
+c3.metric("Upcoming", int(counts.get("Upcoming", 0)))
+c4.metric("Done", int(counts.get("Done", 0)))
 
 open_items = tracked[tracked.bucket != "Done"]
 if open_items.empty:
@@ -43,13 +43,14 @@ fig = px.scatter(chart, x="due_at", y="priority", color="bucket", symbol="action
                              "priority": False, "bucket": False},
                  category_orders={"priority": config.PRIORITIES,
                                   "bucket": ["Overdue", "Due today", "Upcoming"]},
-                 color_discrete_map={"Overdue": "#d62728", "Due today": "#ff7f0e", "Upcoming": "#1f77b4"},
+                 color_discrete_map=theme.TIMELINE_COLORS,
                  labels={"due_at": "Reply-by deadline", "priority": "Priority", "bucket": "Timeline"})
-fig.add_vline(x=now, line_dash="dash", line_color="grey")
-fig.add_annotation(x=now, y=1.06, yref="paper", text="now", showarrow=False)
-fig.update_traces(marker=dict(size=12, opacity=0.8))
+fig.add_vline(x=now, line_dash="dash", line_color=theme.SAGE, line_width=1)
+fig.add_annotation(x=now, y=1.06, yref="paper", text="NOW", showarrow=False,
+                   font=dict(color=theme.OFF_WHITE, size=11))
+fig.update_traces(marker=dict(size=12, opacity=0.9, line=dict(width=1.5, color=theme.FOREST)))
 fig.update_layout(height=360, margin=dict(l=10, r=10, t=30, b=10))
-st.plotly_chart(fig)
+st.plotly_chart(theme.style_figure(fig), theme=None)
 st.caption(f"{len(chart)} of {len(open_items)} open items fall inside this window.")
 
 # ---------------- list with Done tick-boxes ----------------
@@ -69,7 +70,7 @@ editor_df = pd.DataFrame({
 edited = st.data_editor(editor_df, hide_index=True, disabled=[c for c in editor_df.columns if c != "Done"],
                         height=420, key=f"timeline_editor_{source}")
 ticked = edited.index[edited["Done"]].tolist()
-if st.button(f"✅ Mark {len(ticked)} ticked item(s) as done", disabled=not ticked, type="primary"):
+if st.button(f"Mark {len(ticked)} ticked item(s) as done", disabled=not ticked, type="primary"):
     for eid in ticked:
         database.set_status(conn, eid, "Done")
     st.toast(f"Marked {len(ticked)} as done")

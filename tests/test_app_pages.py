@@ -9,6 +9,7 @@ from smartinbox import database
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["app.py", "views/model_demo.py", "views/inbox.py", "views/review_queue.py", "views/timeline.py",
+         "views/kpis.py",
          "views/gmail_calendar.py"]
 
 
@@ -129,3 +130,11 @@ def test_ai_draft_button_shows_ai_text(fake_openrouter):
     assert any("revenue summary before 15:00" in t.value for t in at.text_area)
     assert any("Written by AI" in s.value for s in at.success)
     assert len(fake_openrouter.requests) == 1
+
+
+def test_kpi_page_shows_targets_and_estimates():
+    at = run("views/kpis.py")
+    assert not at.exception, at.exception[0].value if at.exception else ""
+    table = at.table[0].value
+    assert "Proposed target" in table.columns and len(table) == 10
+    assert any("ESTIMATE" in w.value for w in at.warning)

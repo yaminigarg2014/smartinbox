@@ -2,13 +2,13 @@
 
 import streamlit as st
 
-from smartinbox import config, database, ui
+from smartinbox import config, database, theme, ui
 
 ui.ensure_synthetic_data()
 source = ui.source_picker()
 conn = ui.get_conn()
 
-st.title("🧐 Review Queue")
+theme.page_title("Review Queue", "Review", "Queue")
 ui.synthetic_banner(source)
 st.markdown(
     "SmartInbox sends an email here when the model is not confident, or when a rule and the model "
@@ -23,7 +23,7 @@ c1.metric("Waiting for review", len(queue))
 c2.metric("Already reviewed", done)
 
 if queue.empty:
-    st.success("Nothing to review. 🎉")
+    st.success("Nothing to review.")
 else:
     page_size = 10
     st.caption(f"Showing the {min(page_size, len(queue))} newest. Saving one loads the next.")
@@ -39,7 +39,7 @@ else:
                 prio = c2.selectbox("Priority", config.PRIORITIES,
                                     index=config.PRIORITIES.index(email["priority"]))
                 act = c3.selectbox("Action", config.ACTIONS, index=config.ACTIONS.index(email["action"]))
-                if st.form_submit_button("💾 Save (confirm or correct)", type="primary"):
+                if st.form_submit_button("Save (confirm or correct)", type="primary"):
                     changed = database.apply_correction(conn, eid, cat, prio, act)
                     st.toast("Corrected: " + ", ".join(changed) if changed else "Confirmed as correct")
                     st.rerun()

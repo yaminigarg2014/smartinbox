@@ -3,19 +3,19 @@
 import pandas as pd
 import streamlit as st
 
-from smartinbox import config, database, services, ui
+from smartinbox import config, database, services, theme, ui
 
 ui.ensure_synthetic_data()
 source = ui.source_picker()
 now = ui.now_picker(source)
 conn = ui.get_conn()
 
-st.title("📥 Inbox")
+theme.page_title("Inbox", "Inbox")
 ui.synthetic_banner(source)
 inbox = services.with_buckets(database.load_inbox(conn, source), now)
 
 # ---------------- filters ----------------
-with st.expander("🔎 Filters", expanded=True):
+with st.expander("Filters", expanded=True):
     c1, c2, c3 = st.columns(3)
     cats = c1.multiselect("Category", config.CATEGORIES)
     prios = c2.multiselect("Priority", config.PRIORITIES)
@@ -53,11 +53,11 @@ table = pd.DataFrame({
     "Action": view.action,
     "Reply by": view.due_at.dt.strftime("%a %d %b %H:%M").fillna("–"),
     "Timeline": view.bucket,
-    "Review": view.needs_review.map({True: "⚠️", False: ""}).where(view.reviewed == 0, "✔︎"),
+    "Review": view.needs_review.map({True: "To check", False: ""}).where(view.reviewed == 0, "✓ Checked"),
 })
-event = st.dataframe(table, hide_index=True, on_select="rerun", selection_mode="single-row",
+event = st.dataframe(ui.colour_priorities(table), hide_index=True, on_select="rerun", selection_mode="single-row",
                      height=380, key="inbox_table")
-st.download_button("⬇️ Download this list (CSV)", view.drop(columns=["body"]).to_csv(index=False),
+st.download_button("Download this list (CSV)", view.drop(columns=["body"]).to_csv(index=False),
                    file_name=f"smartinbox_{source}.csv", mime="text/csv")
 
 # ---------------- details ----------------
@@ -87,10 +87,10 @@ with right:
         st.markdown(f"**Category:** {email['category_reason']}  \n**Action:** {email['action_reason']}  \n"
                     f"**Priority points:** {email['priority_reason']}")
     b1, b2 = st.columns(2)
-    if email["status"] != "Done" and b1.button("✅ Mark as done", key=f"done_{email['email_id']}"):
+    if email["status"] != "Done" and b1.button("Mark as done", key=f"done_{email['email_id']}"):
         database.set_status(conn, email["email_id"], "Done")
         st.rerun()
-    if email["status"] == "Done" and b2.button("↩️ Reopen", key=f"open_{email['email_id']}"):
+    if email["status"] == "Done" and b2.button("Reopen", key=f"open_{email['email_id']}"):
         database.set_status(conn, email["email_id"], "Open")
         st.rerun()
 

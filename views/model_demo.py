@@ -4,30 +4,31 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from smartinbox import config, evaluate, services, ui
+from smartinbox import config, evaluate, services, theme, ui
 from smartinbox.reply_suggester import format_due
 
 ui.ensure_synthetic_data()
 model = ui.get_model()
+WRITE_OWN = "Write my own email"
 
-st.title("📬 SmartInbox – see the model working")
+theme.page_title("Model Demo", "SmartInbox", "see the model working")
 st.markdown(
     "SmartInbox reads an email and decides its **category**, **priority** and **action**, "
     "works out a **reply-by deadline**, explains *why*, and drafts a reply for you to edit. "
     "Uncertain decisions go to the **Review Queue** for a person to check. "
     "Nothing is ever sent automatically.")
 
-tab_try, tab_check = st.tabs(["✉️ Try an email", "📏 Model check (accuracy on synthetic data)"])
+tab_try, tab_check = st.tabs(["Try an email", "Model check (accuracy on synthetic data)"])
 
 # ---------------------------------------------------------------------------
 # Try an email
 # ---------------------------------------------------------------------------
 with tab_try:
     challenge = pd.read_csv(config.CHALLENGE_CSV)
-    options = ["✍️ Write my own email"] + [f"{r.email_id} – {r.subject}" for r in challenge.itertuples()]
+    options = [WRITE_OWN] + [f"{r.email_id} – {r.subject}" for r in challenge.itertuples()]
     pick = st.selectbox("Start from an example (hand-written challenge emails the model never trained on) "
                         "or write your own:", options, index=2)
-    if pick.startswith("✍️"):
+    if pick == WRITE_OWN:
         example = {"sender_name": "", "sender_email": "", "subject": "", "body": ""}
         expected = None
     else:
@@ -40,12 +41,12 @@ with tab_try:
         sender_email = c2.text_input("Sender email", example["sender_email"])
         subject = st.text_input("Subject", example["subject"])
         body = st.text_area("Body", example["body"], height=140)
-        submitted = st.form_submit_button("🔍 Analyse email", type="primary")
+        submitted = st.form_submit_button("Analyse email", type="primary")
 
     content_key = "demo_" + str(abs(hash((sender_name, sender_email, subject, body))))
     if submitted:
         st.session_state["demo_analysed"] = content_key  # remembered when the AI button reloads the page
-    if submitted or not pick.startswith("✍️") or st.session_state.get("demo_analysed") == content_key:
+    if submitted or not pick == WRITE_OWN or st.session_state.get("demo_analysed") == content_key:
         if not (subject.strip() or body.strip()):
             st.warning("Type a subject or a body first.")
         else:
@@ -60,9 +61,9 @@ with tab_try:
             m4.metric("Reply by", "–" if pd.isna(due) else format_due(due, config.SYNTHETIC_NOW),
                       r["due_reason"], delta_color="off")
             if r["needs_review"]:
-                st.warning(f"⚠️ Would go to the Review Queue: {r['review_reason']}.")
+                st.warning(f"Would go to the Review Queue: {r['review_reason']}.")
             else:
-                st.success("✅ Confident enough to label automatically.")
+                st.success("Confident enough to label automatically.")
             if expected is not None:
                 hits = [expected[f"true_{k}"] == r[k] for k in ("category", "priority", "action")]
                 st.info(f"**Hand-written label for this example:** {expected['true_category']} · "
@@ -80,18 +81,13 @@ with tab_try:
 # ---------------------------------------------------------------------------
 # Model check
 # ---------------------------------------------------------------------------
-@st.cache_resource(show_spinner="Measuring the model on the test and challenge emails...")
-def cached_evaluation():
-    return evaluate.run_evaluation(include_cv=False)
-
-
 with tab_check:
     st.warning(
         "**These are measured results on SYNTHETIC data.** The labels come from our own generator and "
         "rubric, and the same author wrote the templates, the rules and the challenge emails, so the "
         "figures are probably optimistic. They show the model working as designed – not how accurate "
         "it would be on a real inbox.")
-    res = cached_evaluation()
+    res = ui.get_evaluation()
     ds = res["dataset"]
     st.markdown(f"Trained on **{ds['train']}** synthetic emails. Tested on **{ds['test']}** emails built "
                 f"from templates it never saw, and **{ds['challenge']}** hand-written challenge emails.")
@@ -120,9 +116,10 @@ with tab_check:
     cm = hybrid["category"]["confusion"]
     fig = px.imshow(cm.values, x=[c.replace("pred: ", "") for c in cm.columns],
                     y=[i.replace("true: ", "") for i in cm.index], text_auto=True,
-                    color_continuous_scale="Blues", labels=dict(x="Predicted", y="True", color="Emails"))
+                    color_continuous_scale=theme.SEQUENTIAL, labels=dict(x="Predicted", y="True", color="Emails"))
     fig.update_layout(height=420, margin=dict(l=10, r=10, t=10, b=10))
-    st.plotly_chart(fig)
+    fig.update_traces(xgap=2, ygap=2)
+    st.plotly_chart(theme.style_figure(fig), theme=None)
     st.dataframe(hybrid["category"]["per_class"].style.format(
         {"precision": "{:.1%}", "recall": "{:.1%}", "f1-score": "{:.1%}", "support": "{:.0f}"}))
     st.caption("Full results, including cross-validation: docs/model_results.md "

@@ -194,5 +194,5 @@ def ai_draft(email: dict, now: datetime | None = None, your_name: str | None = N
         return Draft(template, "template", f"Template shown because {explain_error(exc)}.")
     if not answer:
         return Draft(template, "template", "Template shown because the AI answer looked unusable.")
-    return Draft(answer, "ai", f"✨ Written by AI (OpenRouter, {model} or its free backup). "
+    return Draft(answer, "ai", f"Written by AI (OpenRouter, {model} or its free backup). "
                                "Check every word before using it.")

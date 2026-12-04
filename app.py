@@ -7,13 +7,18 @@ This file only sets up the menu; each page lives in the views/ folder.
 
 import streamlit as st
 
-st.set_page_config(page_title="SmartInbox", page_icon="📬", layout="wide")
+from smartinbox import theme
+
+st.set_page_config(page_title="SmartInbox", page_icon=str(theme.FAVICON), layout="wide")
+theme.inject()  # editorial dark styling (colours and fonts are in .streamlit/config.toml)
 
 pages = [
-    st.Page("views/model_demo.py", title="Model Demo", icon="📬", default=True),
-    st.Page("views/inbox.py", title="Inbox", icon="📥"),
-    st.Page("views/review_queue.py", title="Review Queue", icon="🧐"),
-    st.Page("views/timeline.py", title="Timeline", icon="🗓️"),
-    st.Page("views/gmail_calendar.py", title="Gmail & Calendar", icon="🔗"),
+    # Page icons are SmartInbox's own line icons, drawn in smartinbox/theme.py (not emojis).
+    st.Page("views/model_demo.py", title="Model Demo", default=True),
+    st.Page("views/inbox.py", title="Inbox"),
+    st.Page("views/review_queue.py", title="Review Queue"),
+    st.Page("views/timeline.py", title="Timeline"),
+    st.Page("views/kpis.py", title="KPIs & Insights"),
+    st.Page("views/gmail_calendar.py", title="Gmail & Calendar"),
 ]
 st.navigation(pages).run()

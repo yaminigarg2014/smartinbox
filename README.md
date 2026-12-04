@@ -1,4 +1,4 @@
-# 📬 SmartInbox
+# <img src="assets/smartinbox_icon.png" width="36" alt=""> SmartInbox
 
 **AI-assisted email classification, prioritisation and reply-deadline scheduling.**
 MBA Business Digital Transformation project.
@@ -13,7 +13,9 @@ SmartInbox reads an inbox and decides, for every email:
 | **Deadline:** reply by when? | A date and time, from the email's own wording or a default by priority |
 
 Every decision comes with a **reason** and a **confidence score**. Uncertain emails go
-to a **Review Queue** for a person to confirm. On your own laptop it can also put
+to a **Review Queue** for a person to confirm. A **KPIs & Insights** page compares proposed
+targets with measured results, and an optional **AI reply draft** can be written for any email
+that needs an answer (you check it; nothing is ever sent). On your own laptop it can also put
 `SmartInbox/…` **labels in a Gmail test account** and add reply-by reminders to
 **Google Calendar**, always after a preview and your typed confirmation.
 
@@ -87,11 +89,12 @@ Use the menu on the left.
 
 | Page | What it shows |
 |---|---|
-| 📬 **Model Demo** | *Try an email*: pick an example (or write your own) and see the category, priority, action, deadline, confidence and the reasons behind each. *Model check*: measured accuracy on held-out synthetic emails, compared with simpler baselines. |
-| 📥 **Inbox** | All analysed emails with filters (category, priority, action, deadline, needs review). Select a row for details, a **suggested reply draft**, and *Mark done*. Download as CSV. |
-| 🧐 **Review Queue** | Emails where the model was unsure. Confirm or correct them. Every decision is logged. |
-| 🗓️ **Timeline** | Reply-by deadlines: Overdue · Due today · Upcoming · Done, as a chart and a tick-off list. |
-| 🔗 **Gmail & Calendar** | Only on your own laptop, with a Gmail **test** account: read, analyse, label and schedule. See section 3. |
+| **Model Demo** | *Try an email*: pick an example (or write your own) and see the category, priority, action, deadline, confidence and the reasons behind each, plus a reply draft (template, or AI). *Model check*: measured accuracy on held-out synthetic emails, compared with simpler baselines. |
+| **Inbox** | All analysed emails with filters (category, priority, action, deadline, needs review). Select a row for details, a **suggested reply draft** (template, or **Draft with AI**), and *Mark done*. Download as CSV. |
+| **Review Queue** | Emails where the model was unsure. Confirm or correct them. Every decision is logged. |
+| **Timeline** | Reply-by deadlines: Overdue · Due today · Upcoming · Done, as a chart and a tick-off list. |
+| **KPIs & Insights** | *Business KPIs*: each KPI with its **proposed target**, the **measured** result on the test and challenge sets, and a status – estimates and unmeasured KPIs are labelled as such. *Inbox insights*: workload charts. *Time saved*: an estimate you can adjust with sliders (clearly marked as an estimate, not a measurement). |
+| **Gmail & Calendar** | Only on your own laptop, with a Gmail **test** account: read, analyse, label and schedule. See section 3. |
 
 The synthetic inbox uses a **simulated "now"** (4 December 2026, 10:00) so the deadlines
 always look the same. You can change it in the sidebar.
@@ -101,6 +104,15 @@ always look the same. You can change it in the sidebar.
 | ![Inbox](docs/screenshots/inbox.png) | ![Timeline](docs/screenshots/timeline.png) |
 | **Review Queue** | **Model check** |
 | ![Review Queue](docs/screenshots/review_queue.png) | ![Model check](docs/screenshots/model_check.png) |
+| **KPIs & Insights** | **Inbox insights** |
+| ![KPIs](docs/screenshots/kpis.png) | ![Inbox insights](docs/screenshots/insights.png) |
+
+**Look and feel.** The app uses an editorial dark theme: forest green `#06110C` background,
+charcoal `#171717` cards and menu, crimson `#A31C1B` accents, Playfair Display headlines and
+Plus Jakarta Sans text on one consistent type scale. Colours and fonts are in
+`.streamlit/config.toml`; the extra styling is in `smartinbox/theme.py`. Chart colours were
+checked for contrast and colour-blind readability. Page icons are SmartInbox's own
+line icons (drawn in `smartinbox/theme.py`), not emojis.
 
 ---
 
@@ -138,8 +150,11 @@ Running it again updates labels rather than duplicating them. Your own labels ar
 pop-up reminder, have **no guests**, and send no invitations. Running it again updates the same events.
 
 > **Status:** the Gmail and Calendar code is tested automatically against fake Google services
-> and Google's official API definitions, but it has **not yet been run against a real Google
-> account**. It counts as verified only once you complete the live checklist.
+> and Google's official API definitions. It has also been **run on a real test account** (4 Dec 2026,
+> as reported by the project owner): live-checklist steps 1–6, 9–13, 15 and 17 passed (connect,
+> import test emails, fetch & analyse, label preview, apply labels, add calendar reminders).
+> Steps 7, 8, 14, 16 and 18–20 (wrong-account refusal, no duplicates on re-run, Done after a reply,
+> token deletion) have not been run live yet; they are covered by the automated tests only.
 
 ---
 
@@ -179,8 +194,30 @@ Personal settings live in **`.env`** (created by `setup_windows.bat` from `.env.
 | `SMARTINBOX_TEST_ACCOUNT` | Your **test** Gmail address. Required for Gmail and Calendar. SmartInbox refuses any other account. |
 | `SMARTINBOX_YOUR_NAME` | Name used to sign suggested replies (default `Alex`). |
 | `SMARTINBOX_VIP_SENDERS` | Extra VIP senders, comma separated. Their requests get more priority points. |
+| `OPENROUTER_API_KEY` | Optional. Turns on **Draft with AI** (see below). Leave empty to use template drafts only. |
+| `SMARTINBOX_AI_MODEL` | Optional. The OpenRouter model to use (default `google/gemma-4-26b-a4b-it:free`, a free model). |
 
 Restart the app after changing `.env`.
+
+### AI reply drafts
+
+Without a key, every reply suggestion is a filled-in **template** (free, offline, always works).
+With a key, a **Draft with AI** button appears under the template:
+
+1. Create a free account at <https://openrouter.ai>, open **Keys**, create a key.
+2. Open `.env` in Notepad and paste it after `OPENROUTER_API_KEY=` (no spaces, no quotes). Save.
+3. Restart the app. The button appears on the Model Demo and Inbox pages.
+
+How it behaves:
+- Only the email you click on is sent to OpenRouter, and only when you click the button.
+  The model is told to treat the email as data, not instructions (so an email saying "ignore
+  your instructions" cannot take over the reply), not to invent facts, and to stay under 160 words.
+- Emails that need no reply (*Information only*, *No action*) never call the AI.
+- If the free model is busy (free models are shared and rate-limited, about 50 requests a day on
+  a free account), SmartInbox retries, tries a free backup model, and otherwise shows the template
+  with the reason. The AI never sends anything; you copy, check and edit the draft yourself.
+- **Never put the key on GitHub or in Streamlit Cloud secrets** of a public demo: anyone using the
+  demo would spend your quota. `.env` is in `.gitignore`.
 
 Model and scheduling settings (priority points, High/Medium thresholds, default reply times
 High 4 h · Medium 24 h · Low 72 h, label names, calendar settings) are in
@@ -191,11 +228,12 @@ assumptions, not measured facts.
 
 ## 6. Running the tests
 
-Double-click **`run_tests.bat`**. The last line should say **`115 passed`**.
+Double-click **`run_tests.bat`**. The last line should say **`138 passed`**.
 
 The tests cover the data generator, rules, priority scoring, deadline detection, the model,
-the database, every app page (run headlessly), and the Gmail and Calendar logic using **fake**
-Google services. In particular, they check that a preview never writes anything, that the
+the database, every app page (run headlessly), the KPI calculations, the theme, the AI reply
+drafts (against a **fake** OpenRouter server, so no key or internet is needed), and the Gmail and
+Calendar logic using **fake** Google services. In particular, they check that a preview never writes anything, that the
 wrong account is refused, and that labels and events are not duplicated.
 
 To regenerate the data or the model results:
@@ -264,10 +302,13 @@ Still stuck? Copy the exact error text from the black window and search for it, 
   "by Friday", "by 12 December", "tomorrow morning"…). Otherwise the default for the priority
   applies. Only emails needing a reply, follow-up or meeting action get a deadline. Replying in
   Gmail marks the email *Done* on the next fetch.
-- **Reply drafts** are filled-in templates. No AI service is called and nothing is sent.
+- **Reply drafts** are filled-in templates by default. Optionally, a large language model (via
+  OpenRouter) writes a draft from the email plus SmartInbox's analysis (category, priority,
+  deadline, free meeting slots). Nothing is ever sent.
 
-The "AI" here is classical, explainable machine learning plus rules, not a large language model.
-That keeps it free, offline, repeatable and measurable.
+The classification itself is classical, explainable machine learning plus rules, not a large
+language model. That keeps the core free, offline, repeatable and measurable; the language model
+is used only where it adds most value (writing), and the app works fully without it.
 
 More detail: [docs/labelling_rubric.md](docs/labelling_rubric.md) (what "correct" means) and
 [docs/business_notes.md](docs/business_notes.md) (problem, AS-IS/TO-BE, alternatives, risks, costs).
@@ -304,7 +345,8 @@ Full tables: [docs/model_results.md](docs/model_results.md).
 - **Account guard:** only the address in `SMARTINBOX_TEST_ACCOUNT` is accepted: at sign-in, each time the app connects, and the typed confirmation before a write must match it.
 - **Secrets stay on your laptop:** `credentials.json`, `token.json` and `.env` are in `.gitignore` and never uploaded.
 - Email data is stored locally in `data/smartinbox.db`. The Gmail & Calendar page has a button
-  to forget all local Gmail data. No email content is sent to any third-party AI service.
+  to forget all local Gmail data. Email content goes to a third-party AI service (OpenRouter)
+  only if you set up a key **and** click **Draft with AI** for that one email.
 - The synthetic emails use made-up people and reserved `.example` domains only.
 
 To disconnect Google completely: delete `token.json` and remove SmartInbox at
@@ -317,7 +359,9 @@ To disconnect Google completely: delete `token.json` and remove SmartInbox at
 - Trained and evaluated on **synthetic** emails only. Real accuracy is unknown until it is tested on real, consented data.
 - English only. The deadline detector uses patterns and misses unusual wording or time zones.
 - Corrections in the Review Queue are stored and logged, but the model does not retrain from them yet.
-- Gmail and Calendar have been tested with fakes, not yet against a live account (see the live checklist).
+- Gmail and Calendar ran successfully on a real test account, but not every live-checklist step has been run yet (see section 3).
+- AI drafts depend on a free, shared model that can be busy; the template is then shown instead.
+- Time saved and user satisfaction are **not measured**: the KPI page shows an adjustable estimate and a pilot plan.
 - Google Testing-mode sign-ins expire after about 7 days.
 - The Windows `.bat` files were written carefully but could only be test-run on Linux by the developer.
   Please report anything that fails.
@@ -327,8 +371,10 @@ To disconnect Google completely: delete `token.json` and remove SmartInbox at
 ## 12. Project structure
 
 ```
-app.py                     Starts the app and the page menu
-views/                     The five pages (model_demo, inbox, review_queue, timeline, gmail_calendar)
+app.py                     Starts the app, the page menu and the theme
+views/                     The six pages (model_demo, inbox, review_queue, timeline, kpis, gmail_calendar)
+.streamlit/config.toml     Theme colours and fonts
+assets/                    SmartInbox icon (browser tab)
 smartinbox/
   config.py                All settings (categories, priority points, deadlines, Google scopes)
   data_generator.py        Creates the 600 synthetic emails
@@ -341,6 +387,9 @@ smartinbox/
   evaluate.py              Measures accuracy, writes docs/model_results.md
   database.py              SQLite storage (emails, predictions, tracking, feedback)
   reply_suggester.py       Reply draft templates
+  ai_reply.py              Optional AI reply drafts (OpenRouter), with template fallback
+  kpis.py                  KPI targets, measured results and the time-saved estimate
+  theme.py                 Editorial dark styling, custom page icons, page headlines, chart styling
   email_source.py          Reads emails from the CSV or from Gmail
   services.py, ui.py       Glue between the pages and the logic
   gmail_auth.py            One-time Google sign-in (connect_gmail.bat)

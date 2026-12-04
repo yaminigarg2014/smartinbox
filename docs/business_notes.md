@@ -1,8 +1,10 @@
 # SmartInbox – business notes (digital transformation view)
 
-Short notes for the MBA report. By agreement with the project owner, this version has **no KPI
-dashboard and no user-satisfaction results**. Any numbers below are either measured
-model results on **synthetic** data (see `model_results.md`) or clearly labelled assumptions.
+Short notes for the MBA report. Any numbers below are either measured model results on
+**synthetic** data (see `model_results.md`) or clearly labelled assumptions. The app's
+**KPIs & Insights** page shows each KPI's proposed target next to its measured result; time saved
+is shown only as an adjustable estimate, and user satisfaction is **not measured** (it needs a
+user study).
 
 ## 1. Business problem
 Knowledge workers receive a mixed stream of email: client requests, invoices,
@@ -63,7 +65,8 @@ still allow labelling (`gmail.modify`, `calendar.events`). There is no permissio
 | A High-priority email is labelled Low | Priority rules are tuned towards catching High (High recall 100% on the synthetic test and challenge sets, measured, synthetic only) |
 | Wrong Google account connected | Account guard: SmartInbox refuses any address except the configured test account |
 | Accidental changes to the mailbox | Preview first, typed confirmation, and only labels and `[SmartInbox]` calendar events can be written; never send, delete or archive |
-| Privacy of email content | Runs locally; data stays in a local SQLite file; the online demo uses synthetic emails only; no third-party AI API |
+| Privacy of email content | Runs locally; data stays in a local SQLite file; the online demo uses synthetic emails only; the optional AI draft sends one email to OpenRouter only when the user clicks the button |
+| AI draft invents facts or is manipulated by the email ("prompt injection") | Prompt treats the email as data, forbids invented facts and placeholders; incomplete answers are rejected; the draft is never sent automatically |
 | Secrets leaked | `credentials.json`, `token.json` and `.env` are excluded from Git |
 | Over-reliance on automation | Suggestions only; replies are drafts; the person decides |
 
@@ -74,7 +77,7 @@ still allow labelling (`gmail.modify`, `calendar.events`). There is no permissio
 | GitHub public repository | Free |
 | Streamlit Community Cloud demo | Free tier (check current limits) |
 | Gmail and Google Calendar APIs at this volume | Free within normal quota |
-| Paid AI API | Not used: £0 |
+| AI reply drafts (optional) | Free OpenRouter model: £0 (shared free quota, about 50 requests/day); a paid model would cost fractions of a penny per draft |
 | Main real cost | People's time: set-up (about 1–2 hours) and reviewing uncertain emails |
 
 ## 9. Limitations and next steps
@@ -82,5 +85,4 @@ still allow labelling (`gmail.modify`, `calendar.events`). There is no permissio
   pilot would need a labelled sample of real (consented) emails.
 - The deadline detector uses simple patterns and will miss unusual wording.
 - The model does not yet learn from Review Queue corrections. Retraining from corrections is a natural next step.
-- Possible extensions: an optional LLM for reply drafting, Outlook/Microsoft 365 support,
-  and a team-shared view of the Review Queue.
+- Possible extensions: Outlook/Microsoft 365 support and a team-shared view of the Review Queue.

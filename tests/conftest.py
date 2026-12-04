@@ -25,6 +25,9 @@ def temp_database(tmp_path, monkeypatch):
     monkeypatch.setenv("SMARTINBOX_DB_PATH", str(tmp_path / "test.db"))
     monkeypatch.setenv("SMARTINBOX_TEST_ACCOUNT", TEST_ACCOUNT)
     monkeypatch.delenv("SMARTINBOX_DEMO_MODE", raising=False)
+    # Never use a real OpenRouter key from .env during tests (an empty value wins over .env).
+    monkeypatch.setenv("OPENROUTER_API_KEY", "")
+    monkeypatch.setenv("SMARTINBOX_AI_MODEL", "")
     return tmp_path / "test.db"
 
 
@@ -173,3 +176,58 @@ class FakeCalendar:
                 raise HttpError(httplib2.Response({"status": 404}), b"not found")
             return _Call(fail)
         return _Call(lambda: {"id": eventId})
+
+
+# ---------------------------------------------------------------------------
+# Fake OpenRouter (a tiny local web server that answers like the real API)
+# ---------------------------------------------------------------------------
+class FakeOpenRouter:
+    """Queue answers with .answers; every request received is kept in .requests."""
+
+    def __init__(self):
+        import json
+        import threading
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+
+        fake = self
+        self.answers = []  # each: (status code, reply text, finish_reason)
+        self.requests = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):  # noqa: N802 (name required by http.server)
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                fake.requests.append({"headers": dict(self.headers), "body": body})
+                status, text, finish = fake.answers.pop(0) if fake.answers else (200, "", "stop")
+                if status == 200:
+                    payload = {"choices": [{"finish_reason": finish, "message": {"content": text}}]}
+                else:
+                    payload = {"error": {"code": status, "message": "fake error"}}
+                data = json.dumps(payload).encode()
+                self.send_response(status)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+            def log_message(self, *args):  # keep test output quiet
+                pass
+
+        self.server = HTTPServer(("127.0.0.1", 0), Handler)
+        self.url = f"http://127.0.0.1:{self.server.server_port}/api/v1/chat/completions"
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.server.shutdown()
+
+
+@pytest.fixture
+def fake_openrouter(monkeypatch):
+    """A fake OpenRouter with a dummy key configured and no waiting between retries."""
+    from smartinbox import config
+
+    fake = FakeOpenRouter()
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test-dummy")
+    monkeypatch.setattr(config, "OPENROUTER_URL", fake.url)
+    monkeypatch.setattr(config, "AI_RETRY_WAITS_SECONDS", [0, 0])
+    yield fake
+    fake.close()

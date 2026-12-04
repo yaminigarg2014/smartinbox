@@ -4,7 +4,6 @@ import pandas as pd
 import streamlit as st
 
 from smartinbox import config, database, services, ui
-from smartinbox.reply_suggester import suggest_reply
 
 ui.ensure_synthetic_data()
 source = ui.source_picker()
@@ -95,5 +94,4 @@ with right:
         database.set_status(conn, email["email_id"], "Open")
         st.rerun()
 
-st.text_area("Suggested reply (draft – copy it into your email program and edit before sending)",
-             suggest_reply(email, now=now), height=200, key=f"reply_{email['email_id']}")
+ui.reply_box(email, now, key=f"inbox_{source}_{email['email_id']}")

@@ -121,6 +121,18 @@ SLA_HOURS = {"High": 4, "Medium": 24, "Low": 72}
 END_OF_DAY_HOUR = 17  # "end of day" means 17:00
 
 # ---------------------------------------------------------------------------
+# Optional AI reply drafts (OpenRouter). Off unless OPENROUTER_API_KEY is in .env.
+# ---------------------------------------------------------------------------
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+AI_DEFAULT_MODEL = "google/gemma-4-26b-a4b-it:free"  # free model; change in .env
+# Free models share a busy pool. OpenRouter switches to these if the main model is busy.
+AI_FALLBACK_MODELS = ["google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-super-vl:free"]
+AI_RETRY_WAITS_SECONDS = [3, 6]  # wait and retry when the free pool is busy (429/502/503)
+AI_TIMEOUT_SECONDS = 60
+AI_MAX_EMAIL_CHARS = 4000  # longer emails are shortened before sending
+AI_MAX_REPLY_WORDS = 160
+
+# ---------------------------------------------------------------------------
 # Gmail and Google Calendar (only used when you run the app on your laptop)
 # ---------------------------------------------------------------------------
 # gmail.modify = read emails and change labels (it can NOT permanently delete).
@@ -175,3 +187,11 @@ def vip_senders() -> set[str]:
     load_env_file()
     extra = os.environ.get("SMARTINBOX_VIP_SENDERS", "")
     return DEFAULT_VIP_SENDERS | {e.strip().lower() for e in extra.split(",") if e.strip()}
+
+
+def ai_settings() -> tuple[str, str]:
+    """(OpenRouter API key or '', model name) from .env / environment variables."""
+    load_env_file()
+    key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    model = os.environ.get("SMARTINBOX_AI_MODEL", "").strip() or AI_DEFAULT_MODEL
+    return key, model

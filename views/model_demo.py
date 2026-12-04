@@ -5,7 +5,7 @@ import plotly.express as px
 import streamlit as st
 
 from smartinbox import config, evaluate, services, ui
-from smartinbox.reply_suggester import format_due, suggest_reply
+from smartinbox.reply_suggester import format_due
 
 ui.ensure_synthetic_data()
 model = ui.get_model()
@@ -42,7 +42,10 @@ with tab_try:
         body = st.text_area("Body", example["body"], height=140)
         submitted = st.form_submit_button("🔍 Analyse email", type="primary")
 
-    if submitted or not pick.startswith("✍️"):
+    content_key = "demo_" + str(abs(hash((sender_name, sender_email, subject, body))))
+    if submitted:
+        st.session_state["demo_analysed"] = content_key  # remembered when the AI button reloads the page
+    if submitted or not pick.startswith("✍️") or st.session_state.get("demo_analysed") == content_key:
         if not (subject.strip() or body.strip()):
             st.warning("Type a subject or a body first.")
         else:
@@ -70,8 +73,7 @@ with tab_try:
                 st.markdown(f"**Action:** {r['action_reason']}")
                 st.markdown(f"**Priority points:** {r['priority_reason']}")
                 st.markdown(f"**Deadline:** {r['due_reason']}")
-            st.text_area("Suggested reply (a draft – edit before sending from your own email)",
-                         suggest_reply(r, now=config.SYNTHETIC_NOW), height=200)
+            ui.reply_box(r, config.SYNTHETIC_NOW, key=content_key)
             st.caption("Dates are relative to the synthetic 'now' "
                        f"({config.SYNTHETIC_NOW:%a %d %b %Y %H:%M}).")
 

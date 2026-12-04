@@ -67,3 +67,36 @@ def synthetic_banner(source: str) -> None:
 
 def label_chip(priority: str) -> str:
     return f"{PRIORITY_ICON.get(priority, '')} {priority}"
+
+
+def reply_box(email: dict, now, key: str) -> None:
+    """Template reply draft, plus an optional '✨ Draft with AI' button (OpenRouter)."""
+    from smartinbox import ai_reply
+    from smartinbox.reply_suggester import suggest_reply
+
+    ai_key = f"ai_draft_{key}"
+    draft = st.session_state.get(ai_key)
+    if draft is not None:
+        st.text_area("✨ AI reply draft (edit before sending from your own email program)",
+                     draft.text, height=220, key=f"{ai_key}_text")
+        (st.success if draft.source == "ai" else st.warning)(draft.note)
+        with st.expander("Template draft (no AI)"):
+            st.text(suggest_reply(email, now=now))
+    else:
+        st.text_area("Suggested reply (template draft – edit before sending from your own email program)",
+                     suggest_reply(email, now=now), height=200, key=f"template_{key}")
+
+    if email.get("action") in ("Information only", "No action"):
+        return
+    if not ai_reply.is_enabled():
+        st.caption("✨ AI-written drafts are available when you run SmartInbox on your laptop with an "
+                   "OpenRouter key in `.env` (see README, section 'AI reply drafts').")
+        return
+    if st.button("✨ Draft with AI", key=f"ai_btn_{key}",
+                 help="Sends this one email's sender, subject and text to OpenRouter's AI model. "
+                      "Use only with synthetic or Gmail TEST-account emails."):
+        with st.spinner("Asking the AI model (free models can take up to a minute)..."):
+            st.session_state[ai_key] = ai_reply.ai_draft(email, now=now)
+        st.rerun()
+    st.caption("🔒 Clicking sends only this email to OpenRouter. Nothing is ever sent to the sender. "
+               "Free AI models may keep what they receive, so use synthetic or test-account emails only.")

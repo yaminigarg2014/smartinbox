@@ -111,3 +111,21 @@ def test_gmail_page_full_flow_with_fake_google(monkeypatch):
     inserts = [c for c in fake_cal.calls if c[0] == "events.insert"]
     assert len(inserts) == 1 and "Approval needed today" in inserts[0][1]["body"]["summary"]
     assert database.load_inbox(conn, "gmail").set_index("email_id").loc["m1", "calendar_event_id"]
+
+
+def test_ai_button_hidden_without_key():
+    at = run("views/model_demo.py")
+    assert not [b for b in at.button if "Draft with AI" in b.label]
+    assert any("AI-written drafts" in c.value for c in at.caption)
+
+
+def test_ai_draft_button_shows_ai_text(fake_openrouter):
+    fake_openrouter.answers.append(
+        (200, "Hi Priya,\n\nI'll send the revenue summary before 15:00 today.\n\nBest regards,\nAlex", "stop"))
+    at = run("views/model_demo.py")
+    [button] = [b for b in at.button if "Draft with AI" in b.label]
+    button.click().run()
+    assert not at.exception
+    assert any("revenue summary before 15:00" in t.value for t in at.text_area)
+    assert any("Written by AI" in s.value for s in at.success)
+    assert len(fake_openrouter.requests) == 1

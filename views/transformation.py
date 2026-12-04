@@ -73,7 +73,9 @@ with tabs[1]:
         sh = pd.DataFrame(bc.STAKEHOLDERS)
         short = sh["Stakeholder"].str.replace(r"\s*\(.*\)", "", regex=True).str.split(" / ").str[0]
         fig = go.Figure(go.Scatter(
-            x=sh["Interest"], y=sh["Influence"], mode="markers+text", text=short, textposition="top center",
+            x=sh["Interest"], y=sh["Influence"], mode="markers+text", text=short,
+            # labels at the right edge sit left of their marker, so they are not cut off
+            textposition=["middle left" if x >= 5 else "top center" for x in sh["Interest"]],
             marker=dict(size=16, color=theme.CHART_PRIMARY, line=dict(width=2, color="#FFFFFF")),
             textfont=dict(size=13, color=theme.INK), hovertemplate="%{text}<extra></extra>"))
         for x0, y0, label in [(5.45, 5.45, "Manage closely"), (0.55, 5.45, "Keep satisfied"),
@@ -85,7 +87,7 @@ with tabs[1]:
         fig.update_layout(height=420, margin=dict(l=10, r=10, t=10, b=10), showlegend=False,
                           xaxis=dict(title="Interest in the change (1 to 5)", range=[0.5, 5.5], dtick=1),
                           yaxis=dict(title="Influence on the decision (1 to 5)", range=[0.5, 5.6], dtick=1))
-        st.plotly_chart(theme.style_figure(fig), theme=None)
+        st.plotly_chart(theme.style_figure(fig), theme=None, config={"displayModeBar": False})
     with right:
         st.subheader("How we engage them")
         layers([("Interviews", "Five 20-minute conversations: two inbox owners, a team lead, finance, IT."),

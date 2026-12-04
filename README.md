@@ -27,6 +27,11 @@ stakeholders, AS-IS process map and pain points, alternatives beyond automation,
 technology choices, value and roadmap). How each point of the project brief is covered, and what
 is still open, is in [docs/brief_compliance.md](docs/brief_compliance.md).
 
+**3-minute video walkthrough** (AS-IS to TO-BE, with voice-over):
+[docs/video/smartinbox_as_is_to_be.mp4](docs/video/smartinbox_as_is_to_be.mp4)
+(captions in [docs/video/smartinbox_as_is_to_be.srt](docs/video/smartinbox_as_is_to_be.srt),
+script in [docs/video_script.md](docs/video_script.md)).
+
 ![Transformation page](docs/screenshots/transformation.png)
 
 ---
@@ -338,6 +343,7 @@ More detail:
 - [docs/brief_compliance.md](docs/brief_compliance.md): each point of the project brief, where it is answered, and what is still open.
 - [docs/decision_record.md](docs/decision_record.md): the key decisions, the options behind each, how Gen-AI was used, and viva questions.
 - [docs/stakeholder_engagement.md](docs/stakeholder_engagement.md): interview guide, survey and shadowing sheet to validate the pain points.
+- [docs/video_script.md](docs/video_script.md): the 3-minute AS-IS to TO-BE walkthrough video, scene by scene, ready to re-record in your own voice.
 - [docs/business_notes.md](docs/business_notes.md): problem, AS-IS/TO-BE, alternatives, risks, costs.
 - [docs/labelling_rubric.md](docs/labelling_rubric.md): what "correct" means for each label.
 

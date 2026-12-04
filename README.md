@@ -27,6 +27,10 @@ stakeholders, AS-IS process map and pain points, alternatives beyond automation,
 technology choices, value and roadmap). How each point of the project brief is covered, and what
 is still open, is in [docs/brief_compliance.md](docs/brief_compliance.md).
 
+**Full project report:** [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md) covers the whole project,
+section by section against the brief's ten points, with every figure labelled as a target, a
+measurement or an estimate.
+
 **3-minute video walkthrough** (AS-IS to TO-BE, with voice-over):
 [docs/video/smartinbox_as_is_to_be.mp4](docs/video/smartinbox_as_is_to_be.mp4)
 (captions in [docs/video/smartinbox_as_is_to_be.srt](docs/video/smartinbox_as_is_to_be.srt),

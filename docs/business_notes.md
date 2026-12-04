@@ -40,7 +40,48 @@ sorting it by hand causes three problems:
 
 The human stays in control. SmartInbox suggests and organises; it does not act on the person's behalf.
 
-## 5. Alternatives considered
+## 5. Requirements
+
+**Functional requirements** (what SmartInbox must do) – all built:
+
+| # | Requirement | Where in the app |
+|---|---|---|
+| F1 | Classify each email into one of six categories | Model Demo, Inbox |
+| F2 | Give each email a priority (High/Medium/Low) with the points that caused it | Model Demo, Inbox |
+| F3 | Detect the action needed (reply, follow-up, meeting, information, none) | Model Demo, Inbox |
+| F4 | Work out a reply-by deadline and track it until done | Timeline |
+| F5 | Explain every decision and show a confidence score | "Why did SmartInbox decide this?" |
+| F6 | Send uncertain decisions to a person; log every confirmation and correction | Review Queue |
+| F7 | Suggest a reply draft (template, or AI if a key is configured); never send it | Model Demo, Inbox |
+| F8 | Label emails in Gmail and add deadlines to Google Calendar after a preview and typed confirmation | Gmail & Calendar |
+| F9 | Show KPIs with proposed targets next to measured results | KPIs & Insights |
+| F10 | Learn from reviews: retrain, measure before/after, let a person decide | Review Queue |
+
+**Non-functional requirements** (how well it must do it):
+
+| # | Requirement | How it is met |
+|---|---|---|
+| N1 | Safety: never send, delete or archive email | No send permission requested; only `SmartInbox/…` labels and `[SmartInbox]` events can be written |
+| N2 | Privacy: works without real email | 600 synthetic emails; Gmail only on a separate test account; AI only on click |
+| N3 | Explainability | Reasons, key words and priority points shown for every decision |
+| N4 | Measurability and honesty | Held-out test set, hand-written challenge set, baselines; targets, measurements and estimates kept apart |
+| N5 | Cost | Free tools and free AI model; runs on a normal laptop |
+| N6 | Usability for non-experts | Double-click Windows scripts, step-by-step README, plain-English screens |
+| N7 | Robustness | Typo stress test; template fallback when the AI is busy; Review Queue for unsure cases |
+| N8 | Testability | 150 automated tests, including fake Google and fake AI services |
+
+## 6. Stakeholders and the value they get
+
+| Stakeholder | Interest | Value from SmartInbox | Involvement |
+|---|---|---|---|
+| Employee (inbox owner) | Less time sorting, nothing important missed | Priorities, deadlines, reply drafts, one Timeline | Uses it daily; reviews unsure emails |
+| Team lead / manager | Faster responses to clients, visible workload | Overdue and pending-response views, KPIs | Sets targets; decides the automation level |
+| Clients and colleagues (senders) | Timely, correct answers | Reply-by deadlines, High-priority recall 100% (synthetic) | Indirect |
+| IT / security | Data protection, least privilege | Narrow Google scopes, account guard, no secrets in code, local data | Approves set-up and accounts |
+| Compliance / data protection | Lawful use of email data | Synthetic data first; test account only; AI only on click | Reviews before any real pilot |
+| Project sponsor (course / business owner) | Evidence the change is worth it | Measured results vs targets, costs, risks, pilot plan | Approves the pilot |
+
+## 7. Alternatives considered
 | Option | Pros | Cons | Decision |
 |---|---|---|---|
 | Keep manual sorting and Gmail filters | Free, familiar | Brittle, no priority or deadlines | Baseline (AS-IS) |
@@ -49,7 +90,7 @@ The human stays in control. SmartInbox suggests and organises; it does not act o
 | Google Apps Script | Runs inside Google | Needs real Gmail from day one, hard to test offline | Rejected |
 | **Python + Streamlit + rules + classic ML** | Free, explainable, testable offline with synthetic data, runs on a laptop | Less flexible than an LLM; accuracy on real email unknown | **Chosen** |
 
-## 6. Technology choice in one paragraph
+## 8. Technology choice in one paragraph
 A **hybrid** approach: transparent rules catch clear cases (meeting invites, ticket
 numbers, unsubscribe footers, invoices). A TF-IDF + logistic regression model handles the
 rest and gives a confidence score. A points-based priority score explains every decision.
@@ -58,7 +99,7 @@ Streamlit gives a web interface in pure Python. SQLite stores results in a singl
 Gmail and Calendar access uses Google's official libraries with the narrowest scopes that
 still allow labelling (`gmail.modify`, `calendar.events`). There is no permission to send email.
 
-## 7. Risks and mitigations
+## 9. Risks and mitigations
 | Risk | Mitigation in this version |
 |---|---|
 | Model is wrong on real email (only trained on synthetic data) | Confidence threshold and Review Queue; reasons shown; labels are additive and easy to remove |
@@ -70,7 +111,7 @@ still allow labelling (`gmail.modify`, `calendar.events`). There is no permissio
 | Secrets leaked | `credentials.json`, `token.json` and `.env` are excluded from Git |
 | Over-reliance on automation | Suggestions only; replies are drafts; the person decides |
 
-## 8. Costs (assumptions, December 2026)
+## 10. Costs (assumptions, December 2026)
 | Item | Cost |
 |---|---|
 | Python, Streamlit, scikit-learn, SQLite, pandas | Free (open source) |
@@ -80,9 +121,9 @@ still allow labelling (`gmail.modify`, `calendar.events`). There is no permissio
 | AI reply drafts (optional) | Free OpenRouter model: £0 (shared free quota, about 50 requests/day); a paid model would cost fractions of a penny per draft |
 | Main real cost | People's time: set-up (about 1–2 hours) and reviewing uncertain emails |
 
-## 9. Limitations and next steps
+## 11. Limitations and next steps
 - Accuracy figures are measured on **synthetic** data and are likely optimistic. A real
   pilot would need a labelled sample of real (consented) emails.
 - The deadline detector uses simple patterns and will miss unusual wording.
-- The model does not yet learn from Review Queue corrections. Retraining from corrections is a natural next step.
+- Retraining from Review Queue decisions works on demand (measured first, adopted by a person), but an adopted model is not yet saved between app restarts.
 - Possible extensions: Outlook/Microsoft 365 support and a team-shared view of the Review Queue.

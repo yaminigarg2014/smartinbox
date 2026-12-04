@@ -109,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
     label_id = client.ensure_labels([SEED_LABEL])[SEED_LABEL]
     count = import_emails(gmail, emails, account, label_id)
-    print(f"Done: imported {count} emails. Open the app's 'Gmail & Calendar' page and click 'Fetch emails'.")
+    print(f"Done: imported {count} emails. Open the app's 'Gmail & Calendar' page and click 'Fetch & analyse'.")
     return 0
 
 

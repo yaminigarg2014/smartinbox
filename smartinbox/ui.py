@@ -26,6 +26,27 @@ def get_evaluation():
     return evaluate.run_evaluation(include_cv=False)
 
 
+def current_model():
+    """The model for NEW analyses: the retrained one if a person adopted it on the Review Queue page."""
+    adopted = st.session_state.get("adopted_model")
+    return adopted if adopted is not None else get_model()
+
+
+@st.cache_resource(show_spinner="Testing the model on emails with typos added...")
+def get_typo_test():
+    """Accuracy as typos are added (synthetic test and challenge sets), computed once per app start."""
+    from smartinbox import learning
+    data = pd.read_csv(config.SYNTHETIC_CSV)
+    return {"test": learning.typo_stress_test(get_model(), data[data["split"] == "test"]),
+            "challenge": learning.typo_stress_test(get_model(), pd.read_csv(config.CHALLENGE_CSV))}
+
+
+def percent_table(df: pd.DataFrame, skip: tuple[str, ...] = ()):
+    """Show every numeric column as a percentage (one decimal)."""
+    cols = [c for c in df.columns if c not in skip and pd.api.types.is_float_dtype(df[c])]
+    return df.style.format({c: "{:.1%}" for c in cols}, na_rep="–")
+
+
 def get_conn():
     """A fresh database connection for this page run (SQLite opens instantly)."""
     return database.connect()

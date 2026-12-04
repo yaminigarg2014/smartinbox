@@ -15,7 +15,7 @@ Date tested: ______  Windows version: ______  Python version (`py --version`): _
 | 1 | Double-click `setup_windows.bat` | Ends with "SUCCESS - setup is complete" | |
 | 2 | Double-click `run_app.bat` | Browser opens SmartInbox at http://localhost:8501 within ~30 s | |
 | 3 | Model Demo page, pick an example, click **Analyse email** | Category, priority, action, deadline and reasons appear | |
-| 4 | `run_tests.bat` | Ends with "138 passed" (or the number shown in the README) | |
+| 4 | `run_tests.bat` | Ends with "150 passed" (or the number shown in the README) | |
 | 5 | Finish `docs/GOOGLE_SETUP.md` steps 1–7 | `credentials.json` and `.env` are in the folder | |
 | 6 | `connect_gmail.bat`, sign in with the TEST account | Window shows "SUCCESS: Connected to the test account …" | |
 | 7 | Run `connect_gmail.bat` again but choose a DIFFERENT Google account | Window shows "STOPPED"; nothing is saved | |

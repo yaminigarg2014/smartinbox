@@ -29,7 +29,7 @@ def test_status_labels_are_honest():
 
 
 def test_kpi_table_separates_targets_measured_and_estimates(model):
-    from smartinbox import config, database, evaluate, services
+    from smartinbox import database, evaluate, services
     results = evaluate.run_evaluation(include_cv=False)
     conn = database.connect()
     services.load_synthetic(conn, model)

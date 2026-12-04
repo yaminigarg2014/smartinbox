@@ -89,11 +89,11 @@ Use the menu on the left.
 
 | Page | What it shows |
 |---|---|
-| **Model Demo** | *Try an email*: pick an example (or write your own) and see the category, priority, action, deadline, confidence and the reasons behind each, plus a reply draft (template, or AI). *Model check*: measured accuracy on held-out synthetic emails, compared with simpler baselines. |
+| **Model Demo** | *Try an email*: pick an example (or write your own) and see the category, priority, action, deadline, confidence and the reasons behind each, plus a reply draft (template, or AI). *Model check*: measured accuracy on held-out synthetic emails, compared with simpler baselines, the confusion matrix, and a **typo stress test** (accuracy when 5–20% of words have typos). |
 | **Inbox** | All analysed emails with filters (category, priority, action, deadline, needs review). Select a row for details, a **suggested reply draft** (template, or **Draft with AI**), and *Mark done*. Download as CSV. |
-| **Review Queue** | Emails where the model was unsure. Confirm or correct them. Every decision is logged. |
+| **Review Queue** | Emails where the model was unsure. Confirm or correct them. Every decision is logged. *Learn from the reviews*: retrain the model with the reviewed emails, see **before/after accuracy** measured on emails it did not learn from, then decide whether to use it. A clearly labelled simulation shows what reviewing the whole queue would achieve. |
 | **Timeline** | Reply-by deadlines: Overdue · Due today · Upcoming · Done, as a chart and a tick-off list. |
-| **KPIs & Insights** | *Business KPIs*: each KPI with its **proposed target**, the **measured** result on the test and challenge sets, and a status – estimates and unmeasured KPIs are labelled as such. *Inbox insights*: workload charts. *Time saved*: an estimate you can adjust with sliders (clearly marked as an estimate, not a measurement). |
+| **KPIs & Insights** | *Business KPIs*: each KPI with its **proposed target**, the **measured** result on the test and challenge sets, and a status – estimates and unmeasured KPIs are labelled as such. *Automation vs human review*: a slider shows, with measured numbers, how many emails SmartInbox handles alone and how many mistakes go unchecked at each confidence level. *Inbox insights*: workload charts. *Time saved*: an estimate you can adjust with sliders (clearly marked as an estimate, not a measurement). |
 | **Gmail & Calendar** | Only on your own laptop, with a Gmail **test** account: read, analyse, label and schedule. See section 3. |
 
 The synthetic inbox uses a **simulated "now"** (4 December 2026, 10:00) so the deadlines
@@ -106,6 +106,10 @@ always look the same. You can change it in the sidebar.
 | ![Review Queue](docs/screenshots/review_queue.png) | ![Model check](docs/screenshots/model_check.png) |
 | **KPIs & Insights** | **Inbox insights** |
 | ![KPIs](docs/screenshots/kpis.png) | ![Inbox insights](docs/screenshots/insights.png) |
+| **Automation vs human review** | **Learn from the reviews** |
+| ![Automation vs human review](docs/screenshots/automation.png) | ![Learn from the reviews](docs/screenshots/learning.png) |
+| **AI reply draft** | |
+| ![AI reply draft](docs/screenshots/ai_draft.png) | |
 
 **Look and feel.** The app uses an editorial dark theme: forest green `#06110C` background,
 charcoal `#171717` cards and menu, crimson `#A31C1B` accents, Playfair Display headlines and
@@ -176,6 +180,10 @@ The online demo uses **synthetic emails only**. Gmail and Calendar are switched 
      ```toml
      SMARTINBOX_DEMO_MODE = "true"
      ```
+   - *Optional – AI drafts online:* add a second line `OPENROUTER_API_KEY = "your key"`. The key stays in
+     Streamlit's private Secrets box, never in the code. **But** anyone who opens the public demo can
+     then use up your free OpenRouter quota, so only do this for the presentation and remove it afterwards
+     (**Manage app → ⋮ → Settings → Secrets**).
 6. Click **Deploy**. The first build takes about 3–5 minutes. Afterwards the app has a public link
    you can share, for example `https://smartinbox-demo.streamlit.app`.
 
@@ -228,11 +236,12 @@ assumptions, not measured facts.
 
 ## 6. Running the tests
 
-Double-click **`run_tests.bat`**. The last line should say **`138 passed`**.
+Double-click **`run_tests.bat`**. The last line should say **`150 passed`**.
 
 The tests cover the data generator, rules, priority scoring, deadline detection, the model,
 the database, every app page (run headlessly), the KPI calculations, the theme, the AI reply
-drafts (against a **fake** OpenRouter server, so no key or internet is needed), and the Gmail and
+drafts (against a **fake** OpenRouter server, so no key or internet is needed), the automation
+trade-off, retraining from reviews, the typo stress test, and the Gmail and
 Calendar logic using **fake** Google services. In particular, they check that a preview never writes anything, that the
 wrong account is refused, and that labels and events are not duplicated.
 
@@ -291,7 +300,7 @@ Still stuck? Copy the exact error text from the black window and search for it, 
   (TF-IDF word and character features, then logistic regression, using scikit-learn) gives
   probabilities for all six categories. If the rule and the model disagree, or confidence is below
   0.40, the email goes to the **Review Queue**. The reason shows the matched rule or the model's
-  strongest words.
+  strongest words (filler words such as 'can you' are left out of the explanation).
 - **Action.** Ordered rules (auto-reply, receipt, newsletter, short thank-you, meeting,
   follow-up, request or question, information), with the ML model as fallback.
 - **Priority.** A transparent **points system**: for example "needs a response" +30, urgent
@@ -305,6 +314,10 @@ Still stuck? Copy the exact error text from the black window and search for it, 
 - **Reply drafts** are filled-in templates by default. Optionally, a large language model (via
   OpenRouter) writes a draft from the email plus SmartInbox's analysis (category, priority,
   deadline, free meeting slots). Nothing is ever sent.
+- **Learning loop.** Every email a person confirms or corrects becomes a labelled example. The
+  model can be retrained with them; the result is measured on emails it did not learn from, and a
+  person decides whether to use it. (Simulation on synthetic data: reviewing the 38 queued emails
+  raised challenge-set category accuracy from 85.7% to 90.5%.)
 
 The classification itself is classical, explainable machine learning plus rules, not a large
 language model. That keeps the core free, offline, repeatable and measurable; the language model
@@ -328,6 +341,13 @@ Full tables: [docs/model_results.md](docs/model_results.md).
 | Priority accuracy | 93.1% | 88.1% |
 | High-priority emails caught (recall) | 100% (26 of 26) | 100% (8 of 8) |
 | Sent to Review Queue | 18.3% | 28.6% |
+
+Also measured (same synthetic sets, details in `docs/model_results.md`):
+- **Automation vs human review:** at the app's confidence setting (0.40) 81.7% of test emails are
+  handled automatically and 84.6% of those are fully correct; at 0.60 only 55.4% are automatic but
+  100% of those are correct. The KPIs page lets you explore this trade-off.
+- **Typos:** with typos in 20% of words, priority accuracy goes from 93.1% to 91.4% and High-priority
+  recall from 100% to 96.2% (test set); more emails go to review, which is the safe reaction.
 
 > ⚠️ **These are measured results on synthetic data, not real-world accuracy.** The same
 > author wrote the email templates, the rules and the challenge set, so the figures are
@@ -358,7 +378,7 @@ To disconnect Google completely: delete `token.json` and remove SmartInbox at
 
 - Trained and evaluated on **synthetic** emails only. Real accuracy is unknown until it is tested on real, consented data.
 - English only. The deadline detector uses patterns and misses unusual wording or time zones.
-- Corrections in the Review Queue are stored and logged, but the model does not retrain from them yet.
+- Retraining from Review Queue decisions is on demand and measured first; an adopted model is used only until the app restarts (it is not saved to disk).
 - Gmail and Calendar ran successfully on a real test account, but not every live-checklist step has been run yet (see section 3).
 - AI drafts depend on a free, shared model that can be busy; the template is then shown instead.
 - Time saved and user satisfaction are **not measured**: the KPI page shows an adjustable estimate and a pilot plan.
@@ -389,6 +409,7 @@ smartinbox/
   reply_suggester.py       Reply draft templates
   ai_reply.py              Optional AI reply drafts (OpenRouter), with template fallback
   kpis.py                  KPI targets, measured results and the time-saved estimate
+  learning.py              Automation trade-off, retraining from reviews, typo stress test
   theme.py                 Editorial dark styling, custom page icons, page headlines, chart styling
   email_source.py          Reads emails from the CSV or from Gmail
   services.py, ui.py       Glue between the pages and the logic

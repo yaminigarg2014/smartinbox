@@ -137,6 +137,38 @@ def _pct(x: float) -> str:
     return "n/a" if x != x else f"{x:.1%}"  # x != x is True only for NaN
 
 
+def extra_sections(results: dict) -> list[str]:
+    """Automation trade-off and typo robustness (see smartinbox/learning.py)."""
+    from smartinbox import learning
+    from smartinbox.classifier import train_default_model
+
+    lines = ["## Automation vs human review (confidence threshold)", "",
+             f"The app uses {config.CATEGORY_CONFIDENCE_THRESHOLD:.2f}. Other values are what-ifs, shown on "
+             "the app's KPIs & Insights page.", "",
+             "| Set | Confidence needed | Handled automatically | Correct when automatic | "
+             "Unchecked mistakes per 100 |", "|---|---|---|---|---|"]
+    for set_name in ["test", "challenge"]:
+        curve = learning.automation_curve(results[set_name]["predictions"], [0.3, 0.4, 0.5, 0.6])
+        for row in curve.itertuples():
+            lines.append(f"| {set_name.title()} | {row.threshold:.2f} | {_pct(row.automation_rate)} | "
+                         f"{_pct(row.auto_accuracy)} | {row.unchecked_errors_per_100:.1f} |")
+    lines += ["", "## Robustness to typos", "",
+              "Random typos (letters swapped, dropped or doubled) added to a share of the words.", ""]
+    model = train_default_model()
+    data = pd.read_csv(config.SYNTHETIC_CSV)
+    for set_name, emails in [("Test", data[data["split"] == "test"]),
+                             ("Challenge", pd.read_csv(config.CHALLENGE_CSV))]:
+        table = learning.typo_stress_test(model, emails)
+        lines.append(f"**{set_name} set**")
+        lines.append("")
+        lines.append("| " + " | ".join(table.columns) + " |")
+        lines.append("|" + "---|" * len(table.columns))
+        for _, row in table.iterrows():
+            lines.append("| " + " | ".join([row.iloc[0]] + [_pct(v) for v in row.values[1:]]) + " |")
+        lines.append("")
+    return lines
+
+
 def write_markdown(results: dict) -> str:
     """Write docs/model_results.md and return its text."""
     lines = [
@@ -177,6 +209,7 @@ def write_markdown(results: dict) -> str:
         for task, (mean, std) in results["cv"].items():
             lines.append(f"* {task.title()} accuracy: {mean:.1%} ± {std:.1%}")
         lines.append("")
+    lines += extra_sections(results)
     text = "\n".join(lines)
     config.DOCS_DIR.mkdir(exist_ok=True)
     (config.DOCS_DIR / "model_results.md").write_text(text, encoding="utf-8")

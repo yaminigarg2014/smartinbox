@@ -189,9 +189,24 @@ def vip_senders() -> set[str]:
     return DEFAULT_VIP_SENDERS | {e.strip().lower() for e in extra.split(",") if e.strip()}
 
 
+def _streamlit_secret(name: str) -> str:
+    """A value from Streamlit secrets (e.g. the Secrets box of Streamlit Community Cloud), or ''."""
+    try:
+        import streamlit as st
+        return str(st.secrets.get(name, "") or "").strip()
+    except Exception:  # no secrets file, or not running inside Streamlit
+        return ""
+
+
 def ai_settings() -> tuple[str, str]:
-    """(OpenRouter API key or '', model name) from .env / environment variables."""
+    """(OpenRouter API key or '', model name) from .env / environment variables.
+
+    If OPENROUTER_API_KEY is not set at all, Streamlit secrets are checked too, so the online demo
+    can use a key stored in Streamlit Community Cloud's Secrets box (never in the code).
+    """
     load_env_file()
-    key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    model = os.environ.get("SMARTINBOX_AI_MODEL", "").strip() or AI_DEFAULT_MODEL
+    key = os.environ.get("OPENROUTER_API_KEY")
+    key = (key if key is not None else _streamlit_secret("OPENROUTER_API_KEY")).strip()
+    model = (os.environ.get("SMARTINBOX_AI_MODEL", "").strip() or _streamlit_secret("SMARTINBOX_AI_MODEL")
+             or AI_DEFAULT_MODEL)
     return key, model

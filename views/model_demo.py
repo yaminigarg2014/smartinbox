@@ -8,7 +8,7 @@ from smartinbox import config, evaluate, services, theme, ui
 from smartinbox.reply_suggester import format_due
 
 ui.ensure_synthetic_data()
-model = ui.get_model()
+model = ui.current_model()
 WRITE_OWN = "Write my own email"
 
 theme.page_title("Model Demo", "SmartInbox", "see the model working")
@@ -122,5 +122,16 @@ with tab_check:
     st.plotly_chart(theme.style_figure(fig), theme=None)
     st.dataframe(hybrid["category"]["per_class"].style.format(
         {"precision": "{:.1%}", "recall": "{:.1%}", "f1-score": "{:.1%}", "support": "{:.0f}"}))
+
+    st.subheader("Does it still work when emails are written carelessly?")
+    st.markdown("The same emails again, with random typos added to a growing share of words "
+                "(letters swapped, dropped or doubled). A robust model should lose only a few points.")
+    typo = ui.get_typo_test()[set_name]
+    st.dataframe(ui.percent_table(typo), hide_index=True)
+    clean, worst = typo.iloc[0], typo.iloc[-1]
+    st.caption(f"With typos in {worst['Words with a typo']} of words: category accuracy "
+               f"{clean['Category accuracy']:.1%} → {worst['Category accuracy']:.1%}, High-priority recall "
+               f"{clean['High-priority recall']:.0%} → {worst['High-priority recall']:.0%}. Uncertain emails "
+               "go to the Review Queue more often, which is the safe reaction. Measured, synthetic data.")
     st.caption("Full results, including cross-validation: docs/model_results.md "
                "(regenerate with `python -m smartinbox.evaluate`).")

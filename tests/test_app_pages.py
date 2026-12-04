@@ -138,3 +138,36 @@ def test_kpi_page_shows_targets_and_estimates():
     table = at.table[0].value
     assert "Proposed target" in table.columns and len(table) == 10
     assert any("ESTIMATE" in w.value for w in at.warning)
+
+
+def test_automation_tab_shows_measured_trade_off():
+    at = run("views/kpis.py")
+    labels = {m.label for m in at.metric}
+    assert {"Handled automatically", "Correct when automatic", "Unchecked mistakes"} <= labels
+    [slider] = [s for s in at.slider if s.label.startswith("Confidence SmartInbox needs")]
+    before = [m.value for m in at.metric if m.label == "Handled automatically"][0]
+    slider.set_value(0.9).run()
+    after = [m.value for m in at.metric if m.label == "Handled automatically"][0]
+    assert int(after.rstrip("%")) < int(before.rstrip("%"))  # stricter bar = less automation
+
+
+def test_review_queue_simulation_compares_before_and_after():
+    at = run("views/review_queue.py")
+    [sim] = [b for b in at.button if b.label.startswith("Simulate")]
+    sim.click().run()
+    assert not at.exception
+    assert any("SIMULATION" in m.value for m in at.markdown)
+    assert at.table  # the before/after table
+    assert not [b for b in at.button if b.label.startswith("Use the retrained")]  # simulations cannot be adopted
+
+
+def test_review_then_retrain_then_adopt():
+    at = run("views/review_queue.py")
+    at.button[0].click().run()  # confirm the first queued email
+    [retrain] = [b for b in at.button if b.label.startswith("Retrain with 1 ")]
+    retrain.click().run()
+    assert not at.exception and at.table
+    [adopt] = [b for b in at.button if b.label.startswith("Use the retrained")]
+    adopt.click().run()
+    assert any("now used for new analyses" in s.value for s in at.success)
+    assert at.session_state["adopted_model"] is not None

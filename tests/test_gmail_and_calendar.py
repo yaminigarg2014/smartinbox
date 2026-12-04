@@ -11,7 +11,6 @@ from datetime import datetime
 from email import message_from_bytes
 
 import pandas as pd
-import pytest
 
 from conftest import TEST_ACCOUNT, FakeCalendar, FakeGmail, gmail_message
 from smartinbox import calendar_client, labeler, seed_test_inbox, services

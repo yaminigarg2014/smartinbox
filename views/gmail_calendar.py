@@ -86,7 +86,7 @@ with st.form("fetch"):
 if fetch:
     try:
         with st.spinner("Reading emails from Gmail (read-only step)..."):
-            n = services.fetch_gmail(conn, ui.get_model(), client, query, max_n)
+            n = services.fetch_gmail(conn, ui.current_model(), client, query, max_n)
         st.success(f"Analysed {n} emails. Choose **Gmail test account** in the sidebar of the Inbox, "
                    "Review Queue and Timeline pages to browse them.")
         st.session_state["source"] = "gmail"

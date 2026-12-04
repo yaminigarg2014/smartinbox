@@ -22,7 +22,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import FeatureUnion, Pipeline
 
@@ -105,8 +105,20 @@ def top_terms(pipe: Pipeline, word_row, label: str, n: int = 3) -> list[str]:
         return []
     names = words.get_feature_names_out()
     order = np.argsort(contributions.data)[::-1]
-    return [pretty_feature(names[contributions.indices[i]]) for i in order[:n]
-            if contributions.data[i] > 0]
+    shown = []
+    for i in order:  # strongest first; skip filler words so the explanation stays meaningful
+        if contributions.data[i] <= 0 or len(shown) == n:
+            break
+        raw = names[contributions.indices[i]]
+        if not all(word in EXPLANATION_STOP_WORDS for word in raw.split()):
+            shown.append(pretty_feature(raw))
+    return shown
+
+
+# Filler words that carry no meaning on their own. They are still USED by the model; they are only
+# left out of the "Key words" shown to people (e.g. 'can you' or 'the' explain nothing).
+EXPLANATION_STOP_WORDS = frozenset(ENGLISH_STOP_WORDS) | {"hi", "hello", "dear", "thanks", "thank", "regards",
+                                                         "best", "alex", "morgan", "let", "know", "just"}
 
 
 @dataclass

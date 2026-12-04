@@ -10,7 +10,7 @@ source = ui.source_picker()
 now = ui.now_picker(source)
 conn = ui.get_conn()
 
-theme.page_title("Inbox", "Inbox")
+theme.page_title("Inbox", "Inbox", "Every email with its category, priority, action and deadline")
 ui.synthetic_banner(source)
 inbox = services.with_buckets(database.load_inbox(conn, source), now)
 
@@ -51,7 +51,7 @@ table = pd.DataFrame({
     "Category": view.category,
     "Priority": view.priority.map(ui.label_chip),
     "Action": view.action,
-    "Reply by": view.due_at.dt.strftime("%a %d %b %H:%M").fillna("–"),
+    "Reply by": view.due_at.dt.strftime("%a %d %b %H:%M").fillna("No deadline"),
     "Timeline": view.bucket,
     "Review": view.needs_review.map({True: "To check", False: ""}).where(view.reviewed == 0, "✓ Checked"),
 })
@@ -75,7 +75,7 @@ left, right = st.columns([3, 2])
 with left:
     st.text(email["body"])
 with right:
-    due_text = "–" if pd.isna(email["due_at"]) else email["due_at"].strftime("%a %d %b %H:%M")
+    due_text = "No deadline" if pd.isna(email["due_at"]) else email["due_at"].strftime("%a %d %b %H:%M")
     st.markdown(f"**Category:** {email['category']} ({email['category_confidence']:.0%})  \n"
                 f"**Priority:** {ui.label_chip(email['priority'])} (score {email['priority_score']})  \n"
                 f"**Action:** {email['action']}  \n"

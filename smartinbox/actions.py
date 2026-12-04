@@ -3,11 +3,11 @@
 The rules are checked in order and the first match wins. When no rule
 matches, the ML model in classifier.py decides on its own.
 
-  1. No action       – auto-replies, receipts, marketing, short thank-yous
-  2. Meeting action  – invitations and requests to find a time
-  3. Follow-up       – chasers and reminders about something still pending
-  4. Reply required  – direct questions and requests
-  5. Information only – notices, updates and FYIs
+  1. No action       - auto-replies, receipts, marketing, short thank-yous
+  2. Meeting action  - invitations and requests to find a time
+  3. Follow-up       - chasers and reminders about something still pending
+  4. Reply required  - direct questions and requests
+  5. Information only - notices, updates and FYIs
 """
 
 from __future__ import annotations

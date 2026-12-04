@@ -1,7 +1,7 @@
 """Reply-by deadlines as Google Calendar events (TEST account, primary calendar).
 
 Each open email with a deadline can get one event:
-    "[SmartInbox] Reply: <subject>"  – 30 minutes at the deadline, with a
+    "[SmartInbox] Reply: <subject>"  - 30 minutes at the deadline, with a
     pop-up reminder 30 minutes before. Overdue items are placed at the next
     half hour so they are still visible.
 

@@ -11,7 +11,7 @@ source = ui.source_picker()
 now = ui.now_picker(source)
 conn = ui.get_conn()
 
-theme.page_title("Timeline", "Timeline", "what needs a response, and by when")
+theme.page_title("Timeline", "Timeline", "What needs a response, and by when")
 ui.synthetic_banner(source)
 st.markdown(
     "Each email that needs a reply, follow-up or meeting action gets a **reply-by deadline**: the "
@@ -45,11 +45,11 @@ fig = px.scatter(chart, x="due_at", y="priority", color="bucket", symbol="action
                                   "bucket": ["Overdue", "Due today", "Upcoming"]},
                  color_discrete_map=theme.TIMELINE_COLORS,
                  labels={"due_at": "Reply-by deadline", "priority": "Priority", "bucket": "Timeline"})
-fig.add_vline(x=now, line_dash="dash", line_color=theme.SAGE, line_width=1)
-fig.add_annotation(x=now, y=1.06, yref="paper", text="NOW", showarrow=False,
-                   font=dict(color=theme.OFF_WHITE, size=11))
-fig.update_traces(marker=dict(size=12, opacity=0.9, line=dict(width=1.5, color=theme.FOREST)))
-fig.update_layout(height=360, margin=dict(l=10, r=10, t=30, b=10))
+fig.add_vline(x=now, line_dash="dash", line_color=theme.MUTED, line_width=1)
+fig.add_annotation(x=now, y=1.06, yref="paper", text="Now", showarrow=False,
+                   font=dict(color=theme.INK, size=13))
+fig.update_traces(marker=dict(size=12, opacity=0.9, line=dict(width=1.5, color="#FFFFFF")))
+fig.update_layout(height=400, margin=dict(l=10, r=10, t=36, b=10))
 st.plotly_chart(theme.style_figure(fig), theme=None)
 st.caption(f"{len(chart)} of {len(open_items)} open items fall inside this window.")
 

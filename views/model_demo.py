@@ -11,7 +11,7 @@ ui.ensure_synthetic_data()
 model = ui.current_model()
 WRITE_OWN = "Write my own email"
 
-theme.page_title("Model Demo", "SmartInbox", "see the model working")
+theme.page_title("Model Demo", "SmartInbox", "See the model working on one email")
 st.markdown(
     "SmartInbox reads an email and decides its **category**, **priority** and **action**, "
     "works out a **reply-by deadline**, explains *why*, and drafts a reply for you to edit. "
@@ -25,14 +25,14 @@ tab_try, tab_check = st.tabs(["Try an email", "Model check (accuracy on syntheti
 # ---------------------------------------------------------------------------
 with tab_try:
     challenge = pd.read_csv(config.CHALLENGE_CSV)
-    options = [WRITE_OWN] + [f"{r.email_id} – {r.subject}" for r in challenge.itertuples()]
+    options = [WRITE_OWN] + [f"{r.email_id}: {r.subject}" for r in challenge.itertuples()]
     pick = st.selectbox("Start from an example (hand-written challenge emails the model never trained on) "
                         "or write your own:", options, index=2)
     if pick == WRITE_OWN:
         example = {"sender_name": "", "sender_email": "", "subject": "", "body": ""}
         expected = None
     else:
-        example = challenge[challenge.email_id == pick.split(" – ")[0]].iloc[0].to_dict()
+        example = challenge[challenge.email_id == pick.split(": ")[0]].iloc[0].to_dict()
         expected = example
 
     with st.form("try_email"):
@@ -58,7 +58,7 @@ with tab_try:
                       delta_color="off")
             m3.metric("Action", r["action"], f"{r['action_confidence']:.0%} confident", delta_color="off")
             due = r["due_at"]
-            m4.metric("Reply by", "–" if pd.isna(due) else format_due(due, config.SYNTHETIC_NOW),
+            m4.metric("Reply by", "No deadline" if pd.isna(due) else format_due(due, config.SYNTHETIC_NOW),
                       r["due_reason"], delta_color="off")
             if r["needs_review"]:
                 st.warning(f"Would go to the Review Queue: {r['review_reason']}.")
@@ -67,7 +67,7 @@ with tab_try:
             if expected is not None:
                 hits = [expected[f"true_{k}"] == r[k] for k in ("category", "priority", "action")]
                 st.info(f"**Hand-written label for this example:** {expected['true_category']} · "
-                        f"{expected['true_priority']} · {expected['true_action']} — the model matched "
+                        f"{expected['true_priority']} · {expected['true_action']}. The model matched "
                         f"{sum(hits)} of 3. _(Tricky because: {expected['note']})_")
             with st.expander("Why did SmartInbox decide this?", expanded=True):
                 st.markdown(f"**Category:** {r['category_reason']}")
@@ -85,7 +85,7 @@ with tab_check:
     st.warning(
         "**These are measured results on SYNTHETIC data.** The labels come from our own generator and "
         "rubric, and the same author wrote the templates, the rules and the challenge emails, so the "
-        "figures are probably optimistic. They show the model working as designed – not how accurate "
+        "figures are probably optimistic. They show the model working as designed, not how accurate "
         "it would be on a real inbox.")
     res = ui.get_evaluation()
     ds = res["dataset"]
@@ -106,6 +106,8 @@ with tab_check:
     st.subheader("Does combining rules and machine learning help?")
     for task in ["category", "action", "priority"]:
         tbl = evaluate.summary_table(r, task)
+        num = [c for c in tbl.columns if c != "Variant"]
+        tbl[num] = tbl[num].apply(pd.to_numeric, errors="coerce")  # None -> NaN, shown as n/a
         st.markdown(f"**{task.title()}**")
         st.dataframe(tbl.style.format({c: "{:.1%}" for c in tbl.columns if c != "Variant"},
                                       na_rep="n/a"), hide_index=True)

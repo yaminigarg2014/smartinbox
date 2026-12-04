@@ -1,40 +1,48 @@
-"""Visual theme: editorial, dark "luxury" look (forest green, charcoal, crimson).
+"""Visual theme: a clean, professional light look (white canvas, forest-green accent, crimson brand mark).
 
 Colours and fonts are also set in .streamlit/config.toml (Streamlit's own theme).
-This module adds what the theme settings cannot do: headline typography,
-pill-shaped ghost buttons with arrows, hairline dividers, moody background
-lighting, and one shared style for every Plotly chart.
-
-Only looks change here; no text or behaviour.
+This module adds what the theme settings cannot do: page headlines, one type scale for every
+element, card styling, the custom menu icons, the process-map drawings used on the
+Transformation page, and one shared style for every Plotly chart.
 """
 
 from __future__ import annotations
 
 import html
+import textwrap
 from pathlib import Path
 from urllib.parse import quote
 
 import streamlit as st
 
-FOREST = "#06110C"  # main background
-CHARCOAL = "#171717"  # cards, navigation, overlays
-CRIMSON = "#A31C1B"  # brand accent: headline accents, active states, CTA borders, glow
-OFF_WHITE = "#F5F5F5"  # main text
-SAGE = "#A0A8A4"  # muted text
-HAIRLINE = "rgba(245, 245, 245, 0.10)"
+WHITE = "#FFFFFF"  # main background and cards
+CANVAS = "#F6F7F5"  # sidebar and soft panels
+INK = "#17211C"  # main text (near-black with a green tint)
+MUTED = "#56615B"  # secondary text, axis labels
+BORDER = "#E2E6E3"  # hairlines and card borders
+FOREST = "#145C47"  # primary accent: buttons, active tab, links
+FOREST_SOFT = "#E8F1ED"  # tint for active menu item and "automated" steps
+CRIMSON = "#A31C1B"  # brand mark and pain points
 
-# Chart colours, checked with a colour-blindness/contrast validator on the forest background.
-CHART_CRIMSON = "#D6403D"  # brighter step of the brand crimson: #A31C1B is too dark for marks (2.5:1)
-TIMELINE_COLORS = {"Overdue": "#D6403D", "Due today": "#C8922A", "Upcoming": "#2A9A86"}
-SEQUENTIAL = ["#723736", "#A33634", "#CC4744", "#E67571", "#F4AEAB", "#FBE0DE"]  # few -> many
+# Chart colours, checked with a colour-blindness and contrast validator on the white background.
+CHART_PRIMARY = "#2A6FB0"  # single-series bars and the first line (blue, 4.9:1 on white)
+CHART_SECOND = "#C8322F"  # the second line (red; blue and red stay apart for every colour-vision type)
+TIMELINE_COLORS = {"Overdue": "#C42B3B", "Due today": "#B07400", "Upcoming": "#2A6FB0"}
+SEQUENTIAL = ["#7FBFA2", "#5DA587", "#418A6C", "#2A6F53", "#18553F", "#0A3B2C"]  # few -> many (one hue)
+STATUS_COLORS = {"✓": "#067647", "△": "#9A5B00", "✕": "#B42318"}  # met, partly, not met (text colours)
 
 FAVICON = Path(__file__).resolve().parent.parent / "assets" / "smartinbox_icon.png"  # the envelope mark
 
-PAGES = ["Model Demo", "Inbox", "Review Queue", "Timeline", "KPIs & Insights", "Gmail & Calendar"]
+PAGES = ["Transformation", "Model Demo", "Inbox", "Review Queue", "Timeline", "KPIs & Insights",
+         "Gmail & Calendar"]
 
 # Custom line icons drawn for SmartInbox (24 x 24 grid, 1.5 px strokes, round ends), used instead of
-# emojis in the menu, the page headlines and the browser tab. Each value is the inside of an <svg>.
+# emojis in the menu and the page headlines. Each value is the inside of an <svg>.
 ICONS = {
+    # two boxes joined by an arrow: from the AS-IS process to the TO-BE process
+    "Transformation": '<rect x="2.75" y="7.5" width="6.5" height="9" rx="1.25"/>'
+                      '<rect x="14.75" y="4.5" width="6.5" height="15" rx="1.25"/>'
+                      '<path d="M10.5 12h3M11.75 10.25L13.5 12l-1.75 1.75"/>',
     # an envelope with a small spark: the SmartInbox mark
     "Model Demo": '<rect x="2.75" y="7.25" width="16" height="12.5" rx="1.75"/>'
                   '<path d="M3.5 8.25l7.25 5.5 7.25-5.5"/><path d="M20.25 1.75v5M17.75 4.25h5"/>',
@@ -76,184 +84,159 @@ def _nav_icon_css() -> str:
              f'-webkit-mask-image: {_icon_url(page)}; mask-image: {_icon_url(page)}; }}' for page in PAGES]
     return "<style>\n" + "\n".join(rules) + "\n</style>"
 
+
 CSS = """
 <style>
 :root {
-  --si-forest: #06110C; --si-charcoal: #171717; --si-crimson: #A31C1B;
-  --si-text: #F5F5F5; --si-sage: #A0A8A4; --si-hair: rgba(245,245,245,0.10);
-  --si-serif: 'Playfair Display', 'Didot', Georgia, serif;
-  --si-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  /* ONE type scale for the whole app (1rem = 15px, set by baseFontSize in config.toml).
-     caps  = small wide-tracked capitals: navigation, eyebrows, tabs, buttons, card and table labels
-     small = captions, sidebar text, table cells      base = body text
-     h4 1.125rem · h3 1.375rem · h2 1.75rem · page headline 3.25rem (also in config.toml) */
-  --fs-caps: 0.75rem; --fs-small: 0.875rem; --fs-base: 1rem;
-  --fs-h3: 1.375rem; --fs-h2: 1.75rem; --fs-hero: 3.25rem;
-  --track-caps: 0.18em;
+  --si-ink: #17211C; --si-muted: #56615B; --si-border: #E2E6E3; --si-canvas: #F6F7F5;
+  --si-forest: #145C47; --si-forest-soft: #E8F1ED; --si-crimson: #A31C1B;
+  --si-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --si-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* ONE type scale for the whole app (1rem = 17px, set by baseFontSize in config.toml):
+     label 15px · small 16px · body 17px · lead 19px · h3 23px · h2 30px · page title 44px */
+  --fs-label: 0.875rem; --fs-small: 0.9375rem; --fs-base: 1rem; --fs-lead: 1.125rem;
+  --fs-h3: 1.375rem; --fs-h2: 1.75rem; --fs-hero: 2.625rem;
+  --si-radius: 12px; --si-shadow: 0 1px 2px rgba(23,33,28,0.05), 0 1px 3px rgba(23,33,28,0.04);
 }
 
-/* ---------- canvas: deep forest green with moody crimson light ---------- */
-.stApp {
-  background:
-    radial-gradient(1100px 620px at 96% -12%, rgba(163,28,27,0.26), transparent 62%),
-    radial-gradient(700px 520px at 70% 8%, rgba(163,28,27,0.07), transparent 70%),
-    radial-gradient(900px 600px at -12% 112%, rgba(42,154,134,0.10), transparent 62%),
-    linear-gradient(180deg, #06110C 0%, #040C08 100%);
-  background-attachment: fixed;
-}
-.stApp::after {  /* the small sparkle from the reference, purely decorative */
-  content: "\\2726"; position: fixed; right: 26px; bottom: 18px; font-size: 26px;
-  color: rgba(160,168,164,0.28); pointer-events: none; z-index: 0;
-}
-::selection { background: rgba(163,28,27,0.55); color: #fff; }
+/* ---------- page canvas and layout ---------- */
+.stApp { background: #FFFFFF; }
 [data-testid="stHeader"] { background: transparent; }
-[data-testid="stMainBlockContainer"] { padding-top: 3.2rem; max-width: 1320px; }
-hr { border-color: var(--si-hair) !important; }
+[data-testid="stMainBlockContainer"] { padding-top: 3.5rem; padding-bottom: 4rem; max-width: 1240px; }
+hr { border-color: var(--si-border) !important; }
+::selection { background: #CFE3DA; }
 
 /* ---------- navigation (sidebar) ---------- */
-[data-testid="stSidebar"] { background: rgba(23,23,23,0.94); border-right: 1px solid var(--si-hair); }
-[data-testid="stSidebarNavLink"] { border-radius: 0; padding: 0.55rem 0.9rem; background: transparent !important; }
-[data-testid="stSidebarNavLink"] span {
-  font-family: var(--si-sans); text-transform: uppercase; letter-spacing: 0.22em;
-  font-size: 0.72rem; font-weight: 500; color: var(--si-sage);
-}
-[data-testid="stSidebarNavLink"]:hover span { color: var(--si-text); }
+[data-testid="stSidebar"] { background: var(--si-canvas); border-right: 1px solid var(--si-border); }
+[data-testid="stSidebarNav"] { padding-top: 0.5rem; }
+[data-testid="stSidebarNavLink"] { border-radius: 8px; padding: 0.55rem 0.8rem; margin: 1px 0; }
+[data-testid="stSidebarNavLink"] span { font-family: var(--si-sans); font-size: var(--fs-base);
+  font-weight: 500; color: var(--si-muted); letter-spacing: 0; }
+[data-testid="stSidebarNavLink"]:hover { background: #ECEFED !important; }
+[data-testid="stSidebarNavLink"]:hover span { color: var(--si-ink); }
 [data-testid="stSidebarNavLink"]::before {  /* custom page icon (mask set per page in _nav_icon_css) */
-  content: ""; flex: 0 0 16px; width: 16px; height: 16px; margin-right: 0.85rem; background-color: var(--si-sage);
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: contain; mask-size: contain;
-  transition: background-color 0.2s ease; }
-[data-testid="stSidebarNavLink"]:hover::before { background-color: var(--si-text); }
-[data-testid="stSidebarNavLink"][aria-current="page"]::before { background-color: #E0605D; }
-[data-testid="stSidebarNavLink"][aria-current="page"] {
-  background: linear-gradient(90deg, rgba(163,28,27,0.20), transparent 85%) !important;
-  box-shadow: inset 1px 0 0 var(--si-crimson);
-}
-[data-testid="stSidebarNavLink"][aria-current="page"] span { color: var(--si-text); }
-[data-testid="stSidebarNavLink"][aria-current="page"]::after {
-  content: ""; width: 5px; height: 5px; border-radius: 50%; margin-left: auto;
-  background: var(--si-crimson); box-shadow: 0 0 10px 2px rgba(163,28,27,0.8);
-}
-[data-testid="stSidebarNavSeparator"] { border-color: var(--si-hair); }
-
+  content: ""; flex: 0 0 18px; width: 18px; height: 18px; margin-right: 0.8rem; background-color: var(--si-muted);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: contain; mask-size: contain; }
+[data-testid="stSidebarNavLink"][aria-current="page"] { background: var(--si-forest-soft) !important; }
+[data-testid="stSidebarNavLink"][aria-current="page"] span { color: var(--si-forest); font-weight: 600; }
+[data-testid="stSidebarNavLink"][aria-current="page"]::before { background-color: var(--si-forest); }
+[data-testid="stSidebarNavSeparator"] { border-color: var(--si-border); }
 [data-testid="stSidebarUserContent"] [data-testid="stMarkdownContainer"] p,
 [data-testid="stSidebarUserContent"] [data-testid="stCaptionContainer"] p,
-[data-testid="stSidebarUserContent"] [role="radiogroup"] p { font-size: var(--fs-small) !important; line-height: 1.6; }
+[data-testid="stSidebarUserContent"] [role="radiogroup"] p { font-size: var(--fs-small) !important; line-height: 1.55; }
 [data-testid="stSidebarUserContent"] [data-testid="stWidgetLabel"] p,
 [data-testid="stSidebarUserContent"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] p {
-  text-transform: uppercase; letter-spacing: var(--track-caps); font-size: var(--fs-caps) !important;
-  color: var(--si-sage); font-weight: 500;
-}
-[data-testid="stSidebarUserContent"] [data-testid="stWidgetLabel"] p strong { font-weight: 600; color: var(--si-text); }
+  font-size: var(--fs-label) !important; font-weight: 600; color: var(--si-ink); }
 
 /* ---------- typography ---------- */
-html, body, .stApp, p, li, label, input, textarea { font-family: var(--si-sans); }
-.stMarkdown p, .stMarkdown li { font-size: var(--fs-base); letter-spacing: 0.005em; line-height: 1.7; }
-h1, h2, h3, h4 { font-family: var(--si-serif) !important; color: var(--si-text); letter-spacing: -0.005em; }
+html, body, .stApp, p, li, label, input, textarea, button { font-family: var(--si-sans); }
+.stMarkdown p, .stMarkdown li { font-size: var(--fs-base); line-height: 1.65; color: var(--si-ink); }
+h1, h2, h3, h4 { font-family: var(--si-serif) !important; color: var(--si-ink); letter-spacing: -0.01em; }
 h2 { font-weight: 600 !important; }
-h3 { font-weight: 600 !important; }
-[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--si-sage) !important;
-  font-size: var(--fs-small) !important; letter-spacing: 0.01em; line-height: 1.6; }
-code { font-size: 0.86em !important; color: var(--si-text) !important; background: rgba(245,245,245,0.07) !important;
+h3 { font-weight: 600 !important; padding-top: 1.6rem !important; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--si-muted) !important;
+  font-size: var(--fs-small) !important; line-height: 1.55; }
+[data-testid="stWidgetLabel"] p { font-size: var(--fs-small) !important; font-weight: 500; }
+code { font-size: 0.85em !important; color: var(--si-ink) !important; background: #EEF1EF !important;
   border-radius: 4px; padding: 0.1em 0.35em !important; }
 
-.si-eyebrow { font-family: var(--si-sans); text-transform: uppercase; letter-spacing: 0.3em;
-  font-size: var(--fs-caps); font-weight: 500; line-height: 1.9; margin-bottom: 0.7rem; }
-.si-eyebrow .si-count { color: var(--si-sage); display: inline-flex; align-items: center; gap: 0.85rem; }
-.si-eyebrow .si-count svg { color: #E0605D; filter: drop-shadow(0 0 6px rgba(163,28,27,0.6)); }
-.si-eyebrow .si-name { color: var(--si-text); display: block; }
-h1.si-hero { font-family: var(--si-serif) !important; font-weight: 800 !important;
-  font-size: clamp(2.25rem, 3.6vw, var(--fs-hero)) !important; line-height: 1.04 !important;
-  letter-spacing: -0.012em; text-transform: uppercase; padding: 0 !important; margin: 0 !important; }
-h1.si-hero .si-accent { color: var(--si-crimson); text-shadow: 0 0 38px rgba(163,28,27,0.45); display: block; }
-h1.si-hero .si-rest { color: var(--si-text); display: block; }
-h1.si-hero .si-rest.si-long { font-size: var(--fs-h3); letter-spacing: 0.08em; line-height: 1.35; margin-top: 0.7rem;
-  font-weight: 600; }
+/* page headline: eyebrow (icon + step + page), serif title, muted subtitle, short crimson rule */
+.si-eyebrow { display: flex; align-items: center; gap: 0.6rem; font-size: var(--fs-label); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--si-muted); margin-bottom: 0.65rem; }
+.si-eyebrow svg { color: var(--si-crimson); }
+.si-eyebrow .si-count { color: var(--si-crimson); }
+h1.si-hero { font-family: var(--si-serif) !important; font-weight: 600 !important; color: var(--si-ink);
+  font-size: clamp(2.1rem, 3.1vw, var(--fs-hero)) !important; line-height: 1.12 !important;
+  letter-spacing: -0.015em; padding: 0 !important; margin: 0 !important; }
 h1.si-hero [data-testid="stHeaderActionElements"] { display: none; }
-.si-rule { width: 64px; height: 1px; background: rgba(245,245,245,0.38); margin: 1.5rem 0 1.4rem; }
+.stMarkdown p.si-sub, p.si-sub { font-size: 1.25rem !important; line-height: 1.5; color: var(--si-muted) !important;
+  margin: 0.5rem 0 0 !important; }
+.si-rule { width: 56px; height: 3px; border-radius: 2px; background: var(--si-crimson); margin: 1.25rem 0 1.5rem; }
 
-/* ---------- buttons: pill-shaped ghost buttons with an arrow ---------- */
-button[data-testid^="stBaseButton-secondary"], button[data-testid^="stBaseButton-primary"],
-[data-testid="stDownloadButton"] button, [data-testid="stFormSubmitButton"] button {
-  border-radius: 999px !important; background: transparent !important;
-  border: 1px solid rgba(245,245,245,0.26) !important; color: var(--si-text) !important;
-  padding: 0.62rem 1.35rem !important; transition: all 0.25s ease;
-}
-button[data-testid^="stBaseButton-secondary"] p, button[data-testid^="stBaseButton-primary"] p,
-[data-testid="stDownloadButton"] button p, [data-testid="stFormSubmitButton"] button p {
-  text-transform: uppercase; letter-spacing: var(--track-caps); font-size: var(--fs-caps) !important; font-weight: 500;
-}
-button[data-testid^="stBaseButton-secondary"]::after, button[data-testid^="stBaseButton-primary"]::after,
-[data-testid="stDownloadButton"] button::after, [data-testid="stFormSubmitButton"] button::after {
-  content: "\\2192"; margin-left: 0.9rem; font-size: var(--fs-base); transition: transform 0.25s ease;
-}
-button[data-testid^="stBaseButton-primary"], [data-testid="stFormSubmitButton"] button[kind^="primary"] {
-  border-color: var(--si-crimson) !important;
-  background: linear-gradient(180deg, rgba(163,28,27,0.20), rgba(163,28,27,0.06)) !important;
-}
-button[data-testid^="stBaseButton-secondary"]:hover, button[data-testid^="stBaseButton-primary"]:hover,
-[data-testid="stDownloadButton"] button:hover, [data-testid="stFormSubmitButton"] button:hover {
-  border-color: var(--si-crimson) !important; background: rgba(163,28,27,0.12) !important;
-  box-shadow: 0 0 0 1px rgba(163,28,27,0.35), 0 10px 34px -10px rgba(163,28,27,0.75);
-}
-button[data-testid^="stBaseButton"]:hover::after,
-[data-testid="stDownloadButton"] button:hover::after, [data-testid="stFormSubmitButton"] button:hover::after {
-  transform: translateX(4px);
-}
-button[data-testid^="stBaseButton"]:disabled { opacity: 0.38; box-shadow: none !important; }
-button[data-testid^="stBaseButton"]:focus-visible { outline: 1px solid #E67571; outline-offset: 3px; }
+/* ---------- buttons ---------- */
+button[data-testid^="stBaseButton"], [data-testid="stDownloadButton"] button, [data-testid="stFormSubmitButton"] button {
+  border-radius: 8px !important; padding: 0.55rem 1.1rem !important; min-height: 2.6rem; }
+button[data-testid^="stBaseButton"] p, [data-testid="stDownloadButton"] button p,
+[data-testid="stFormSubmitButton"] button p { font-size: var(--fs-small) !important; font-weight: 600; }
+button[data-testid^="stBaseButton-secondary"], [data-testid="stDownloadButton"] button {
+  background: #FFFFFF !important; border: 1px solid #C9D1CC !important; color: var(--si-ink) !important; }
+button[data-testid^="stBaseButton-secondary"]:hover, [data-testid="stDownloadButton"] button:hover {
+  border-color: var(--si-forest) !important; color: var(--si-forest) !important; background: #F4F8F6 !important; }
+button[data-testid^="stBaseButton"]:disabled { opacity: 0.45; }
 
 /* ---------- tabs ---------- */
-[data-testid="stTabs"] [role="tablist"] { gap: 2.4rem; }
-[data-testid="stTab"] { background: transparent !important; }
-[data-testid="stTab"] p { text-transform: uppercase; letter-spacing: var(--track-caps); font-size: var(--fs-caps) !important;
-  font-weight: 500; color: var(--si-sage) !important; transition: color 0.2s ease; }
-[data-testid="stTab"]:hover p, [data-testid="stTab"][aria-selected="true"] p { color: var(--si-text) !important; }
-[data-testid="stTabs"] .react-aria-SelectionIndicator { background: var(--si-crimson) !important;
-  box-shadow: 0 0 12px rgba(163,28,27,0.9); }
-/* older Streamlit versions */
-[data-baseweb="tab-highlight"] { background: var(--si-crimson) !important; }
+[data-testid="stTabs"] [role="tablist"] { gap: 1.75rem; border-bottom: 1px solid var(--si-border); }
+[data-testid="stTab"] { background: transparent !important; padding-bottom: 0.55rem; }
+[data-testid="stTab"] p { font-size: var(--fs-base) !important; font-weight: 600; color: var(--si-muted) !important; }
+[data-testid="stTab"]:hover p, [data-testid="stTab"][aria-selected="true"] p { color: var(--si-ink) !important; }
+[data-testid="stTabs"] .react-aria-SelectionIndicator { background: var(--si-forest) !important; height: 3px !important; }
+[data-baseweb="tab-highlight"] { background: var(--si-forest) !important; }
 
 /* ---------- cards: metrics, forms, expanders, alerts ---------- */
-[data-testid="stMetric"] {
-  background: linear-gradient(180deg, rgba(23,23,23,0.88), rgba(23,23,23,0.55));
-  border: 1px solid var(--si-hair); border-radius: 6px; padding: 1.05rem 1.2rem;
-}
-[data-testid="stMetricLabel"] p { text-transform: uppercase; letter-spacing: var(--track-caps); font-size: var(--fs-caps) !important;
-  color: var(--si-sage); font-weight: 500; }
+[data-testid="stMetric"] { background: #FFFFFF; border: 1px solid var(--si-border); border-radius: var(--si-radius);
+  padding: 1.05rem 1.25rem; box-shadow: var(--si-shadow); height: 100%; }
+[data-testid="stMetricLabel"] p { font-size: var(--fs-label) !important; font-weight: 600; color: var(--si-muted); }
 [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] *,
 [data-testid="stMetricValue"], [data-testid="stMetricValue"] * {  /* wrap long values instead of cutting them off */
   white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
-[data-testid="stMetricValue"] { font-weight: 600; font-size: var(--fs-h2) !important;
-  line-height: 1.15; }
-[data-testid="stForm"] { border: 1px solid var(--si-hair) !important; background: rgba(23,23,23,0.40); border-radius: 8px; }
-[data-testid="stExpander"] details { border: 1px solid var(--si-hair) !important; border-radius: 6px;
-  background: rgba(23,23,23,0.45); }
-[data-testid="stExpander"] summary p { font-size: var(--fs-base); letter-spacing: 0.02em; font-weight: 500; }
-[data-testid="stMetricDelta"] div { font-size: var(--fs-small) !important; }
+[data-testid="stMetricValue"] { font-weight: 700; font-size: 1.875rem !important; line-height: 1.2; color: var(--si-ink); }
+[data-testid="stMetricDelta"] div { font-size: var(--fs-label) !important; }
 [data-testid="stMetricDelta"], [data-testid="stMetricDelta"] * { white-space: normal !important;
   overflow: visible !important; text-overflow: clip !important; }
-[data-testid="stAlertContainer"] p { font-size: var(--fs-base); }
-[data-testid="stAlertContainer"] { border-radius: 6px; border: 1px solid var(--si-hair); }
-[data-testid="stAlertContentInfo"] { color: var(--si-text); }
-[data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {
-  background: linear-gradient(90deg, rgba(23,23,23,0.92), rgba(23,23,23,0.6)) !important;
-  border-left: 2px solid var(--si-sage); }
+[data-testid="stForm"] { border: 1px solid var(--si-border) !important; background: #FFFFFF;
+  border-radius: var(--si-radius); box-shadow: var(--si-shadow); padding: 1.25rem 1.4rem; }
+[data-testid="stExpander"] details { border: 1px solid var(--si-border) !important; border-radius: var(--si-radius);
+  background: #FFFFFF; }
+[data-testid="stExpander"] summary p { font-size: var(--fs-base); font-weight: 600; }
+[data-testid="stAlertContainer"] { border-radius: 10px; }
+[data-testid="stAlertContainer"] p { font-size: var(--fs-base); line-height: 1.6; }
 
 /* ---------- tables ---------- */
-[data-testid="stTable"] table { border-collapse: collapse; background: rgba(23,23,23,0.45); }
-[data-testid="stTable"] th { text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--fs-caps);
-  color: var(--si-sage) !important; font-weight: 500; background: var(--si-charcoal) !important;
-  border-color: var(--si-hair) !important; }
-[data-testid="stTable"] td { border-color: var(--si-hair) !important; font-size: var(--fs-small); line-height: 1.5; }
-[data-testid="stTable"] tbody th { color: var(--si-text) !important; text-transform: none; letter-spacing: 0.01em;
-  font-size: var(--fs-small); font-weight: 600; background: transparent !important; }
-[data-testid="stDataFrame"] { border: 1px solid var(--si-hair); border-radius: 6px; }
+[data-testid="stTable"] table { border-collapse: collapse; width: 100%; }
+[data-testid="stTable"] th { font-size: var(--fs-label); font-weight: 600; color: var(--si-muted) !important;
+  background: #F3F5F4 !important; border-color: var(--si-border) !important; text-align: left !important; }
+[data-testid="stTable"] td { border-color: var(--si-border) !important; font-size: var(--fs-small); line-height: 1.5;
+  vertical-align: top; }
+[data-testid="stTable"] tbody th { color: var(--si-ink) !important; font-size: var(--fs-small); font-weight: 600;
+  background: #FFFFFF !important; }
+[data-testid="stDataFrame"] { border: 1px solid var(--si-border); border-radius: 10px; }
 
 /* ---------- inputs ---------- */
-[data-baseweb="input"], [data-baseweb="select"] > div, [data-baseweb="textarea"] { border-radius: 6px !important; }
-[data-baseweb="input"]:focus-within, [data-baseweb="select"] > div:focus-within, [data-baseweb="textarea"]:focus-within {
-  border-color: var(--si-crimson) !important; box-shadow: 0 0 0 1px rgba(163,28,27,0.4);
-}
+[data-baseweb="input"], [data-baseweb="select"] > div, [data-baseweb="textarea"] { border-radius: 8px !important; }
+[data-baseweb="input"] input, [data-baseweb="textarea"] textarea, [data-baseweb="select"] div { font-size: var(--fs-base); }
+
+/* ---------- Transformation page building blocks ---------- */
+.si-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 0.5rem 0 1.25rem; }
+.si-card { background: #FFFFFF; border: 1px solid var(--si-border); border-radius: var(--si-radius);
+  padding: 1.1rem 1.25rem; box-shadow: var(--si-shadow); }
+.si-card h4 { font-family: var(--si-sans) !important; font-size: var(--fs-base) !important; font-weight: 700 !important;
+  margin: 0 0 0.35rem !important; padding: 0 !important; color: var(--si-ink); }
+.si-card p { font-size: var(--fs-small) !important; line-height: 1.55 !important; color: var(--si-muted) !important;
+  margin: 0 !important; }
+.si-card .si-tag { display: inline-block; font-size: 0.8125rem; font-weight: 600; padding: 0.15rem 0.55rem;
+  border-radius: 999px; background: var(--si-forest-soft); color: var(--si-forest); margin-bottom: 0.55rem; }
+.si-card.si-pain .si-tag { background: #FBEAEA; color: var(--si-crimson); }
+.si-card.si-key { border-color: var(--si-forest); box-shadow: 0 0 0 1px var(--si-forest) inset; }
+.si-layer { display: grid; grid-template-columns: 220px 1fr; gap: 1rem; align-items: start;
+  border-bottom: 1px solid var(--si-border); padding: 0.85rem 0; }
+.si-layer:last-child { border-bottom: none; }
+.si-layer b { font-size: var(--fs-base); }
+.si-layer span { font-size: var(--fs-small); color: var(--si-muted); line-height: 1.55; }
+.si-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--si-border);
+  border-radius: var(--si-radius); overflow: hidden; margin: 0.25rem 0 1rem; font-size: var(--fs-small); }
+.si-table th { background: #F3F5F4; color: var(--si-muted); font-weight: 600; font-size: var(--fs-label); text-align: left;
+  padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--si-border); vertical-align: bottom; }
+.si-table td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--si-border); vertical-align: top; line-height: 1.5;
+  color: var(--si-ink); }
+.si-table tr:last-child td { border-bottom: none; }
+.si-table td:first-child { font-weight: 600; }
+.si-table tr.si-hl td { background: #F1F7F4; }
+.si-map { width: 100%; max-width: 1180px; margin: 0.5rem 0 0.75rem; }
+.si-map svg { width: 100%; height: auto; display: block; }
+.si-legend { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: var(--fs-small); color: var(--si-muted);
+  margin: 0.25rem 0 1rem; }
+.si-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 0.45rem;
+  vertical-align: -2px; border: 1.5px solid; }
 </style>
 """
 
@@ -264,36 +247,184 @@ def inject() -> None:
     st.html(_nav_icon_css())
 
 
-def page_title(page: str, accent: str, rest: str = "") -> None:
-    """Editorial page headline: a wide-tracked eyebrow, a crimson accent line and an off-white line.
-
-    The words are the page's existing title, only styled differently.
-    """
+def page_title(page: str, title: str, subtitle: str = "") -> None:
+    """Page headline: an eyebrow (icon, step number, page name), a serif title and an optional subtitle."""
     number = PAGES.index(page) + 1 if page in PAGES else 0
     count = f"{number:02d} / {len(PAGES):02d}" if number else ""
+    sub = f'<p class="si-sub">{html.escape(subtitle)}</p>' if subtitle else ""
     st.markdown(
-        f'<div class="si-eyebrow"><span class="si-count">{icon_svg(page, 18)}{count}</span>'
-        f'<span class="si-name">{html.escape(page)}</span></div>'
-        f'<h1 class="si-hero"><span class="si-accent">{html.escape(accent)}</span>'
-        f'<span class="si-rest{" si-long" if len(rest) > 14 else ""}">{html.escape(rest)}</span></h1>'
-        f'<div class="si-rule"></div>',
+        f'<div class="si-eyebrow">{icon_svg(page, 18)}<span class="si-count">{count}</span>'
+        f'<span>·</span><span class="si-name">{html.escape(page)}</span></div>'
+        f'<h1 class="si-hero">{html.escape(title)}</h1>{sub}<div class="si-rule"></div>',
         unsafe_allow_html=True)
 
 
+def table(df, highlight=None, cell_style=None) -> None:
+    """A clean, wrapping HTML table (one header row, first column bold).
+
+    highlight: function(row) -> bool, rows to tint. cell_style: dict column -> function(value) -> CSS text.
+    """
+    head = "".join(f"<th>{html.escape(str(c))}</th>" for c in df.columns)
+    rows = []
+    for _, row in df.iterrows():
+        cells = []
+        for col in df.columns:
+            css = (cell_style or {}).get(col)
+            style = f' style="{css(row[col])}"' if css else ""
+            cells.append(f"<td{style}>{html.escape(str(row[col]))}</td>")
+        cls = ' class="si-hl"' if highlight and highlight(row) else ""
+        rows.append(f"<tr{cls}>{''.join(cells)}</tr>")
+    st.html(f'<table class="si-table"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
+
+
+def cards(items: list[dict], css_class: str = "") -> None:
+    """A responsive grid of small cards. Each item: title, text, optional tag and optional kind ('pain' or 'key')."""
+    parts = []
+    for it in items:
+        kind = f" si-{it['kind']}" if it.get("kind") else ""
+        tag = f'<span class="si-tag">{html.escape(it["tag"])}</span>' if it.get("tag") else ""
+        parts.append(f'<div class="si-card{kind}">{tag}<h4>{html.escape(it["title"])}</h4>'
+                     f'<p>{html.escape(it["text"])}</p></div>')
+    st.html(f'<div class="si-grid {css_class}">{"".join(parts)}</div>')
+
+
+# ---------------------------------------------------------------------------------------------
+# Process maps (vertical swimlanes), drawn as SVG so they stay sharp at any size
+# ---------------------------------------------------------------------------------------------
+_LANE_W, _HEAD_H, _ROW_H, _BOX_H, _PAD = 260, 62, 128, 94, 16
+_KIND_STYLE = {  # fill, border
+    "manual": ("#FFFFFF", "#9AA59F"),
+    "auto": (FOREST_SOFT, FOREST),
+    "human": ("#FFF7E6", "#B07400"),
+    "start": ("#F3F5F4", "#9AA59F"),
+}
+
+
+def _wrap(text: str, width: int) -> list[str]:
+    return textwrap.wrap(text, width=width, break_long_words=False) or [""]
+
+
+def process_map_svg(lanes: list[str], steps: list[dict], edges: list[tuple]) -> str:
+    """A vertical swimlane diagram.
+
+    lanes: column titles. steps: dicts with id, lane (index), row, title, detail, kind
+    ('manual', 'auto', 'human', 'start') and optional pain (a short code such as 'P1', drawn as a red badge).
+    edges: (from_id, to_id) or (from_id, to_id, label).
+    """
+    rows = max(s["row"] for s in steps) + 1
+    width = _LANE_W * len(lanes)
+    height = _HEAD_H + rows * _ROW_H + 8
+    by_id = {s["id"]: s for s in steps}
+    mid_ = "si-arrow-" + "-".join(s["id"] for s in steps[:2])  # unique per map: a hidden tab's marker would not draw
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" '
+           f'font-family="Inter, Segoe UI, sans-serif">',
+           f'<defs><marker id="{mid_}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+           f'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{MUTED}"/></marker></defs>']
+    for i, lane in enumerate(lanes):  # lane backgrounds and headers
+        x = i * _LANE_W
+        fill = "#FAFBFA" if i % 2 == 0 else "#FFFFFF"
+        out.append(f'<rect x="{x}" y="0" width="{_LANE_W}" height="{height}" fill="{fill}"/>')
+        out.append(f'<rect x="{x}" y="0" width="{_LANE_W}" height="{_HEAD_H - 10}" fill="#F0F3F1"/>')
+        head = _wrap(lane, 24)[:2]
+        for j, line in enumerate(head):
+            y = (_HEAD_H - 10) / 2 + (j - (len(head) - 1) / 2) * 19 + 6
+            out.append(f'<text x="{x + _LANE_W / 2}" y="{y}" text-anchor="middle" font-size="16" '
+                       f'font-weight="700" fill="{INK}">{html.escape(line)}</text>')
+        if i:
+            out.append(f'<line x1="{x}" y1="0" x2="{x}" y2="{height}" stroke="{BORDER}" stroke-width="1"/>')
+
+    def box_xy(s):
+        return s["lane"] * _LANE_W + _PAD, _HEAD_H + s["row"] * _ROW_H + 8
+
+    for edge in edges:  # connectors first, so boxes sit on top
+        a, b = by_id[edge[0]], by_id[edge[1]]
+        ax, ay = box_xy(a)
+        bx, by = box_xy(b)
+        w = _LANE_W - 2 * _PAD
+        if a["row"] == b["row"]:  # side by side: horizontal arrow
+            left_to_right = bx > ax
+            x1 = ax + w if left_to_right else ax
+            x2 = bx if left_to_right else bx + w
+            y = ay + _BOX_H / 2
+            path = f"M{x1} {y} L{x2} {y}"
+            lx, ly = (x1 + x2) / 2, y - 8
+        else:
+            x1, y1 = ax + w / 2, ay + _BOX_H
+            x2, y2 = bx + w / 2, by
+            mid = y1 + (y2 - y1) / 2
+            path = f"M{x1} {y1} L{x2} {y2}" if x1 == x2 else f"M{x1} {y1} L{x1} {mid} L{x2} {mid} L{x2} {y2}"
+        out.append(f'<path d="{path}" fill="none" stroke="{MUTED}" stroke-width="1.6" marker-end="url(#{mid_})"/>')
+        if len(edge) > 2 and edge[2]:
+            if a["row"] == b["row"]:  # above a horizontal arrow
+                anchor = "middle"
+            elif x1 == x2:  # left of a straight downward arrow
+                lx, ly, anchor = x1 - 8, mid + 5, "end"
+            else:  # above the elbow, next to the box it points to
+                lx, ly = (x2 - 10, mid - 7) if x2 > x1 else (x2 + 10, mid - 7)
+                anchor = "end" if x2 > x1 else "start"
+            out.append(f'<text x="{lx}" y="{ly}" text-anchor="{anchor}" font-size="14" font-weight="600" '
+                       f'fill="{MUTED}" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">'
+                       f'{html.escape(edge[2])}</text>')
+
+    for s in steps:
+        x, y = box_xy(s)
+        w = _LANE_W - 2 * _PAD
+        fill, stroke = _KIND_STYLE.get(s.get("kind", "manual"), _KIND_STYLE["manual"])
+        dash = ' stroke-dasharray="5 4"' if s.get("kind") == "start" else ""
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{_BOX_H}" rx="10" fill="{fill}" stroke="{stroke}" '
+                   f'stroke-width="1.5"{dash}/>')
+        lines = [(t, True) for t in _wrap(s["title"], 23)[:2]] + [(t, False) for t in _wrap(s.get("detail", ""), 28)]
+        lines = [ln for ln in lines if ln[0]][:4]
+        top = y + _BOX_H / 2 - (len(lines) - 1) * 9.75 + 5.5
+        for k, (text, bold) in enumerate(lines):
+            out.append(f'<text x="{x + 12}" y="{top + k * 19.5}" font-size="{16.5 if bold else 14.5}" '
+                       f'font-weight="{700 if bold else 400}" fill="{INK if bold else MUTED}">{html.escape(text)}</text>')
+        if s.get("pain"):  # red circle: a pain point of the AS-IS process
+            cx, cy = x + w - 4, y + 4
+            out.append(f'<circle cx="{cx}" cy="{cy}" r="14" fill="{CRIMSON}"/>'
+                       f'<text x="{cx}" y="{cy + 4.5}" text-anchor="middle" font-size="13" font-weight="700" '
+                       f'fill="#FFFFFF">{html.escape(s["pain"])}</text>')
+        if s.get("fix"):  # green pill: the pain points this TO-BE step removes
+            label = s["fix"]
+            pw = 16 + 8.4 * len(label)
+            px, py = x + w - pw + 8, y - 11
+            out.append(f'<rect x="{px}" y="{py}" width="{pw}" height="22" rx="11" fill="{FOREST}"/>'
+                       f'<text x="{px + pw / 2}" y="{py + 15.5}" text-anchor="middle" font-size="13" '
+                       f'font-weight="700" fill="#FFFFFF">{html.escape(label)}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def process_map(lanes: list[str], steps: list[dict], edges: list[tuple], max_width: int = 1100) -> None:
+    """Show a swimlane process map with a legend for the kinds of step it uses."""
+    # st.markdown keeps inline SVG (st.html's sanitiser removes it), and the SVG text then uses the page fonts.
+    st.markdown(f'<div class="si-map" style="max-width:{max_width}px">{process_map_svg(lanes, steps, edges)}</div>',
+                unsafe_allow_html=True)
+    kinds = {s.get("kind", "manual") for s in steps}
+    items = [('<i style="background:#FFFFFF;border-color:#9AA59F"></i>Manual step', "manual" in kinds),
+             (f'<i style="background:{FOREST_SOFT};border-color:{FOREST}"></i>Automated by SmartInbox', "auto" in kinds),
+             ('<i style="background:#FFF7E6;border-color:#B07400"></i>Human decision', "human" in kinds),
+             (f'<i style="background:{CRIMSON};border-color:{CRIMSON};border-radius:50%"></i>Pain point',
+              any(s.get("pain") for s in steps)),
+             (f'<i style="background:{FOREST};border-color:{FOREST};border-radius:7px;width:24px"></i>'
+              'Pain points this step removes', any(s.get("fix") for s in steps))]
+    st.html('<div class="si-legend">' + "".join(f"<span>{h}</span>" for h, show in items if show) + "</div>")
+
+
 def style_figure(fig, height: int | None = None):
-    """Dark, minimal Plotly styling to match the theme (transparent, hairline grid, theme fonts)."""
+    """Light, minimal Plotly styling to match the theme (white background, hairline grid, theme fonts)."""
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Plus Jakarta Sans, Inter, sans-serif", color=SAGE, size=12),
-        title_font=dict(family="Playfair Display, Georgia, serif", color=OFF_WHITE, size=17),
+        font=dict(family="Inter, Segoe UI, sans-serif", color=MUTED, size=14),
+        title_font=dict(family="Source Serif 4, Georgia, serif", color=INK, size=19),
         title_x=0, title_xanchor="left",
-        legend=dict(font=dict(color=OFF_WHITE, size=12), bgcolor="rgba(0,0,0,0)"),
-        hoverlabel=dict(bgcolor=CHARCOAL, bordercolor="#333333", font=dict(color=OFF_WHITE)),
+        legend=dict(font=dict(color=INK, size=14), bgcolor="rgba(0,0,0,0)"),
+        hoverlabel=dict(bgcolor="#FFFFFF", bordercolor=BORDER, font=dict(color=INK, size=14)),
     )
-    fig.update_xaxes(automargin=True, gridcolor="rgba(245,245,245,0.07)", linecolor="rgba(245,245,245,0.18)",
-                     zerolinecolor="rgba(245,245,245,0.12)", tickfont=dict(color=SAGE))
-    fig.update_yaxes(automargin=True, gridcolor="rgba(245,245,245,0.07)", linecolor="rgba(245,245,245,0.18)",
-                     zerolinecolor="rgba(245,245,245,0.12)", tickfont=dict(color=OFF_WHITE))
+    fig.update_xaxes(automargin=True, gridcolor="#EDF0EE", linecolor="#C9D1CC", zerolinecolor="#DDE2DF",
+                     tickfont=dict(color=MUTED, size=13), title_font=dict(size=14, color=MUTED))
+    fig.update_yaxes(automargin=True, gridcolor="#EDF0EE", linecolor="#C9D1CC", zerolinecolor="#DDE2DF",
+                     tickfont=dict(color=INK, size=13), title_font=dict(size=14, color=MUTED))
     if height:
         fig.update_layout(height=height)
     return fig

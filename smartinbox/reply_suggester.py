@@ -1,4 +1,4 @@
-"""Suggested replies (always a DRAFT for a person to edit – never sent).
+"""Suggested replies (always a DRAFT for a person to edit, never sent).
 
 The suggestion is built from simple templates chosen by the email's action
 and category. It works offline, costs nothing and is predictable.

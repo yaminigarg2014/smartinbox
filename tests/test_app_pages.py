@@ -8,7 +8,7 @@ from streamlit.testing.v1 import AppTest
 from smartinbox import database
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["app.py", "views/model_demo.py", "views/inbox.py", "views/review_queue.py", "views/timeline.py",
+PAGES = ["app.py", "views/transformation.py", "views/model_demo.py", "views/inbox.py", "views/review_queue.py", "views/timeline.py",
          "views/kpis.py",
          "views/gmail_calendar.py"]
 

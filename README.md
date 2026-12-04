@@ -22,7 +22,12 @@ that needs an answer (you check it; nothing is ever sent). On your own laptop it
 > **No real email is needed.** The app ships with 600 fictional (synthetic) emails.
 > Gmail is optional and only ever used with a **separate test account**.
 
-![Model Demo page](docs/screenshots/model_demo.png)
+The app opens on the **Transformation** page: the business thinking behind the build (landscape,
+stakeholders, AS-IS process map and pain points, alternatives beyond automation, TO-BE blueprint,
+technology choices, value and roadmap). How each point of the project brief is covered, and what
+is still open, is in [docs/brief_compliance.md](docs/brief_compliance.md).
+
+![Transformation page](docs/screenshots/transformation.png)
 
 ---
 
@@ -45,9 +50,9 @@ that needs an answer (you check it; nothing is ever sent). On your own laptop it
 
 ## 1. Run it on Windows 11 (step by step)
 
-You do this once. It takes about 10–15 minutes, most of it waiting for downloads.
+You do this once. It takes about 10 to 15 minutes, most of it waiting for downloads.
 
-### Step 1 – Install Python (skip if you already have Python 3.12, 3.13, 3.14 or 3.15)
+### Step 1: Install Python (skip if you already have Python 3.12, 3.13, 3.14 or 3.15)
 1. Go to <https://www.python.org/downloads/windows/>, find the newest **Python 3.13.x** release
    and click **Windows installer (64-bit)**. (3.13 and 3.12 are the versions SmartInbox was
    tested on most; 3.14 and 3.15 also install.)
@@ -57,7 +62,7 @@ You do this once. It takes about 10–15 minutes, most of it waiting for downloa
 Already have several Pythons? That's fine. `setup_windows.bat` picks 3.13 or 3.12 if
 they are installed, otherwise the newest one.
 
-### Step 2 – Download SmartInbox
+### Step 2: Download SmartInbox
 1. On this project's GitHub page click the green **Code** button, then **Download ZIP**.
 2. Open your **Downloads** folder, right-click the ZIP, then **Extract All…**, then **Extract**.
 3. Move the extracted folder somewhere simple, for example `Documents\smartinbox`.
@@ -65,15 +70,15 @@ they are installed, otherwise the newest one.
 
 (If you know Git, `git clone` works too.)
 
-### Step 3 – Set it up
+### Step 3: Set it up
 1. Open the SmartInbox folder. You should see `app.py`, `setup_windows.bat`, `run_app.bat` …
 2. **Double-click `setup_windows.bat`.**
    - If Windows shows *"Windows protected your PC"*, click **More info**, then **Run anyway**.
      This warning appears for any downloaded script. You can open the `.bat` file in Notepad to see
      that it only creates a `.venv` folder and installs the packages in `requirements.txt`.
-3. Wait until the black window says **SUCCESS - setup is complete** (2–5 minutes), then press any key.
+3. Wait until the black window says **SUCCESS - setup is complete** (2 to 5 minutes), then press any key.
 
-### Step 4 – Start the app
+### Step 4: Start the app
 1. **Double-click `run_app.bat`.** A black window opens. **Keep it open**, because it *is* the app.
 2. Your browser opens <http://localhost:8501> after a few seconds. If it doesn't, type that address yourself.
 3. The very first start takes up to about 30 seconds while the model trains.
@@ -89,18 +94,23 @@ Use the menu on the left.
 
 | Page | What it shows |
 |---|---|
-| **Model Demo** | *Try an email*: pick an example (or write your own) and see the category, priority, action, deadline, confidence and the reasons behind each, plus a reply draft (template, or AI). *Model check*: measured accuracy on held-out synthetic emails, compared with simpler baselines, the confusion matrix, and a **typo stress test** (accuracy when 5–20% of words have typos). |
+| **Transformation** | The business case in seven tabs: *Landscape* (the firm, its email processes, dependencies, challenges), *Stakeholders* (influence and interest map, needs, engagement plan), *AS-IS* (swimlane process map with pain points P1 to P6, root causes and the KPI that tracks each), *Alternatives* (seven options, including no change and pure process redesign, scored on weighted criteria), *TO-BE* (swimlane map showing which step removes which pain point, solution framework, integration scope), *Technology* (selection matrix and principles), *Value & roadmap* (benefits, costs, risks, phased plan). |
+| **Model Demo** | *Try an email*: pick an example (or write your own) and see the category, priority, action, deadline, confidence and the reasons behind each, plus a reply draft (template, or AI). *Model check*: measured accuracy on held-out synthetic emails, compared with simpler baselines, the confusion matrix, and a **typo stress test** (accuracy when 5 to 20% of words have typos). |
 | **Inbox** | All analysed emails with filters (category, priority, action, deadline, needs review). Select a row for details, a **suggested reply draft** (template, or **Draft with AI**), and *Mark done*. Download as CSV. |
 | **Review Queue** | Emails where the model was unsure. Confirm or correct them. Every decision is logged. *Learn from the reviews*: retrain the model with the reviewed emails, see **before/after accuracy** measured on emails it did not learn from, then decide whether to use it. A clearly labelled simulation shows what reviewing the whole queue would achieve. |
 | **Timeline** | Reply-by deadlines: Overdue · Due today · Upcoming · Done, as a chart and a tick-off list. |
-| **KPIs & Insights** | *Business KPIs*: each KPI with its **proposed target**, the **measured** result on the test and challenge sets, and a status – estimates and unmeasured KPIs are labelled as such. *Automation vs human review*: a slider shows, with measured numbers, how many emails SmartInbox handles alone and how many mistakes go unchecked at each confidence level. *Inbox insights*: workload charts. *Time saved*: an estimate you can adjust with sliders (clearly marked as an estimate, not a measurement). |
+| **KPIs & Insights** | *Business KPIs*: each KPI with its **proposed target**, the **measured** result on the test and challenge sets, and a status; estimates and unmeasured KPIs are labelled as such. *Automation vs human review*: a slider shows, with measured numbers, how many emails SmartInbox handles alone and how many mistakes go unchecked at each confidence level. *Inbox insights*: workload charts. *Time saved*: an estimate you can adjust with sliders (clearly marked as an estimate, not a measurement). |
 | **Gmail & Calendar** | Only on your own laptop, with a Gmail **test** account: read, analyse, label and schedule. See section 3. |
 
 The synthetic inbox uses a **simulated "now"** (4 December 2026, 10:00) so the deadlines
 always look the same. You can change it in the sidebar.
 
-| Inbox | Timeline |
+| AS-IS process map | TO-BE process map |
 |---|---|
+| ![AS-IS process map](docs/screenshots/as_is_map.png) | ![TO-BE process map](docs/screenshots/to_be_map.png) |
+| **Alternatives** | **Model Demo** |
+| ![Alternatives](docs/screenshots/alternatives.png) | ![Model Demo](docs/screenshots/model_demo.png) |
+| **Inbox** | **Timeline** |
 | ![Inbox](docs/screenshots/inbox.png) | ![Timeline](docs/screenshots/timeline.png) |
 | **Review Queue** | **Model check** |
 | ![Review Queue](docs/screenshots/review_queue.png) | ![Model check](docs/screenshots/model_check.png) |
@@ -111,12 +121,12 @@ always look the same. You can change it in the sidebar.
 | **AI reply draft** | |
 | ![AI reply draft](docs/screenshots/ai_draft.png) | |
 
-**Look and feel.** The app uses an editorial dark theme: forest green `#06110C` background,
-charcoal `#171717` cards and menu, crimson `#A31C1B` accents, Playfair Display headlines and
-Plus Jakarta Sans text on one consistent type scale. Colours and fonts are in
-`.streamlit/config.toml`; the extra styling is in `smartinbox/theme.py`. Chart colours were
-checked for contrast and colour-blind readability. Page icons are SmartInbox's own
-line icons (drawn in `smartinbox/theme.py`), not emojis.
+**Look and feel.** A professional light theme: white pages, a soft grey menu, deep forest green
+`#145C47` for actions and highlights, Source Serif 4 headlines and Inter text. The base text size
+is 17 px, with one consistent type scale and a 1240 px content width so pages line up. Colours and
+fonts are in `.streamlit/config.toml`; the extra styling is in `smartinbox/theme.py`. Chart colours
+were checked for contrast on white and for colour-blind readability. Page icons are SmartInbox's
+own line icons (drawn in `smartinbox/theme.py`), not emojis.
 
 ---
 
@@ -155,9 +165,9 @@ pop-up reminder, have **no guests**, and send no invitations. Running it again u
 
 > **Status:** the Gmail and Calendar code is tested automatically against fake Google services
 > and Google's official API definitions. It has also been **run on a real test account** (4 Dec 2026,
-> as reported by the project owner): live-checklist steps 1–6, 9–13, 15 and 17 passed (connect,
+> as reported by the project owner): live-checklist steps 1 to 6, 9 to 13, 15 and 17 passed (connect,
 > import test emails, fetch & analyse, label preview, apply labels, add calendar reminders).
-> Steps 7, 8, 14, 16 and 18–20 (wrong-account refusal, no duplicates on re-run, Done after a reply,
+> Steps 7, 8, 14, 16 and 18 to 20 (wrong-account refusal, no duplicates on re-run, Done after a reply,
 > token deletion) have not been run live yet; they are covered by the automated tests only.
 
 ---
@@ -180,11 +190,11 @@ The online demo uses **synthetic emails only**. Gmail and Calendar are switched 
      ```toml
      SMARTINBOX_DEMO_MODE = "true"
      ```
-   - *Optional – AI drafts online:* add a second line `OPENROUTER_API_KEY = "your key"`. The key stays in
+   - *Optional, AI drafts online:* add a second line `OPENROUTER_API_KEY = "your key"`. The key stays in
      Streamlit's private Secrets box, never in the code. **But** anyone who opens the public demo can
      then use up your free OpenRouter quota, so only do this for the presentation and remove it afterwards
      (**Manage app → ⋮ → Settings → Secrets**).
-6. Click **Deploy**. The first build takes about 3–5 minutes. Afterwards the app has a public link
+6. Click **Deploy**. The first build takes about 3 to 5 minutes. Afterwards the app has a public link
    you can share, for example `https://smartinbox-demo.streamlit.app`.
 
 Good to know: free apps "go to sleep" after some days without visitors. Click **Yes, get this
@@ -236,7 +246,7 @@ assumptions, not measured facts.
 
 ## 6. Running the tests
 
-Double-click **`run_tests.bat`**. The last line should say **`176 passed`**.
+Double-click **`run_tests.bat`**. The last line should say **`187 passed`**.
 
 The tests cover the data generator, rules, priority scoring, deadline detection, the model,
 the database, every app page (run headlessly), the KPI calculations, the theme, the AI reply
@@ -324,8 +334,12 @@ The classification itself is classical, explainable machine learning plus rules,
 language model. That keeps the core free, offline, repeatable and measurable; the language model
 is used only where it adds most value (writing), and the app works fully without it.
 
-More detail: [docs/labelling_rubric.md](docs/labelling_rubric.md) (what "correct" means) and
-[docs/business_notes.md](docs/business_notes.md) (problem, AS-IS/TO-BE, alternatives, risks, costs).
+More detail:
+- [docs/brief_compliance.md](docs/brief_compliance.md): each point of the project brief, where it is answered, and what is still open.
+- [docs/decision_record.md](docs/decision_record.md): the key decisions, the options behind each, how Gen-AI was used, and viva questions.
+- [docs/stakeholder_engagement.md](docs/stakeholder_engagement.md): interview guide, survey and shadowing sheet to validate the pain points.
+- [docs/business_notes.md](docs/business_notes.md): problem, AS-IS/TO-BE, alternatives, risks, costs.
+- [docs/labelling_rubric.md](docs/labelling_rubric.md): what "correct" means for each label.
 
 ---
 
@@ -393,7 +407,7 @@ To disconnect Google completely: delete `token.json` and remove SmartInbox at
 
 ```
 app.py                     Starts the app, the page menu and the theme
-views/                     The six pages (model_demo, inbox, review_queue, timeline, kpis, gmail_calendar)
+views/                     The seven pages (transformation, model_demo, inbox, review_queue, timeline, kpis, gmail_calendar)
 .streamlit/config.toml     Theme colours and fonts
 assets/                    SmartInbox icon (browser tab)
 smartinbox/
@@ -411,7 +425,8 @@ smartinbox/
   ai_reply.py              Optional AI reply drafts (OpenRouter), with template fallback
   kpis.py                  KPI targets, measured results and the time-saved estimate
   learning.py              Automation trade-off, retraining from reviews, typo stress test
-  theme.py                 Editorial dark styling, custom page icons, page headlines, chart styling
+  business_case.py         Content of the Transformation page (pain points, alternatives, TO-BE, roadmap)
+  theme.py                 Light styling, page icons and headlines, process maps, tables, chart styling
   email_source.py          Reads emails from the CSV or from Gmail
   services.py, ui.py       Glue between the pages and the logic
   gmail_auth.py            One-time Google sign-in (connect_gmail.bat)
@@ -422,7 +437,8 @@ smartinbox/
 data/                      synthetic_emails.csv, challenge_set.csv (+ smartinbox.db, created locally)
 scripts/                   make_challenge_set.py
 tests/                     Automated tests (pytest)
-docs/                      Google setup guide, live checklist, rubric, business notes, results, screenshots
+docs/                      Brief compliance, decision record, stakeholder kit, Google setup guide,
+                           live checklist, rubric, business notes, results, screenshots
 *.bat                      Windows double-click helpers
 requirements.txt           Exact package versions
 .env.example               Template for your private .env settings

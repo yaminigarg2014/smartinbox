@@ -14,28 +14,27 @@ conn = ui.get_conn()
 inbox = services.with_buckets(database.load_inbox(conn, source), now)
 results = ui.get_evaluation()
 
-theme.page_title("KPIs & Insights", "KPIs", "& Insights")
+theme.page_title("KPIs & Insights", "KPIs & Insights", "Targets, measured results and estimates, kept apart")
 st.markdown("How SmartInbox changes the email process, in numbers. Every figure is labelled as a "
-            "**proposed target**, a **measured result** or an **estimate** – never mixed up.")
+            "**proposed target**, a **measured result** or an **estimate**, never mixed up.")
 
 
 def status_colour(status: str) -> str:
     """Text colour for a KPI status (the symbol and words carry the meaning too, not colour alone)."""
-    marks = {"✓": "#4FC1AC", "△": "#E0B060", "✕": "#E67571"}
-    return f"color: {marks.get(str(status)[:1], theme.SAGE)}"
+    return f"color: {theme.STATUS_COLORS.get(str(status)[:1], theme.MUTED)}; font-weight: 600"
 
 
 def bar(counts: pd.Series, title: str):
     """Horizontal bar chart with value labels (single series, so no legend)."""
     counts = counts.sort_values()
-    fig = go.Figure(go.Bar(x=counts.values, y=counts.index, orientation="h", marker_color=theme.CHART_CRIMSON, marker_cornerradius=4,
+    fig = go.Figure(go.Bar(x=counts.values, y=counts.index, orientation="h", marker_color=theme.CHART_PRIMARY, marker_cornerradius=4,
                            text=counts.values, textposition="outside", cliponaxis=False,
                            hovertemplate="%{y}: %{x} emails<extra></extra>"))
-    fig.update_layout(title=dict(text=title), height=60 + 38 * len(counts),
+    fig.update_layout(title=dict(text=title), height=70 + 40 * len(counts),
                       margin=dict(l=10, r=40, t=40, b=10), bargap=0.35,
                       xaxis=dict(showgrid=True, zeroline=False, title=None),
                       yaxis=dict(title=None))
-    fig.update_traces(textfont=dict(color=theme.OFF_WHITE))
+    fig.update_traces(textfont=dict(color=theme.INK, size=13))
     return theme.style_figure(fig)
 
 
@@ -91,15 +90,15 @@ with tab_auto:
               f"at {a.emails_per_day} emails/day", delta_color="off")
 
     fig = go.Figure()
-    for col, name, colour in [("automation_rate", "Handled automatically", theme.CHART_CRIMSON),
-                              ("auto_accuracy", "Correct when automatic", theme.TIMELINE_COLORS["Upcoming"])]:
+    for col, name, colour in [("automation_rate", "Handled automatically", theme.CHART_PRIMARY),
+                              ("auto_accuracy", "Correct when automatic", theme.CHART_SECOND)]:
         fig.add_trace(go.Scatter(x=curve["threshold"], y=curve[col], name=name, mode="lines+markers",
                                  line=dict(color=colour, width=2), marker=dict(size=8, color=colour),
                                  hovertemplate=f"{name}: %{{y:.0%}} at %{{x:.2f}}<extra></extra>"))
-    fig.add_vline(x=config.CATEGORY_CONFIDENCE_THRESHOLD, line_dash="dash", line_color=theme.SAGE, line_width=1)
+    fig.add_vline(x=config.CATEGORY_CONFIDENCE_THRESHOLD, line_dash="dash", line_color=theme.MUTED, line_width=1)
     fig.add_annotation(x=config.CATEGORY_CONFIDENCE_THRESHOLD, y=1.08, yref="paper", showarrow=False,
-                       text="APP SETTING", font=dict(color=theme.SAGE, size=11))
-    fig.add_vline(x=float(row["threshold"]), line_color=theme.OFF_WHITE, line_width=1)
+                       text="App setting", font=dict(color=theme.MUTED, size=13))
+    fig.add_vline(x=float(row["threshold"]), line_color=theme.INK, line_width=1)
     fig.update_layout(height=380, margin=dict(l=10, r=10, t=40, b=10), hovermode="x unified",
                       legend=dict(orientation="h", y=-0.22, x=0),
                       xaxis=dict(title="Confidence needed to act automatically", tickformat=".2f"),
@@ -128,11 +127,11 @@ with tab_kpi:
     st.table(table[order].set_index("KPI").style.map(status_colour, subset=["Status"]))
     met = table["Status"].str.startswith("✓").sum()
     st.markdown(f"**{met} of {len(table)} KPIs meet their proposed target** on the measurements we have. "
-                "The rest are partly met, estimates, or not yet measured – which is itself useful: it "
+                "The rest are partly met, estimates, or not yet measured, which is itself useful: it "
                 "shows exactly what a real pilot would still need to prove.")
     with st.expander("How would a real pilot measure the missing KPIs?"):
         st.markdown(
-            "- **Time saved:** time 5–10 people triaging a morning's email for one week without SmartInbox "
+            "- **Time saved:** time 5 to 10 people triaging a morning's email for one week without SmartInbox "
             "and one week with it.\n"
             "- **User satisfaction:** a short survey after the pilot (e.g. the 10-question System Usability "
             "Scale, target ≥ 68), plus 'Would you keep using it?'.\n"

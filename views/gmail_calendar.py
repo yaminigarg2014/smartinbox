@@ -14,7 +14,7 @@ from smartinbox.gmail_auth import CALENDAR_SCOPE, GoogleSetupError
 ui.ensure_synthetic_data()
 conn = ui.get_conn()
 
-theme.page_title("Gmail & Calendar", "Gmail & Calendar", "(test account only)")
+theme.page_title("Gmail & Calendar", "Gmail & Calendar", "Connect a separate test account (runs on your laptop only)")
 st.markdown(
     "**Safety rules:** SmartInbox only ever *adds or removes its own `SmartInbox/…` labels* and "
     "*creates or updates its own `[SmartInbox]` calendar events*. It never sends, deletes, archives "
@@ -24,14 +24,14 @@ st.markdown(
 status = services.google_status()
 if status.running_in_cloud:
     st.info("This is the online demo, which uses synthetic data only. Gmail and Google Calendar work "
-            "only when you run SmartInbox on your own laptop with a separate test account – see the "
+            "only when you run SmartInbox on your own laptop with a separate test account. See the "
             "README on GitHub.")
     st.stop()
 
 # ---------------- setup checklist ----------------
 checks = [
     (status.has_credentials_file, "`credentials.json` from Google Cloud is in the SmartInbox folder",
-     "Follow docs/GOOGLE_SETUP.md, steps 1–6."),
+     "Follow docs/GOOGLE_SETUP.md, steps 1 to 6."),
     (bool(status.test_account), f"Test account set in `.env`: **{status.test_account or 'not set'}**",
      "Open `.env` in Notepad and set SMARTINBOX_TEST_ACCOUNT=your.test.account@gmail.com"),
     (status.has_token, "Signed in once with `connect_gmail.bat` (`token.json` exists)",

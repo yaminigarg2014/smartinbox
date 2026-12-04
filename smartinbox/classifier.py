@@ -64,8 +64,8 @@ def make_text_model() -> Pipeline:
     """TF-IDF features + Logistic Regression. Small, fast, free and explainable.
 
     Two kinds of features are combined:
-      * words and word pairs ("invoice", "pick a" ...) – easy to explain
-      * character fragments ("invoi", "sched") – cope better with typos and
+      * words and word pairs ("invoice", "pick a" ...) - easy to explain
+      * character fragments ("invoi", "sched") - cope better with typos and
         word variants. In training-data cross-validation this raised category
         accuracy from 68% to 74% (see docs/model_results.md).
     """

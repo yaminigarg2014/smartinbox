@@ -1,4 +1,4 @@
-# Labelling rubric – what the "correct" answer means
+# Labelling rubric: what the "correct" answer means
 
 The synthetic emails and the 42 challenge emails were labelled with these rules.
 The model's accuracy is measured against these labels, so they define what

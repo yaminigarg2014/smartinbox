@@ -34,7 +34,7 @@ TARGETS = {
 }
 
 # Live Gmail/Calendar checklist (docs/LIVE_TEST_CHECKLIST.md) as REPORTED by the project owner.
-LIVE_TEST = {"date": "4 Dec 2026", "passed": "1–6, 9–13, 15, 17", "not_run": "7, 8, 14, 16, 18–20"}
+LIVE_TEST = {"date": "4 Dec 2026", "passed": "1 to 6, 9 to 13, 15, 17", "not_run": "7, 8, 14, 16, 18 to 20"}
 
 
 def pending_visibility(inbox: pd.DataFrame) -> tuple[float, int]:
@@ -78,7 +78,7 @@ def _status(values: list[float], target: float) -> str:
 
 
 def _pct(x: float) -> str:
-    return "–" if x != x else f"{x:.1%}"
+    return "n/a" if x != x else f"{x:.1%}"
 
 
 def kpi_table(results: dict, inbox: pd.DataFrame, saving_share: float) -> pd.DataFrame:
@@ -114,11 +114,11 @@ def kpi_table(results: dict, inbox: pd.DataFrame, saving_share: float) -> pd.Dat
                  "Proposed target": f"≥ {TARGETS['time_saved']:.0%}",
                  "Measured: test set": f"ESTIMATE {_pct(saving_share)}",
                  "Measured: challenge set": "from assumptions below",
-                 "Status": "◇ Estimate only – not measured"})
+                 "Status": "◇ Estimate only, not measured"})
     rows.append({"KPI": "User satisfaction", "Why it matters": "People actually adopt the new process",
                  "Proposed target": f"≥ {TARGETS['satisfaction']:.1f} / 5",
-                 "Measured: test set": "–", "Measured: challenge set": "–",
-                 "Status": "○ Not measured – needs a user study"})
+                 "Measured: test set": "n/a", "Measured: challenge set": "n/a",
+                 "Status": "○ Not measured, needs a user study"})
     rows.append({"KPI": "Gmail & Calendar work on a real account",
                  "Why it matters": "The automation works outside the demo",
                  "Proposed target": "All 20 live checklist steps",

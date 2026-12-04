@@ -164,10 +164,10 @@ def call_openrouter(messages: list[dict], key: str, model: str, url: str | None 
 def explain_error(exc: Exception) -> str:
     """A short, beginner-friendly reason for the fallback."""
     if isinstance(exc, urllib.error.HTTPError):
-        return {401: "the OpenRouter key was rejected – check OPENROUTER_API_KEY in .env",
+        return {401: "the OpenRouter key was rejected; check OPENROUTER_API_KEY in .env",
                 402: "the OpenRouter account has no credit for this model",
-                404: "that model name was not found – check SMARTINBOX_AI_MODEL in .env",
-                429: "the free model is busy or the daily free limit is reached – try again later",
+                404: "that model name was not found; check SMARTINBOX_AI_MODEL in .env",
+                429: "the free model is busy or the daily free limit is reached; try again later",
                 }.get(exc.code, f"OpenRouter answered with error {exc.code}")
     if isinstance(exc, (urllib.error.URLError, TimeoutError, OSError)):
         return "OpenRouter could not be reached (no internet, or it took too long)"

@@ -1,4 +1,4 @@
-"""Turn SmartInbox decisions into Gmail labels – preview first, then apply.
+"""Turn SmartInbox decisions into Gmail labels: preview first, then apply.
 
 Labels created (all under one parent so they are easy to find or delete):
     SmartInbox/Category/<Work|Finance|...>

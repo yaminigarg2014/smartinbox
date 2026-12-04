@@ -10,7 +10,7 @@ from smartinbox.classifier import train_default_model
 
 # Priority shown as a three-dot level marker (plain text, not emoji), so it never relies on colour alone.
 PRIORITY_ICON = {"High": "●●●", "Medium": "●●○", "Low": "●○○"}
-PRIORITY_TEXT_COLOUR = {"High": "#E67571", "Medium": "#E0B060", "Low": "#A0A8A4"}
+PRIORITY_TEXT_COLOUR = {"High": "#B42318", "Medium": "#9A5B00", "Low": "#56615B"}  # 4.5:1+ on white
 
 
 @st.cache_resource(show_spinner="Training the model on the synthetic training emails...")
@@ -44,7 +44,7 @@ def get_typo_test():
 def percent_table(df: pd.DataFrame, skip: tuple[str, ...] = ()):
     """Show every numeric column as a percentage (one decimal)."""
     cols = [c for c in df.columns if c not in skip and pd.api.types.is_float_dtype(df[c])]
-    return df.style.format({c: "{:.1%}" for c in cols}, na_rep="–")
+    return df.style.format({c: "{:.1%}" for c in cols}, na_rep="n/a")
 
 
 def get_conn():
@@ -100,10 +100,10 @@ def label_chip(priority: str) -> str:
 
 
 def colour_priorities(table: pd.DataFrame, column: str = "Priority"):
-    """Pandas Styler that tints the priority column (High crimson, Medium amber, Low sage)."""
+    """Pandas Styler that tints the priority column (High red, Medium amber, Low grey)."""
     def tint(value):
         level = str(value).split()[-1] if value else ""
-        return f"color: {PRIORITY_TEXT_COLOUR[level]}" if level in PRIORITY_TEXT_COLOUR else ""
+        return f"color: {PRIORITY_TEXT_COLOUR[level]}; font-weight: 600" if level in PRIORITY_TEXT_COLOUR else ""
     return table.style.map(tint, subset=[column])
 
 
@@ -121,7 +121,7 @@ def reply_box(email: dict, now, key: str) -> None:
         with st.expander("Template draft (no AI)"):
             st.text(suggest_reply(email, now=now))
     else:
-        st.text_area("Suggested reply (template draft – edit before sending from your own email program)",
+        st.text_area("Suggested reply (template draft: edit before sending from your own email program)",
                      suggest_reply(email, now=now), height=200, key=f"template_{key}")
 
     if email.get("action") in ("Information only", "No action"):

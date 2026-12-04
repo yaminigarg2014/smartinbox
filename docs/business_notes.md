@@ -1,4 +1,4 @@
-# SmartInbox – business notes (digital transformation view)
+# SmartInbox: business notes (digital transformation view)
 
 Short notes for the MBA report. Any numbers below are either measured model results on
 **synthetic** data (see `model_results.md`) or clearly labelled assumptions. The app's
@@ -42,7 +42,7 @@ The human stays in control. SmartInbox suggests and organises; it does not act o
 
 ## 5. Requirements
 
-**Functional requirements** (what SmartInbox must do) – all built:
+**Functional requirements** (what SmartInbox must do), all built:
 
 | # | Requirement | Where in the app |
 |---|---|---|
@@ -68,7 +68,7 @@ The human stays in control. SmartInbox suggests and organises; it does not act o
 | N5 | Cost | Free tools and free AI model; runs on a normal laptop |
 | N6 | Usability for non-experts | Double-click Windows scripts, step-by-step README, plain-English screens |
 | N7 | Robustness | Typo stress test; template fallback when the AI is busy; Review Queue for unsure cases |
-| N8 | Testability | 176 automated tests, including fake Google and fake AI services |
+| N8 | Testability | 187 automated tests, including fake Google and fake AI services |
 
 ## 6. Stakeholders and the value they get
 
@@ -119,7 +119,7 @@ still allow labelling (`gmail.modify`, `calendar.events`). There is no permissio
 | Streamlit Community Cloud demo | Free tier (check current limits) |
 | Gmail and Google Calendar APIs at this volume | Free within normal quota |
 | AI reply drafts (optional) | Free OpenRouter model: £0 (shared free quota, about 50 requests/day); a paid model would cost fractions of a penny per draft |
-| Main real cost | People's time: set-up (about 1–2 hours) and reviewing uncertain emails |
+| Main real cost | People's time: set-up (about 1 to 2 hours) and reviewing uncertain emails |
 
 ## 11. Limitations and next steps
 - Accuracy figures are measured on **synthetic** data and are likely optimistic. A real

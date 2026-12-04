@@ -9,7 +9,7 @@ ui.ensure_synthetic_data()
 source = ui.source_picker()
 conn = ui.get_conn()
 
-theme.page_title("Review Queue", "Review", "Queue")
+theme.page_title("Review Queue", "Review Queue", "A person checks what the model is unsure about")
 ui.synthetic_banner(source)
 st.markdown(
     "SmartInbox sends an email here when the model is not confident, or when a rule and the model "
@@ -30,7 +30,7 @@ else:
     st.caption(f"Showing the {min(page_size, len(queue))} newest. Saving one loads the next.")
     for email in queue.head(page_size).to_dict("records"):
         eid = email["email_id"]
-        with st.expander(f"{ui.label_chip(email['priority'])} · {email['subject']} — {email['sender_name']}"):
+        with st.expander(f"{ui.label_chip(email['priority'])} · {email['subject']} · from {email['sender_name']}"):
             st.caption(f"Why it is here: {email['review_reason']}. {email['category_reason']}")
             st.text(email["body"][:1200])
             with st.form(f"review_{eid}"):
